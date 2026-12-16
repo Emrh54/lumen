@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi · Lumen</title>
+<style>
+:root { color-scheme: light dark; --fg: #111; --muted: #6b6b70; --bg: #fff; --rule: #e5e5ea; }
+@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
+h2 { font-size: 21px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+p, li { margin: 0 0 12px; }
+ul { padding-inline-start: 22px; margin: 0 0 12px; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.date { color: var(--muted); margin-bottom: 24px; }
+nav.langs { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px;
+  font-size: 14px; color: var(--muted); line-height: 2; }
+nav.langs a { margin-inline-end: 14px; white-space: nowrap; }
+nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Kebijakan Privasi</h1>
+<p class="date">Berlaku sejak: 16 Desember 2026</p>
+<p>Lumen adalah aplikasi untuk mencatat film dan serial. Kebijakan ini menjelaskan data apa yang ditangani Lumen, di mana data itu disimpan, dan apa yang bisa Anda lakukan. "Kami" berarti Emrah BAŞTAN, pengembang Lumen.</p>
+<h2>Ringkasnya</h2>
+<ul>
+<li>Riwayat tontonan, rating, daftar, dan pengaturan Anda disimpan di perangkat Anda dan di akun iCloud Anda sendiri. Kami tidak dapat melihatnya.</li>
+<li>Akun bersifat opsional. Jika Anda masuk untuk mendapatkan peringatan episode, server kami hanya menyimpan yang dibutuhkan peringatan: judul dan orang yang Anda ikuti, bahasa, wilayah, dan zona waktu Anda, serta token notifikasi perangkat Anda.</li>
+<li>Lumen tidak memiliki iklan, alat analitik, maupun pelacakan, dan kami tidak pernah menjual atau membagikan data Anda.</li>
+</ul>
+<h2>1. Data di perangkat dan di iCloud</h2>
+<p>Lumen menyimpan di perangkat Anda: apa yang Anda tonton dan kapan, rating dan catatan Anda, daftar tontonan, daftar dan favorit, layanan streaming yang Anda pilih, pengaturan Anda, serta nama dan foto profil Anda.</p>
+<p>Jika iCloud diaktifkan untuk Lumen, data ini (kecuali foto profil) disinkronkan melalui basis data iCloud pribadi Anda. Data disimpan oleh Apple berdasarkan <a href="https://www.apple.com/id/legal/privacy/">Kebijakan Privasi Apple</a>, dan kami tidak memiliki akses ke sana.</p>
+<h2>2. Akun dan peringatan (opsional)</h2>
+<p>Anda dapat memakai Lumen tanpa akun. Untuk mendapatkan peringatan tentang episode baru, musim baru, judul yang hadir di layanan streaming, dan orang yang Anda ikuti, Anda dapat masuk dengan Apple.</p>
+<p>Saat Anda masuk, Apple memberi kami pengenal acak untuk Akun Apple Anda. Lumen hanya meminta nama Anda kepada Apple untuk ditampilkan di profil, dan nama itu tetap di perangkat Anda. Lumen tidak pernah meminta alamat email Anda.</p>
+<p>Server kami kemudian menyimpan:</p>
+<ul>
+<li>pengenal Apple Anda, bahasa aplikasi, wilayah, dan zona waktu, agar peringatan datang dalam bahasa Anda dan pada waktu setempat yang tepat;</li>
+<li>token notifikasi perangkat Anda (dan token Aktivitas Langsung bila Anda memakainya), versi aplikasi, dan apakah itu versi uji;</li>
+<li>judul yang Anda ikuti (sebagai ID TMDB) dan pilihan peringatannya, serta orang yang Anda ikuti (ID TMDB dan nama);</li>
+<li>catatan peringatan mana yang dikirim dan kapan, agar Anda tidak pernah menerima peringatan yang sama dua kali.</li>
+</ul>
+<p>Kami hanya memakai data ini untuk mengirim peringatan yang Anda minta. Data disimpan sampai Anda menghapus akun; menghapus akun (Pengaturan › nama Anda › Hapus akun) langsung menghapus semuanya dari server kami.</p>
+<p>Server kami berjalan di <a href="https://supabase.com/privacy">Supabase</a>. Seperti layanan daring lainnya, penyedia hosting dapat menyimpan log teknis berumur pendek, seperti alamat IP, untuk menjalankan dan melindungi layanan. Kami tidak menyimpan alamat IP dalam catatan kami sendiri.</p>
+<h2>3. Layanan yang terhubung dengan Lumen</h2>
+<ul>
+<li><strong>Server Lumen.</strong> Info film dan serial, pencarian, jadwal tayang, dan data Academy Awards diambil melalui server kami, agar kunci layanan tidak ikut di dalam aplikasi. Permintaan ini memuat apa yang Anda cari atau judul yang dibuka, serta bahasa dan wilayah Anda; tidak memuat riwayat tontonan Anda.</li>
+<li><strong>TMDB.</strong> Poster dan gambar lain dimuat langsung dari layanan gambar TMDB, yang melihat alamat IP Anda seperti situs web mana pun. Lihat <a href="https://www.themoviedb.org/privacy-policy">Kebijakan Privasi TMDB</a>.</li>
+<li><strong>Wikidata.</strong> Untuk menemukan tautan langsung ke layanan streaming, Lumen mencari ID judul di Wikidata. Tidak ada data pribadi yang dikirim.</li>
+<li><strong>YouTube.</strong> Trailer diputar dari YouTube (dalam mode privasi yang ditingkatkan) hanya saat Anda memulainya. <a href="https://policies.google.com/privacy?hl=id">Kebijakan Privasi Google</a> berlaku.</li>
+<li><strong>Trakt (opsional).</strong> Jika Anda menghubungkan Trakt, riwayat tontonan, rating, daftar tontonan, dan favorit Anda disinkronkan dua arah antara Lumen dan akun Trakt Anda. Info masuk Trakt disimpan di Rantai Kunci perangkat Anda; server kami hanya membantu menukar kode masuk dan tidak menyimpan apa pun. Anda dapat memutuskan hubungan kapan saja. <a href="https://trakt.tv/privacy">Kebijakan Privasi Trakt</a> berlaku.</li>
+<li><strong>Apple.</strong> Pembelian dan langganan ditangani oleh App Store; kami tidak pernah melihat detail pembayaran Anda. Notifikasi dikirim melalui layanan notifikasi push Apple.</li>
+<li><strong>Layanan streaming.</strong> Tautan ke layanan streaming membuka aplikasi atau situs web layanan tersebut, dan kebijakannya sendiri berlaku di sana.</li>
+</ul>
+<p>Fitur yang membaca teks atau file berjalan di perangkat Anda: memindai sampul cakram, mengenali judulnya (dengan Apple Intelligence jika tersedia), dan membaca file ekspor Letterboxd atau Showline. Hanya judul pendek atau ID yang ditemukan yang dicari, seperti dalam pencarian biasa.</p>
+<h2>4. Yang tidak kami lakukan</h2>
+<ul>
+<li>Tanpa iklan, dan tanpa alat analitik atau pelacakan pihak ketiga.</li>
+<li>Tanpa pelacakan di aplikasi atau situs web lain.</li>
+<li>Tanpa menjual, menyewakan, atau membagikan data Anda untuk pemasaran.</li>
+</ul>
+<h2>5. Pilihan dan hak Anda</h2>
+<ul>
+<li><strong>Ekspor data Anda:</strong> Pengaturan › Data &amp; iCloud › Ekspor data saya.</li>
+<li><strong>Hapus data Anda:</strong> Pengaturan › Data &amp; iCloud › Hapus semuanya menghapus riwayat Anda dari perangkat ini dan iCloud.</li>
+<li><strong>Hapus akun Anda:</strong> Pengaturan › nama Anda › Hapus akun menghapus semuanya dari server kami.</li>
+<li><strong>Hentikan peringatan:</strong> berhenti mengikuti judul, atau matikan notifikasi di aplikasi Pengaturan iOS.</li>
+<li><strong>Putuskan Trakt:</strong> Pengaturan › Trakt.</li>
+</ul>
+<p>Tergantung tempat tinggal Anda (misalnya berdasarkan GDPR di UE dan Inggris, KVKK di Türkiye, atau UU Pelindungan Data Pribadi di Indonesia), Anda berhak mengakses, memperbaiki, menghapus, atau memindahkan data Anda, menolak penggunaannya, dan menarik persetujuan. Sebagian besar dapat Anda lakukan sendiri di aplikasi; untuk hal lain, hubungi kami. Anda juga dapat mengajukan keluhan kepada otoritas pelindungan data setempat.</p>
+<p>Kami memproses data akun untuk menyediakan peringatan yang Anda daftarkan, dan hanya mengirim notifikasi dengan izin Anda.</p>
+<h2>6. Anak-anak</h2>
+<p>Lumen tidak ditujukan untuk anak di bawah 13 tahun. Jika Anda yakin seorang anak telah membuat akun, hubungi kami dan kami akan menghapusnya.</p>
+<h2>7. Keamanan</h2>
+<p>Semua koneksi memakai HTTPS. Token masuk disimpan di Rantai Kunci perangkat. Basis data server kami tidak dapat diakses publik, dan setiap permintaan terkait dengan akun yang sedang masuk tempat permintaan itu berasal.</p>
+<h2>8. Perubahan</h2>
+<p>Jika kebijakan ini berubah, kami akan memperbarui tanggal di atas dan memberi tahu Anda di aplikasi bila perubahannya penting.</p>
+<h2>9. Kontak</h2>
+<p>Pertanyaan atau permintaan: <a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
+<nav class="langs"><a href="../" lang="en">English</a><a href="../ar/" lang="ar">العربية</a><a href="../de/" lang="de">Deutsch</a><a href="../es/" lang="es">Español</a><a href="../fr/" lang="fr">Français</a><a href="../hi/" lang="hi">हिन्दी</a><a href="../id/" lang="id" aria-current="page">Bahasa Indonesia</a><a href="../it/" lang="it">Italiano</a><a href="../ja/" lang="ja">日本語</a><a href="../ko/" lang="ko">한국어</a><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="../pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="../ru/" lang="ru">Русский</a><a href="../tr/" lang="tr">Türkçe</a><a href="../zh-Hans/" lang="zh-Hans">简体中文</a><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
+</main>
+</body>
+</html>

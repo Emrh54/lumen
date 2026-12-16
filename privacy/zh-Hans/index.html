@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · Lumen</title>
+<style>
+:root { color-scheme: light dark; --fg: #111; --muted: #6b6b70; --bg: #fff; --rule: #e5e5ea; }
+@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
+h2 { font-size: 21px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+p, li { margin: 0 0 12px; }
+ul { padding-inline-start: 22px; margin: 0 0 12px; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.date { color: var(--muted); margin-bottom: 24px; }
+nav.langs { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px;
+  font-size: 14px; color: var(--muted); line-height: 2; }
+nav.langs a { margin-inline-end: 14px; white-space: nowrap; }
+nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>隐私政策</h1>
+<p class="date">生效日期：2026年12月16日</p>
+<p>Lumen 是一款记录电影和剧集的应用。本政策说明 Lumen 处理哪些数据、数据存放在哪里，以及你可以做什么。"我们"指 Lumen 的开发者 Emrah BAŞTAN。</p>
+<h2>简要说明</h2>
+<ul>
+<li>你的观看记录、评分、列表和设置存储在你的设备和你自己的 iCloud 账户中。我们看不到它们。</li>
+<li>账户是可选的。如果你为接收剧集提醒而登录，我们的服务器只保存提醒所需的内容：你关注的作品和人物、你的语言、地区和时区，以及设备的通知令牌。</li>
+<li>Lumen 没有广告、没有分析工具、也没有追踪，我们绝不出售或分享你的数据。</li>
+</ul>
+<h2>1. 设备和 iCloud 中的数据</h2>
+<p>Lumen 在你的设备上存储：你看过什么以及何时看的、你的评分和笔记、待看清单、列表和收藏、你选择的流媒体服务、你的设置，以及个人资料的名字和照片。</p>
+<p>如果为 Lumen 开启了 iCloud，这些数据（个人资料照片除外）会通过你的私有 iCloud 数据库同步。数据由 Apple 按照 <a href="https://www.apple.com.cn/legal/privacy/">Apple 隐私政策</a>保存，我们无法访问。</p>
+<h2>2. 账户和提醒（可选）</h2>
+<p>你可以不注册账户使用 Lumen。若想收到新剧集、新一季、流媒体上线以及所关注人物的提醒，可以通过 Apple 登录。</p>
+<p>登录时，Apple 会向我们提供一个代表你 Apple 账户的随机标识符。Lumen 只向 Apple 请求你的名字以显示在个人资料中，这个名字保留在你的设备上。Lumen 从不请求你的电子邮件地址。</p>
+<p>之后我们的服务器会保存：</p>
+<ul>
+<li>你的 Apple 标识符、应用语言、地区和时区，以便提醒以你的语言在正确的当地时间送达；</li>
+<li>你设备的通知令牌（使用实时活动时还有其令牌）、应用版本以及是否为测试版；</li>
+<li>你关注的作品（以 TMDB ID 形式）及其提醒设置，以及你关注的人物（TMDB ID 和名字）；</li>
+<li>哪些提醒在何时发送过的记录，以免你重复收到同一条提醒。</li>
+</ul>
+<p>我们仅将这些数据用于发送你要求的提醒。数据会保存到你删除账户为止；删除账户（设置 › 你的名字 › 删除账户）会立即从我们的服务器上清除全部数据。</p>
+<p>我们的服务器运行在 <a href="https://supabase.com/privacy">Supabase</a> 上。与任何在线服务一样，托管服务商可能会为运行和保护服务而保留短期技术日志，例如 IP 地址。我们自己的记录中不保存 IP 地址。</p>
+<h2>3. Lumen 连接的服务</h2>
+<ul>
+<li><strong>Lumen 服务器。</strong> 电影和剧集信息、搜索、播出时间和奥斯卡数据都通过我们的服务器获取，这样服务密钥就不会内置在应用中。这些请求包含你的搜索内容或打开的作品，以及你的语言和地区；不包含你的观看记录。</li>
+<li><strong>TMDB。</strong> 海报和其他图片直接从 TMDB 的图片服务加载，它会像任何网站一样看到你的 IP 地址。参见 <a href="https://www.themoviedb.org/privacy-policy">TMDB 隐私政策</a>。</li>
+<li><strong>Wikidata。</strong> 为了找到流媒体服务的直达链接，Lumen 会用作品的 ID 在 Wikidata 上查询。不会发送任何个人数据。</li>
+<li><strong>YouTube。</strong> 只有在你开始播放时，预告片才会从 YouTube（隐私增强模式）播放。适用 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a>。</li>
+<li><strong>Trakt（可选）。</strong> 如果你连接 Trakt，你的观看记录、评分、待看清单和收藏会在 Lumen 和你的 Trakt 账户之间双向同步。你的 Trakt 登录信息保存在设备的钥匙串中；我们的服务器只帮助交换登录代码，不保存任何内容。你可以随时断开连接。适用 <a href="https://trakt.tv/privacy">Trakt 隐私政策</a>。</li>
+<li><strong>Apple。</strong> 购买和订阅由 App Store 处理；我们永远看不到你的付款信息。通知通过 Apple 推送通知服务送达。</li>
+<li><strong>流媒体服务。</strong> 指向流媒体服务的链接会打开该服务的应用或网站，在那里适用其自身的政策。</li>
+</ul>
+<p>读取文字或文件的功能都在你的设备上运行：扫描光盘封面、识别其标题（在支持的设备上使用 Apple 智能），以及读取 Letterboxd 或 Showline 的导出文件。只有找到的简短标题或 ID 会像搜索一样被查询。</p>
+<h2>4. 我们不做的事</h2>
+<ul>
+<li>没有广告，也没有第三方分析或追踪工具。</li>
+<li>不跨其他应用或网站追踪你。</li>
+<li>不出售、出租或为营销目的分享你的数据。</li>
+</ul>
+<h2>5. 你的选择和权利</h2>
+<ul>
+<li><strong>导出数据：</strong> 设置 › 数据与 iCloud › 导出我的数据。</li>
+<li><strong>删除数据：</strong> 设置 › 数据与 iCloud › 全部删除，会从此设备和 iCloud 中清除你的记录。</li>
+<li><strong>删除账户：</strong> 设置 › 你的名字 › 删除账户，会清除我们服务器上的所有数据。</li>
+<li><strong>停止提醒：</strong> 取消关注作品，或在 iOS"设置"应用中关闭通知。</li>
+<li><strong>断开 Trakt：</strong> 设置 › Trakt。</li>
+</ul>
+<p>视你所在地区而定（例如欧盟和英国的 GDPR、土耳其的 KVKK、中国的《个人信息保护法》），你有权访问、更正、删除或转移你的数据，反对其使用，并撤回同意。大部分操作你都可以在应用内自行完成；其他事项请联系我们。你也可以向当地的数据保护机构投诉。</p>
+<p>我们处理账户数据是为了提供你订阅的提醒，并且只在获得你许可后发送通知。</p>
+<h2>6. 儿童</h2>
+<p>Lumen 并非面向 13 岁以下的儿童。如果你认为有儿童创建了账户，请联系我们，我们会将其删除。</p>
+<h2>7. 安全</h2>
+<p>所有连接均使用 HTTPS。登录令牌保存在设备的钥匙串中。我们服务器的数据库不对外公开，每个请求都与发出请求的已登录账户关联。</p>
+<h2>8. 变更</h2>
+<p>如果本政策发生变更，我们会更新上方的日期；如有重大变更，会在应用内告知你。</p>
+<h2>9. 联系我们</h2>
+<p>问题或请求：<a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
+<nav class="langs"><a href="../" lang="en">English</a><a href="../ar/" lang="ar">العربية</a><a href="../de/" lang="de">Deutsch</a><a href="../es/" lang="es">Español</a><a href="../fr/" lang="fr">Français</a><a href="../hi/" lang="hi">हिन्दी</a><a href="../id/" lang="id">Bahasa Indonesia</a><a href="../it/" lang="it">Italiano</a><a href="../ja/" lang="ja">日本語</a><a href="../ko/" lang="ko">한국어</a><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="../pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="../ru/" lang="ru">Русский</a><a href="../tr/" lang="tr">Türkçe</a><a href="../zh-Hans/" lang="zh-Hans" aria-current="page">简体中文</a><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
+</main>
+</body>
+</html>

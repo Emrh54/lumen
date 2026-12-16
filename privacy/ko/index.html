@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리방침 · Lumen</title>
+<style>
+:root { color-scheme: light dark; --fg: #111; --muted: #6b6b70; --bg: #fff; --rule: #e5e5ea; }
+@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
+h2 { font-size: 21px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+p, li { margin: 0 0 12px; }
+ul { padding-inline-start: 22px; margin: 0 0 12px; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.date { color: var(--muted); margin-bottom: 24px; }
+nav.langs { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px;
+  font-size: 14px; color: var(--muted); line-height: 2; }
+nav.langs a { margin-inline-end: 14px; white-space: nowrap; }
+nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>개인정보 처리방침</h1>
+<p class="date">시행일: 2026년 12월 16일</p>
+<p>Lumen은 영화와 TV 프로그램을 기록하는 앱입니다. 이 방침은 Lumen이 어떤 데이터를 처리하는지, 어디에 보관하는지, 그리고 사용자가 무엇을 할 수 있는지 설명합니다. '저희'는 Lumen의 개발자인 Emrah BAŞTAN을(를) 뜻합니다.</p>
+<h2>요약</h2>
+<ul>
+<li>시청 기록, 평점, 목록, 설정은 사용자의 기기와 사용자 본인의 iCloud 계정에 저장됩니다. 저희는 이를 볼 수 없습니다.</li>
+<li>계정은 선택 사항입니다. 에피소드 알림을 받으려고 로그인하면 저희 서버는 알림에 필요한 것만 보관합니다: 팔로우하는 작품과 인물, 언어, 지역, 시간대, 기기의 알림 토큰.</li>
+<li>Lumen에는 광고, 분석 도구, 추적이 없으며, 저희는 사용자의 데이터를 절대 판매하거나 공유하지 않습니다.</li>
+</ul>
+<h2>1. 기기와 iCloud에 있는 데이터</h2>
+<p>Lumen은 사용자의 기기에 다음을 저장합니다: 무엇을 언제 봤는지, 평점과 메모, 볼 목록, 목록과 즐겨찾기, 선택한 스트리밍 서비스, 설정, 프로필의 이름과 사진.</p>
+<p>Lumen에 iCloud가 켜져 있으면 이 데이터(프로필 사진 제외)는 사용자의 비공개 iCloud 데이터베이스를 통해 동기화됩니다. 데이터는 <a href="https://www.apple.com/kr/legal/privacy/">Apple 개인정보 처리방침</a>에 따라 Apple이 보관하며, 저희는 접근할 수 없습니다.</p>
+<h2>2. 계정과 알림(선택)</h2>
+<p>Lumen은 계정 없이 사용할 수 있습니다. 새 에피소드, 새 시즌, 스트리밍 서비스 공개, 팔로우하는 인물에 대한 알림을 받으려면 Apple로 로그인할 수 있습니다.</p>
+<p>로그인하면 Apple이 사용자의 Apple 계정에 대한 무작위 식별자를 저희에게 전달합니다. Lumen은 프로필에 표시할 이름만 Apple에 요청하며, 그 이름은 기기에 남습니다. Lumen은 이메일 주소를 절대 요청하지 않습니다.</p>
+<p>이후 저희 서버는 다음을 보관합니다:</p>
+<ul>
+<li>알림이 사용자의 언어로 올바른 현지 시간에 도착하도록 하기 위한 Apple 식별자, 앱 언어, 지역, 시간대</li>
+<li>기기의 알림 토큰(실시간 현황을 사용할 때는 그 토큰), 앱 버전, 테스트 빌드 여부</li>
+<li>팔로우하는 작품(TMDB ID 형태)과 그 알림 설정, 팔로우하는 인물(TMDB ID와 이름)</li>
+<li>같은 알림을 두 번 받지 않도록 어떤 알림을 언제 보냈는지에 대한 기록</li>
+</ul>
+<p>저희는 이 데이터를 사용자가 요청한 알림을 보내는 데만 사용합니다. 계정을 삭제할 때까지 보관되며, 계정을 삭제하면(설정 › 내 이름 › 계정 삭제) 저희 서버에서 즉시 모두 지워집니다.</p>
+<p>저희 서버는 <a href="https://supabase.com/privacy">Supabase</a>에서 운영됩니다. 다른 온라인 서비스와 마찬가지로 호스팅 업체는 서비스 운영과 보호를 위해 IP 주소 같은 단기 기술 로그를 보관할 수 있습니다. 저희 자체 기록에는 IP 주소를 저장하지 않습니다.</p>
+<h2>3. Lumen이 연결하는 서비스</h2>
+<ul>
+<li><strong>Lumen 서버.</strong> 영화와 TV 정보, 검색, 방영 시간, 아카데미상 데이터는 서비스 키가 앱에 들어가지 않도록 저희 서버를 거쳐 가져옵니다. 이 요청에는 검색어나 연 작품, 언어와 지역이 포함되며 시청 기록은 포함되지 않습니다.</li>
+<li><strong>TMDB.</strong> 포스터와 기타 이미지는 TMDB 이미지 서비스에서 직접 불러오며, 다른 웹사이트처럼 사용자의 IP 주소가 보입니다. <a href="https://www.themoviedb.org/privacy-policy">TMDB 개인정보 처리방침</a>을 참고하세요.</li>
+<li><strong>Wikidata.</strong> 스트리밍 서비스로 바로 가는 링크를 찾기 위해 Lumen은 작품 ID로 Wikidata를 조회합니다. 개인 데이터는 전송되지 않습니다.</li>
+<li><strong>YouTube.</strong> 예고편은 사용자가 재생할 때만 YouTube(개인정보 보호 강화 모드)에서 재생됩니다. <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>이 적용됩니다.</li>
+<li><strong>Trakt(선택).</strong> Trakt를 연결하면 시청 기록, 평점, 볼 목록, 즐겨찾기가 Lumen과 Trakt 계정 사이에서 양방향으로 동기화됩니다. Trakt 로그인 정보는 기기의 키체인에 저장되며, 저희 서버는 로그인 코드 교환만 돕고 아무것도 보관하지 않습니다. 언제든 연결을 해제할 수 있습니다. <a href="https://trakt.tv/privacy">Trakt 개인정보 처리방침</a>이 적용됩니다.</li>
+<li><strong>Apple.</strong> 구입과 구독은 App Store가 처리하며, 저희는 결제 정보를 절대 보지 않습니다. 알림은 Apple 푸시 알림 서비스로 전달됩니다.</li>
+<li><strong>스트리밍 서비스.</strong> 스트리밍 서비스 링크는 해당 서비스의 앱이나 웹사이트를 열며, 그곳에서는 해당 서비스의 방침이 적용됩니다.</li>
+</ul>
+<p>텍스트나 파일을 읽는 기능은 기기에서 작동합니다: 디스크 표지 스캔, 제목 인식(지원 기기에서는 Apple Intelligence 사용), Letterboxd나 Showline 내보내기 파일 읽기. 검색과 마찬가지로 찾아낸 짧은 제목이나 ID만 조회됩니다.</p>
+<h2>4. 저희가 하지 않는 일</h2>
+<ul>
+<li>광고, 제3자 분석 도구나 추적 도구를 사용하지 않습니다.</li>
+<li>다른 앱이나 웹사이트에 걸친 추적을 하지 않습니다.</li>
+<li>마케팅을 위해 사용자의 데이터를 판매, 임대, 공유하지 않습니다.</li>
+</ul>
+<h2>5. 사용자의 선택과 권리</h2>
+<ul>
+<li><strong>데이터 내보내기:</strong> 설정 › 데이터 및 iCloud › 내 데이터 내보내기</li>
+<li><strong>데이터 삭제:</strong> 설정 › 데이터 및 iCloud › 모두 삭제를 누르면 이 기기와 iCloud에서 기록이 지워집니다.</li>
+<li><strong>계정 삭제:</strong> 설정 › 내 이름 › 계정 삭제를 누르면 저희 서버의 모든 것이 지워집니다.</li>
+<li><strong>알림 중지:</strong> 작품 팔로우를 해제하거나 iOS 설정 앱에서 알림을 끄세요.</li>
+<li><strong>Trakt 연결 해제:</strong> 설정 › Trakt</li>
+</ul>
+<p>거주 지역(예: EU와 영국의 GDPR, 튀르키예의 KVKK, 한국의 개인정보 보호법)에 따라 데이터 열람, 정정, 삭제, 이전, 이용에 대한 이의 제기, 동의 철회의 권리가 있습니다. 대부분은 앱에서 직접 할 수 있으며, 그 밖의 사항은 저희에게 연락해 주세요. 거주 지역의 개인정보 보호 기관(한국은 개인정보보호위원회)에 민원을 제기할 수도 있습니다.</p>
+<p>저희는 사용자가 신청한 알림을 제공하기 위해 계정 데이터를 처리하며, 알림은 사용자의 허락이 있을 때만 보냅니다.</p>
+<h2>6. 아동</h2>
+<p>Lumen은 13세 미만 아동을 대상으로 하지 않습니다. 아동이 계정을 만들었다고 생각되면 연락해 주세요. 삭제하겠습니다.</p>
+<h2>7. 보안</h2>
+<p>모든 연결은 HTTPS를 사용합니다. 로그인 토큰은 기기의 키체인에 보관됩니다. 저희 서버의 데이터베이스는 공개되어 있지 않으며, 각 요청은 요청을 보낸 로그인 계정에 연결됩니다.</p>
+<h2>8. 변경</h2>
+<p>이 방침이 바뀌면 위의 날짜를 업데이트하고, 중요한 변경은 앱에서 알려 드립니다.</p>
+<h2>9. 문의</h2>
+<p>질문이나 요청: <a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
+<nav class="langs"><a href="../" lang="en">English</a><a href="../ar/" lang="ar">العربية</a><a href="../de/" lang="de">Deutsch</a><a href="../es/" lang="es">Español</a><a href="../fr/" lang="fr">Français</a><a href="../hi/" lang="hi">हिन्दी</a><a href="../id/" lang="id">Bahasa Indonesia</a><a href="../it/" lang="it">Italiano</a><a href="../ja/" lang="ja">日本語</a><a href="../ko/" lang="ko" aria-current="page">한국어</a><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="../pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="../ru/" lang="ru">Русский</a><a href="../tr/" lang="tr">Türkçe</a><a href="../zh-Hans/" lang="zh-Hans">简体中文</a><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
+</main>
+</body>
+</html>

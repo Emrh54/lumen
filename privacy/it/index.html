@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa sulla privacy · Lumen</title>
+<style>
+:root { color-scheme: light dark; --fg: #111; --muted: #6b6b70; --bg: #fff; --rule: #e5e5ea; }
+@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
+h2 { font-size: 21px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+p, li { margin: 0 0 12px; }
+ul { padding-inline-start: 22px; margin: 0 0 12px; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.date { color: var(--muted); margin-bottom: 24px; }
+nav.langs { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px;
+  font-size: 14px; color: var(--muted); line-height: 2; }
+nav.langs a { margin-inline-end: 14px; white-space: nowrap; }
+nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Informativa sulla privacy</h1>
+<p class="date">In vigore dal: 16 dicembre 2026</p>
+<p>Lumen è un'app per seguire film e serie TV. Questa informativa spiega quali dati tratta Lumen, dove vengono conservati e cosa puoi fare. "Noi" indica Emrah BAŞTAN, lo sviluppatore di Lumen.</p>
+<h2>In breve</h2>
+<ul>
+<li>La tua cronologia, i tuoi voti, le liste e le impostazioni sono salvati sul tuo dispositivo e nel tuo account iCloud. Noi non possiamo vederli.</li>
+<li>L'account è facoltativo. Se accedi per ricevere avvisi sugli episodi, il nostro server conserva solo ciò che serve agli avvisi: i titoli e le persone che segui, lingua, regione e fuso orario, e il token di notifica del tuo dispositivo.</li>
+<li>Lumen non ha pubblicità, strumenti di analisi né tracciamento, e non vendiamo né condividiamo mai i tuoi dati.</li>
+</ul>
+<h2>1. Dati sul dispositivo e in iCloud</h2>
+<p>Lumen salva sul tuo dispositivo: cosa hai guardato e quando, i tuoi voti e le note, la lista da guardare, le liste e i preferiti, i servizi di streaming scelti, le impostazioni, il nome e la foto del tuo profilo.</p>
+<p>Se iCloud è attivo per Lumen, questi dati (tranne la foto del profilo) vengono sincronizzati tramite il tuo database iCloud privato. Sono conservati da Apple secondo l'<a href="https://www.apple.com/it/legal/privacy/">Informativa sulla privacy di Apple</a> e noi non vi abbiamo accesso.</p>
+<h2>2. Account e avvisi (facoltativo)</h2>
+<p>Puoi usare Lumen senza account. Per ricevere avvisi su nuovi episodi, nuove stagioni, arrivi sui servizi di streaming e persone che segui, puoi accedere con Apple.</p>
+<p>All'accesso, Apple ci fornisce un identificativo casuale per il tuo Apple Account. Lumen chiede ad Apple solo il tuo nome, da mostrare nel profilo, e quel nome resta sul tuo dispositivo. Lumen non chiede mai il tuo indirizzo email.</p>
+<p>Il nostro server conserva quindi:</p>
+<ul>
+<li>il tuo identificativo Apple, la lingua dell'app, la regione e il fuso orario, perché gli avvisi arrivino nella tua lingua e all'ora locale giusta;</li>
+<li>i token di notifica dei tuoi dispositivi (e quelli delle attività in tempo reale quando le usi), la versione dell'app e se si tratta di una versione di prova;</li>
+<li>i titoli che segui (come ID TMDB) e le tue scelte di avviso, e le persone che segui (ID TMDB e nome);</li>
+<li>un registro di quali avvisi sono stati inviati e quando, così non ricevi mai lo stesso due volte.</li>
+</ul>
+<p>Usiamo questi dati solo per inviarti gli avvisi richiesti. Restano conservati finché non elimini l'account; eliminarlo (Impostazioni › il tuo nome › Elimina account) li rimuove subito tutti dal nostro server.</p>
+<p>Il nostro server funziona su <a href="https://supabase.com/privacy">Supabase</a>. Come per qualsiasi servizio online, il fornitore di hosting può conservare log tecnici di breve durata, come gli indirizzi IP, per far funzionare e proteggere il servizio. Non salviamo indirizzi IP nei nostri dati.</p>
+<h2>3. Servizi a cui si collega Lumen</h2>
+<ul>
+<li><strong>Il server di Lumen.</strong> Dati di film e serie, ricerca, orari di messa in onda e dati degli Oscar passano dal nostro server, così nessuna chiave di servizio è inclusa nell'app. Queste richieste contengono ciò che cerchi o il titolo aperto, più lingua e regione; non contengono la tua cronologia.</li>
+<li><strong>TMDB.</strong> Locandine e altre immagini vengono caricate direttamente dal servizio immagini di TMDB, che vede il tuo indirizzo IP come qualsiasi sito web. Vedi l'<a href="https://www.themoviedb.org/privacy-policy">Informativa sulla privacy di TMDB</a>.</li>
+<li><strong>Wikidata.</strong> Per trovare link diretti ai servizi di streaming, Lumen cerca l'ID del titolo su Wikidata. Non viene inviato alcun dato personale.</li>
+<li><strong>YouTube.</strong> I trailer vengono riprodotti da YouTube (in modalità privacy avanzata) solo quando ne avvii uno. Si applica l'<a href="https://policies.google.com/privacy?hl=it">Informativa sulla privacy di Google</a>.</li>
+<li><strong>Trakt (facoltativo).</strong> Se colleghi Trakt, cronologia, voti, lista da guardare e preferiti si sincronizzano in entrambe le direzioni tra Lumen e il tuo account Trakt. L'accesso a Trakt è salvato nel portachiavi del dispositivo; il nostro server aiuta solo a scambiare il codice di accesso e non conserva nulla. Puoi scollegarlo in qualsiasi momento. Si applica l'<a href="https://trakt.tv/privacy">Informativa sulla privacy di Trakt</a>.</li>
+<li><strong>Apple.</strong> Acquisti e abbonamenti sono gestiti dall'App Store; non vediamo mai i tuoi dati di pagamento. Le notifiche sono recapitate dal servizio di notifiche push di Apple.</li>
+<li><strong>Servizi di streaming.</strong> Un link a un servizio di streaming apre la sua app o il suo sito, dove vale la sua informativa.</li>
+</ul>
+<p>Le funzioni che leggono testo o file funzionano sul dispositivo: scansionare la copertina di un disco, riconoscerne il titolo (con Apple Intelligence dove disponibile) e leggere un'esportazione di Letterboxd o Showline. Vengono cercati solo i brevi titoli o ID trovati, come in una ricerca.</p>
+<h2>4. Cosa non facciamo</h2>
+<ul>
+<li>Nessuna pubblicità e nessuno strumento di analisi o tracciamento di terze parti.</li>
+<li>Nessun tracciamento attraverso altre app o siti web.</li>
+<li>Nessuna vendita, cessione o condivisione dei tuoi dati per il marketing.</li>
+</ul>
+<h2>5. Le tue scelte e i tuoi diritti</h2>
+<ul>
+<li><strong>Esporta i tuoi dati:</strong> Impostazioni › Dati e iCloud › Esporta i miei dati.</li>
+<li><strong>Elimina i tuoi dati:</strong> Impostazioni › Dati e iCloud › Elimina tutto rimuove la cronologia da questo dispositivo e da iCloud.</li>
+<li><strong>Elimina l'account:</strong> Impostazioni › il tuo nome › Elimina account rimuove tutto dal nostro server.</li>
+<li><strong>Interrompi gli avvisi:</strong> smetti di seguire i titoli o disattiva le notifiche nell'app Impostazioni di iOS.</li>
+<li><strong>Scollega Trakt:</strong> Impostazioni › Trakt.</li>
+</ul>
+<p>A seconda di dove vivi (ad esempio ai sensi del GDPR nell'UE e nel Regno Unito, o della KVKK in Turchia), hai il diritto di accedere ai tuoi dati, rettificarli, cancellarli o trasferirli, di opporti al loro uso e di revocare il consenso. Quasi tutto puoi farlo da solo nell'app; per il resto, scrivici. Puoi anche presentare reclamo all'autorità per la protezione dei dati (in Italia, il Garante per la protezione dei dati personali).</p>
+<p>Trattiamo i dati dell'account per fornire gli avvisi a cui ti iscrivi, e inviamo notifiche solo con il tuo permesso.</p>
+<h2>6. Minori</h2>
+<p>Lumen non è rivolta a minori di 13 anni. Se pensi che un minore abbia creato un account, contattaci e lo elimineremo.</p>
+<h2>7. Sicurezza</h2>
+<p>Tutte le connessioni usano HTTPS. I token di accesso sono conservati nel portachiavi del dispositivo. Il database del nostro server non è accessibile pubblicamente e ogni richiesta è legata all'account con cui è stato effettuato l'accesso.</p>
+<h2>8. Modifiche</h2>
+<p>Se questa informativa cambia, aggiorneremo la data in alto e, per i cambiamenti importanti, te lo diremo nell'app.</p>
+<h2>9. Contatti</h2>
+<p>Domande o richieste: <a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
+<nav class="langs"><a href="../" lang="en">English</a><a href="../ar/" lang="ar">العربية</a><a href="../de/" lang="de">Deutsch</a><a href="../es/" lang="es">Español</a><a href="../fr/" lang="fr">Français</a><a href="../hi/" lang="hi">हिन्दी</a><a href="../id/" lang="id">Bahasa Indonesia</a><a href="../it/" lang="it" aria-current="page">Italiano</a><a href="../ja/" lang="ja">日本語</a><a href="../ko/" lang="ko">한국어</a><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="../pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="../ru/" lang="ru">Русский</a><a href="../tr/" lang="tr">Türkçe</a><a href="../zh-Hans/" lang="zh-Hans">简体中文</a><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
+</main>
+</body>
+</html>
