@@ -101,8 +101,10 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .lede { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; line-height: 1.45; }
 .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .note { color: var(--dim); font-size: 13px; margin-top: 14px; }
-.note .whatsnew { display: inline-block; margin-top: 8px; color: var(--muted); font-weight: 500; text-decoration: none; }
-.note .whatsnew:hover { color: var(--fg); }
+.newbadge { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .25s var(--ease), border-color .25s; }
+.newbadge:hover { transform: translateY(-1px); border-color: var(--muted); }
+.newbadge .nb-tag { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #1d1d1f; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; }
+.newbadge svg { width: 14px; height: 14px; color: var(--muted); }
 
 .stage { position: relative; height: clamp(560px, 74vw, 860px); margin-top: 48px; perspective: 1600px; }
 .stage .phone { position: absolute; left: 50%; top: 0; transition: transform .9s var(--ease); will-change: transform; }
@@ -372,7 +374,8 @@ section[id], #support { scroll-margin-top: 84px; }
       </a>
       <a class="pill ghost" href="#tour">Take the tour</a>
     </div>
-    <p class="note reveal d3">Free public beta, coming soon to the App Store. No ads. Your library stays in your iCloud.<br><a class="whatsnew" href="whats-new/">Build 11 · What's new ›</a></p>
+    <p class="note reveal d3">Free public beta, coming soon to the App Store. No ads. Your library stays in your iCloud.</p>
+    <a class="newbadge reveal d3" href="whats-new/"><span class="nb-tag">NEW</span>Build 11 · See what's new<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </div>
 
   <div class="stage" id="stage" aria-hidden="true">
