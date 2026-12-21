@@ -204,18 +204,22 @@ video.waiting { opacity: 0; }
 .tile > :not(.peek):not(.glowbg):not(.globe) { position: relative; z-index: 2; }
 .tile .peek { position: absolute; left: 50%; top: 290px; --w: 280px; z-index: 1; transform: translateX(-50%); transition: transform .8s var(--ease); }
 .tile:hover .peek { transform: translateX(-50%) translateY(-16px); }
-.t-oscar, .t-stats { text-align: center; }
-.t-oscar p, .t-stats p { margin: 0 auto; }
+.t-oscar, .t-stats, .t-world, .t-people { text-align: center; }
+.t-oscar p, .t-stats p, .t-world p, .t-people p { margin: 0 auto; }
 .canon-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .canon-list span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 500; }
 .canon-list span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-.t-world .globe { position: absolute; right: -70px; bottom: -110px; width: 380px; height: 380px; color: var(--fg); opacity: .16; z-index: 0; pointer-events: none; }
-.t-world p { max-width: 400px; }
+.t-world p { max-width: 460px; }
+.t-people p { max-width: 380px; }
 .tile .glowbg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; filter: blur(60px) saturate(1.4); opacity: calc(.35 * var(--glow-k)); }
 .t-oscar { grid-column: span 7; min-height: 640px; }
 .t-stats { grid-column: span 5; min-height: 640px; }
-.t-lists { grid-column: span 5; }
-.t-world { grid-column: span 7; }
+.t-lists { grid-column: span 12; min-height: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 40px; align-items: center; }
+.t-lists h3, .t-lists .big { grid-column: 1; }
+.t-lists p { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.t-lists .canon-list { grid-column: 1 / -1; }
+.t-world { grid-column: span 7; min-height: 640px; }
+.t-people { grid-column: span 5; min-height: 640px; }
 .t-small { grid-column: span 4; min-height: 220px; }
 .t-small svg { width: 30px; height: 30px; margin-bottom: 18px; }
 
@@ -307,9 +311,10 @@ section[id], #support { scroll-margin-top: 84px; }
   .captions.left { order: 2; } .switcher .phone { order: 1; margin: 0 auto; } .captions.right { order: 3; text-align: center; }
   .bento { grid-template-columns: 1fr; }
   .bento > .tile { grid-column: auto; }
-  .t-oscar, .t-stats { min-height: 600px; }
+  .t-oscar, .t-stats, .t-world, .t-people { min-height: 600px; }
+  .t-lists { display: block; }
+  .t-lists p { margin-top: 10px; }
   .tile .peek { --w: 250px; top: 280px; }
-  .t-world .globe { width: 300px; height: 300px; right: -110px; bottom: -150px; opacity: .08; }
   .trio { grid-template-columns: 1fr; }
   .plans { grid-template-columns: 1fr; }
   .stage .p-far-left, .stage .p-far-right { display: none; }
@@ -551,11 +556,11 @@ section[id], #support { scroll-margin-top: 84px; }
     <h2 class="display reveal d1">Made for people who<br>love the movies.</h2>
     <div class="bento">
       <article class="tile gold t-oscar reveal">
-        <div class="glowbg" style="background-image:url(assets/m-oscars.webp?v=2)"></div>
+        <div class="glowbg" style="background-image:url(assets/m-oscarnight.webp?v=1)"></div>
         <h3>Academy Awards</h3>
         <div class="big display">1929 → today</div>
         <p>Every ceremony, every category and nominee, Best Picture winners and all-time records, with your progress everywhere.</p>
-        <div class="phone peek"><div class="screen"><img src="assets/m-oscars.webp?v=2" alt="Academy Awards hub" loading="lazy"></div></div>
+        <div class="phone peek"><div class="screen"><img src="assets/m-oscarnight.webp?v=1" alt="The 98th Academy Awards night with your progress, most wins and the winners" loading="lazy"></div></div>
       </article>
       <article class="tile t-stats reveal d1">
         <div class="glowbg" style="background-image:url(assets/m-stats.webp?v=2)"></div>
@@ -564,18 +569,26 @@ section[id], #support { scroll-margin-top: 84px; }
         <p>Watch time, genres, a year heatmap, binge records and your favourite directors, with Lumen Pro.</p>
         <div class="phone peek"><div class="screen"><img src="assets/m-stats.webp?v=2" alt="Statistics screen" loading="lazy"></div></div>
       </article>
+      <article class="tile t-world reveal">
+        <div class="glowbg" style="background-image:url(assets/m-world.webp?v=1)"></div>
+        <h3>World Cinema</h3>
+        <div class="big display">195 countries</div>
+        <p>A map of where your films come from, films by continent and a first film to try from every country you have not visited yet.</p>
+        <div class="phone peek"><div class="screen"><img src="assets/m-world.webp?v=1" alt="World Cinema: a map of the countries your films come from and films by continent" loading="lazy"></div></div>
+      </article>
+      <article class="tile t-people reveal d1">
+        <div class="glowbg" style="background-image:url(assets/m-person.webp?v=1)"></div>
+        <h3>Cast and crew</h3>
+        <div class="big display">Follow anyone</div>
+        <p>Actor and director pages with their Academy Awards and how much of their work you have seen. Follow them for new-title alerts with Lumen Pro.</p>
+        <div class="phone peek"><div class="screen"><img src="assets/m-person.webp?v=1" alt="An actor page with the Follow button and Academy Awards" loading="lazy"></div></div>
+      </article>
       <article class="tile t-lists reveal">
         <div class="glowbg" style="background-image:url(assets/cinephile.webp)"></div>
         <h3>The canon</h3>
         <div class="big display">2,058</div>
         <p>The great lists of cinema, ticked off as you go.</p>
         <div class="canon-list"><span>National Film Registry</span><span>Criterion Collection</span><span>Palme d'Or</span><span>Golden Lion</span><span>Golden Bear</span></div>
-      </article>
-      <article class="tile t-world reveal d1">
-        <svg class="globe" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="100" cy="100" r="96"/><ellipse cx="100" cy="100" rx="64" ry="96"/><ellipse cx="100" cy="100" rx="30" ry="96"/><path d="M100 4v192M4 100h192"/><path d="M14 52h172M14 148h172M36 26h128M36 174h128"/></svg>
-        <h3>World Cinema</h3>
-        <div class="big display">195 countries</div>
-        <p>A map of where your films come from, films by continent and a first film to try from every country you have not visited yet. Director progress shows the next film to watch in every filmography.</p>
       </article>
       <article class="tile t-small reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
