@@ -123,7 +123,7 @@ h3 { font-size: 22px; letter-spacing: -.02em; margin: 0 0 8px; }
 .body { font-size: clamp(18px, 1.7vw, 21px); color: var(--muted); max-width: 520px; line-height: 1.5; margin: 0; }
 .body b { color: var(--fg); font-weight: 600; }
 
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 88px); align-items: center; }
 .split.flip .text { order: 2; }
 .split > * { min-width: 0; }
 .split .media { display: flex; justify-content: center; position: relative; isolation: isolate; }
@@ -133,8 +133,8 @@ h3 { font-size: 22px; letter-spacing: -.02em; margin: 0 0 8px; }
 .points li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); margin-top: 9px; }
 
 /* Duo of phones */
-.pair { display: flex; gap: 28px; justify-content: center; align-items: flex-start; }
-.pair .phone { --w: clamp(220px, 22vw, 290px); }
+.pair { display: flex; gap: clamp(16px, 2vw, 28px); justify-content: center; align-items: flex-start; }
+.pair .phone { --w: clamp(170px, 16vw, 230px); }
 .pair .phone:nth-child(2) { margin-top: 70px; }
 
 /* Showcase switcher */
