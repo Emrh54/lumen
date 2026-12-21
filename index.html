@@ -202,8 +202,9 @@ video.waiting { opacity: 0; }
 .tile .big { font-size: clamp(44px, 4.8vw, 64px); font-weight: 700; letter-spacing: -.05em; line-height: 1; margin: 6px 0 10px; }
 .tile.gold .big { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tile > :not(.peek):not(.glowbg):not(.globe) { position: relative; z-index: 2; }
-.tile .peek { position: absolute; left: 50%; top: 290px; --w: 280px; z-index: 1; transform: translateX(-50%); transition: transform .8s var(--ease); }
-.tile:hover .peek { transform: translateX(-50%) translateY(-16px); }
+/* The phone follows the text (never under it); only its top part counts toward the tile height, the rest is cut off. */
+.tile .peek { position: relative; --w: 280px; --show: 316px; z-index: 1; margin: 56px auto calc(var(--show) - var(--w) * 1.18 * 1250 / 640); transition: transform .8s var(--ease); }
+.tile:hover .peek { transform: translateY(-16px); }
 .t-oscar, .t-stats, .t-world, .t-people { text-align: center; }
 .t-oscar p, .t-stats p, .t-world p, .t-people p { margin: 0 auto; }
 .canon-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
@@ -314,7 +315,7 @@ section[id], #support { scroll-margin-top: 84px; }
   .t-oscar, .t-stats, .t-world, .t-people { min-height: 600px; }
   .t-lists { display: block; }
   .t-lists p { margin-top: 10px; }
-  .tile .peek { --w: 250px; top: 280px; }
+  .tile .peek { --w: 250px; --show: 300px; margin-top: 48px; }
   .trio { grid-template-columns: 1fr; }
   .plans { grid-template-columns: 1fr; }
   .stage .p-far-left, .stage .p-far-right { display: none; }
