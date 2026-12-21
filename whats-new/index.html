@@ -2,127 +2,382 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What's New · Lumen</title>
-<meta name="description" content="Release notes for every Lumen beta build.">
+<meta name="description" content="Release notes for every Lumen beta build, newest first.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<meta property="og:title" content="What's New · Lumen">
+<meta property="og:description" content="Release notes for every Lumen beta build.">
+<meta property="og:image" content="https://emrh54.github.io/lumen/assets/og.jpg">
 <script>
-// Same theme as the main page: the saved choice, else the system setting.
-(function () {
-  var t = null;
-  try { t = localStorage.getItem('lumen-theme'); } catch (e) {}
-  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+(() => {
+  const store = { get: () => { try { return localStorage.getItem('lumen-theme'); } catch { return null; } },
+                  set: v => { try { localStorage.setItem('lumen-theme', v); } catch {} } };
+  const sys = matchMedia('(prefers-color-scheme: light)');
+  const apply = t => {
+    document.documentElement.dataset.theme = t;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === 'light' ? '#fbfbfd' : '#000000';
+  };
+  apply(store.get() || (sys.matches ? 'light' : 'dark'));
+  sys.addEventListener('change', e => { if (!store.get()) apply(e.matches ? 'light' : 'dark'); });
+  window.lumenTheme = apply; window.lumenThemeStore = store;
 })();
 </script>
 <style>
-:root { color-scheme: light dark; --fg: #111; --muted: #6b6b70; --bg: #fff; --rule: #e5e5ea; --chip: #f2f2f7; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; --chip: #1c1c1e; } }
-:root[data-theme="dark"] { color-scheme: dark; --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; --chip: #1c1c1e; }
-:root[data-theme="light"] { color-scheme: light; }
+:root {
+  --bg: #000; --fg: #f5f5f7; --muted: #a1a1a6; --dim: #6e6e73; --line: rgba(255,255,255,.12);
+  --card: rgba(255,255,255,.055); --gold: #e9b45c;
+  --on-fg: #000; --nav: rgba(0,0,0,.62); --ghost: rgba(255,255,255,.1); --soft-a: #fff; --soft-b: #8d8d93;
+  --glow-k: 1; --tile-a: rgba(255,255,255,.07); --tile-b: rgba(255,255,255,.02); --tile-shadow: none;
+  --icon-bg: rgba(255,255,255,.08);
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+:root[data-theme="light"] {
+  --bg: #fbfbfd; --fg: #1d1d1f; --muted: #6e6e73; --dim: #86868b; --line: rgba(0,0,0,.1);
+  --card: rgba(0,0,0,.035); --gold: #b47a1c;
+  --on-fg: #fff; --nav: rgba(251,251,253,.72); --ghost: rgba(0,0,0,.05); --soft-a: #1d1d1f; --soft-b: #86868b;
+  --glow-k: .45; --tile-a: #fff; --tile-b: #fff; --tile-shadow: 0 24px 60px -36px rgba(0,0,0,.28);
+  --icon-bg: rgba(0,0,0,.05);
+  color-scheme: light;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg);
-  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-  -webkit-text-size-adjust: 100%; }
-main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
-.home { display: inline-block; margin: 0 0 8px; font-weight: 600; text-decoration: none; }
-h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
-.lede { color: var(--muted); margin: 0 0 8px; }
-article { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 28px; }
-article:first-of-type { margin-top: 28px; }
-h2 { font-size: 21px; margin: 0; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.tag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--fg); color: var(--bg); letter-spacing: 0; }
-.meta { color: var(--muted); font-size: 15px; margin: 4px 0 16px; }
-ul { padding-inline-start: 22px; margin: 0; }
-li { margin: 0 0 10px; }
-li ul { margin-top: 8px; }
-b { font-weight: 600; }
-a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
-.foot { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px; font-size: 14px; color: var(--muted); }
-.foot a { margin-inline-end: 14px; }
+html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
+body { margin: 0; color: var(--fg); background: var(--bg); overflow-x: hidden;
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif; }
+
+/* Nav */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; background: var(--nav); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.01em; margin-right: auto; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.theme-btn { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); border: 1px solid var(--line); background: var(--ghost); flex: none; }
+.theme-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .moon { display: none; }
+:root[data-theme="light"] .theme-btn .sun { display: none; }
+:root[data-theme="light"] .theme-btn .moon { display: block; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; text-decoration: none; font-weight: 600; background: var(--fg); color: var(--on-fg); padding: 12px 22px; font-size: 16px; transition: transform .25s var(--ease); }
+.pill:hover { transform: translateY(-1px) scale(1.02); }
+.pill.small { padding: 8px 16px; font-size: 14px; }
+
+/* Hero */
+.hero { position: relative; padding: 140px 0 40px; text-align: center; isolation: isolate; overflow: hidden; }
+.hero .glow { position: absolute; inset: -20% -10% 0; z-index: -2; background: url(../assets/m-home.webp?v=2) center 20% / cover; filter: blur(100px) saturate(1.5); opacity: calc(.4 * var(--glow-k)); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 70% at 50% 20%, transparent, var(--bg) 75%); }
+:root[data-theme="light"] .hero .glow { display: none; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.eyebrow img { width: 24px; height: 24px; border-radius: 6px; }
+h1 { font-size: clamp(44px, 7.4vw, 88px); line-height: 1; letter-spacing: -.045em; margin: 22px 0 18px; font-weight: 700; }
+h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 600px; margin: 0 auto 30px; line-height: 1.45; }
+.jump { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.jump a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); transition: color .2s, background .2s; }
+.jump a:hover { color: var(--fg); }
+.jump a.cur { background: var(--fg); color: var(--on-fg); border-color: transparent; }
+
+/* Latest build */
+.latest { padding: 50px 0 30px; scroll-margin-top: 70px; }
+.feature { position: relative; border-radius: 34px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); overflow: hidden; isolation: isolate; }
+.feature .head { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; border-bottom: 1px solid var(--line); }
+.feature .txt { padding: 48px 0 44px 48px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+.badge .tag { background: var(--fg); color: var(--on-fg); padding: 4px 10px; border-radius: 999px; font-size: 12px; letter-spacing: .02em; }
+.feature h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.02; letter-spacing: -.04em; margin: 16px 0 14px; }
+.feature .sub { color: var(--muted); margin: 0; font-size: 19px; max-width: 460px; }
+.feature .art { position: relative; height: 380px; overflow: hidden; display: flex; justify-content: center; }
+.feature .art .halo { position: absolute; inset: 25% 5% -20%; z-index: -1; background: url(../assets/m-home.webp?v=2) center / cover; filter: blur(70px) saturate(1.5); opacity: calc(.6 * var(--glow-k)); border-radius: 50%; }
+:root[data-theme="light"] .feature .art .halo { display: none; }
+.feature .art img { width: 300px; height: auto; margin-top: 44px; align-self: flex-start; }
+.feature .body { padding: 40px 48px 44px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 34px; }
+.item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+.ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--icon-bg); border: 1px solid var(--line); }
+.ico svg { width: 20px; height: 20px; }
+.item h3 { margin: 1px 0 4px; font-size: 16px; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.pro { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--gold); border: 1px solid currentColor; border-radius: 6px; padding: 1px 5px; }
+.also { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+.also h4 { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.also ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 34px; }
+.also li { color: var(--muted); font-size: 15px; padding-left: 18px; position: relative; }
+.also li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+.also b { color: var(--fg); font-weight: 600; }
+
+/* Timeline */
+.earlier { padding: 70px 0 40px; }
+.earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
+.earlier > .wrap > p { color: var(--muted); margin: 0 0 40px; }
+.timeline { position: relative; display: grid; gap: 22px; }
+.timeline::before { content: ""; position: absolute; left: 89px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(var(--line), var(--line) 85%, transparent); }
+.build { display: grid; grid-template-columns: 70px 1fr; gap: 40px; scroll-margin-top: 80px; }
+.when { text-align: right; padding-top: 22px; position: relative; }
+.when .num { font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1; display: block; }
+.when .date { font-size: 13px; color: var(--dim); display: block; margin-top: 6px; }
+.when::after { content: ""; position: absolute; right: -25px; top: 32px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.card { border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); padding: 26px 28px; }
+.card h3 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.02em; }
+.card .meta { color: var(--dim); font-size: 14px; margin: 0 0 16px; }
+.card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.card li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.card li b { color: var(--fg); font-weight: 600; }
+.chip { font-size: 11.5px; font-weight: 600; letter-spacing: .02em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); white-space: nowrap; min-width: 64px; text-align: center; }
+.chip.new { background: var(--fg); color: var(--on-fg); border-color: transparent; }
+.chip.fix { color: var(--muted); }
+.build.first .when::after { background: var(--fg); border-color: var(--fg); }
+
+/* Closing */
+.final { text-align: center; padding: 80px 0 100px; }
+.final img { width: 72px; height: 72px; border-radius: 18px; margin: 0 auto 22px; box-shadow: 0 20px 50px -20px rgba(233,180,92,.5); }
+.final h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.035em; margin: 0 0 10px; }
+.final p { color: var(--muted); margin: 0 0 26px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--dim); font-size: 13px; }
+footer .wrap { display: flex; gap: 22px; flex-wrap: wrap; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--fg); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .feature .head { grid-template-columns: 1fr; }
+  .feature .txt { padding: 32px 24px 8px; }
+  .feature .art { height: 300px; }
+  .feature .art img { width: 250px; margin-top: 24px; }
+  .feature .body { padding: 28px 24px 30px; }
+  .grid, .also ul { grid-template-columns: 1fr; gap: 20px; }
+  .also ul { gap: 10px; }
+}
+@media (max-width: 600px) {
+  .nav .pill { display: none; }
+  .hero { padding-top: 116px; }
+  .timeline::before { left: 7px; }
+  .build { grid-template-columns: 1fr; gap: 10px; padding-left: 28px; }
+  .when { text-align: left; padding-top: 0; display: flex; align-items: baseline; gap: 10px; }
+  .when .num { font-size: 26px; }
+  .when .date { margin-top: 0; }
+  .when::after { left: -27px; right: auto; top: 9px; }
+  .card { padding: 22px 20px; }
+  .card li { grid-template-columns: 1fr; gap: 6px; }
+  .chip { justify-self: start; min-width: 0; }
+}
 </style>
 </head>
 <body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="">Lumen</a>
+    <button class="theme-btn" id="themebtn" type="button" aria-label="Switch to light appearance">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="pill small" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join the beta</a>
+  </div>
+</header>
+
 <main>
-<a class="home" href="../">‹ Lumen</a>
-<h1>What's New</h1>
-<p class="lede">Lumen is in public beta on TestFlight. Here is what changed in each build, newest first.</p>
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow"><img src="../assets/icon.png" alt="">Public beta on TestFlight</span>
+    <h1 class="display">What's new <span class="soft">in Lumen.</span></h1>
+    <p class="lede">Every beta build, newest first. Here is what changed and what got fixed.</p>
+    <nav class="jump" aria-label="Builds">
+      <a class="cur" href="#build-11">Build 11</a>
+      <a href="#build-10">10</a>
+      <a href="#build-8">8</a>
+      <a href="#build-7">7</a>
+      <a href="#build-5">5</a>
+      <a href="#build-1">First beta</a>
+    </nav>
+  </div>
+</section>
 
-<article id="build-11">
-<h2>Build 11 <span class="tag">Latest</span></h2>
-<p class="meta">Version 0.1.3 · December 19, 2026</p>
-<ul>
-<li><b>Smarter recommendations on Home.</b> "Because You Loved…" is built from a title you rated 4–5 stars or favourited, and changes daily. "Because You Watched…" follows what you watched most recently and skips titles you rated low. Both rows now have See All.</li>
-<li><b>See All pages, redesigned.</b> Lists open like Home instead of one long grid: a large header, genre chips that stay at the top while you scroll, and rows by genre with your most-watched genres first.</li>
-<li><b>Your platforms:</b> one row per streaming service you use, and each service opens split by genre.</li>
-<li><b>Coming Soon by month:</b> the next six months, without re-releases of old classics.</li>
-<li><b>Genre filters on full lists:</b> a chip bar narrows any grid to a single genre.</li>
-<li><b>Discover follows your taste.</b> The genre row on Discover now shows your most-watched genre.</li>
-<li><b>Choose your cover (Pro).</b> Open a title's artwork and tap Use as Cover to pick which textless poster or backdrop appears at the top of its page. It syncs across your devices.</li>
-<li><b>Import, redesigned.</b> Import is grouped into Apps (Letterboxd, Showline, AniList) and Streaming Services (Netflix), each with step-by-step instructions.</li>
-<li><b>AniList import.</b> Enter your AniList username to bring in your anime list.</li>
-<li><b>Better anime support.</b> Anime seasons show their proper names, and long-running shows are split into their real seasons.</li>
-<li><b>iPhone Duo:</b>
-  <ul>
-  <li>The Completed page uses the wide display, with shelves on one side and the selected title's details on the other.</li>
-  <li>Header artwork on list pages scales with the open display instead of being cut to a thin strip.</li>
-  </ul>
-</li>
-<li><b>Privacy policy updated</b> to cover AniList and Netflix imports.</li>
-</ul>
-</article>
+<section class="latest" id="build-11">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+      <div class="txt">
+        <span class="badge"><span class="tag">LATEST</span>Build 11 · Version 0.1.3 · December 19, 2026</span>
+        <h2 class="display">A smarter Home and a new way to browse.</h2>
+        <p class="sub">Recommendations that follow your taste, redesigned lists and a cover you choose yourself.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="halo"></div>
+        <img src="../assets/m-home.webp?v=2" alt="" loading="lazy">
+      </div>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+            <div><h3>Smarter recommendations</h3><p>"Because You Loved…" builds on titles you rated highly or favourited and changes daily. "Because You Watched…" follows your latest watch.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="5" height="6" rx="1.5"/><rect x="9.5" y="14" width="5" height="6" rx="1.5"/><rect x="16" y="14" width="5" height="6" rx="1.5"/></svg></span>
+            <div><h3>See All, redesigned</h3><p>Lists open like Home: a large header, genre chips that stay on top, and rows by genre with your favourites first.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <div><h3>Your platforms</h3><p>One row for every streaming service you use, and each service opens split by genre.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
+            <div><h3>Choose your cover <span class="pro">PRO</span></h3><p>Tap Use as Cover on any textless poster or backdrop to put it at the top of the page. It syncs across your devices.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <div><h3>Import, redesigned</h3><p>Apps (Letterboxd, Showline, AniList) and streaming services (Netflix), each with step-by-step instructions. New: AniList.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M12 5v14"/></svg></span>
+            <div><h3>iPhone Duo</h3><p>Completed uses the wide display with shelves beside the details, and list headers scale with the open display.</p></div>
+          </div>
+        </div>
+        <div class="also">
+          <h4>Also in this build</h4>
+          <ul>
+            <li><b>Coming Soon by month</b> for the next six months, without re-releases of old classics.</li>
+            <li><b>Genre filters</b> on every full list, and Discover now leads with your most-watched genre.</li>
+            <li><b>Better anime:</b> proper season names, and long-running shows split into their real seasons.</li>
+            <li><b>Privacy policy</b> updated to cover AniList and Netflix imports.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
-<article id="build-10">
-<h2>Build 10</h2>
-<p class="meta">Version 0.1.3 · December 18, 2026</p>
-<ul>
-<li><b>Import from Netflix.</b> Download your viewing history from netflix.com (Account › Profiles › Viewing activity › Download all) and choose the file in Settings › Import › Netflix.</li>
-<li><b>Smoother Home.</b> Scrolling is smoother while the featured hero is on screen, especially with large libraries and on iPhone Duo.</li>
-<li><b>Trakt:</b> a note on connecting players like Stremio, Plex, Infuse, Kodi and Jellyfin. Repeated Trakt entries for the same viewing are now counted once.</li>
-<li>Fixed a crash that could happen when leaving the app right after a change.</li>
-</ul>
-</article>
+<section class="earlier">
+  <div class="wrap">
+    <h2 class="display reveal">Earlier builds.</h2>
+    <p class="reveal">How the beta got here, one build at a time.</p>
+    <div class="timeline">
 
-<article id="build-8">
-<h2>Build 8</h2>
-<p class="meta">Version 0.1.3 · December 17, 2026</p>
-<ul>
-<li><b>Title pages:</b> smoother scrolling, artwork and buttons no longer shift when the page opens, posters appear without waiting, and More expands the overview downward.</li>
-<li><b>Search:</b> results no longer reload when you come back from a title.</li>
-<li><b>Widgets:</b> the Airing Soon widget is redesigned with posters, groups episodes released together into one line, and comes in a new small size. You can open different shows from a widget one after another.</li>
-<li><b>Age assurance:</b> where the law requires it, Lumen uses Apple's age range feature. The privacy policy was updated to match.</li>
-</ul>
-</article>
+      <article class="build reveal" id="build-10">
+        <div class="when"><span class="num display">10</span><span class="date">Dec 18</span></div>
+        <div class="card">
+          <h3>Netflix import and a smoother Home</h3>
+          <p class="meta">Version 0.1.3 · December 18, 2026</p>
+          <ul>
+            <li><span class="chip new">New</span><span><b>Import from Netflix.</b> Download your viewing history from netflix.com (Account › Profiles › Viewing activity › Download all) and choose it in Settings › Import › Netflix.</span></li>
+            <li><span class="chip">Improved</span><span><b>Home</b> scrolls more smoothly while the featured hero is on screen, especially with large libraries and on iPhone Duo.</span></li>
+            <li><span class="chip">Improved</span><span><b>Trakt:</b> a note on connecting players like Stremio, Plex, Infuse, Kodi and Jellyfin. Repeated entries for the same viewing now count once.</span></li>
+            <li><span class="chip fix">Fixed</span><span>A crash that could happen when leaving the app right after a change.</span></li>
+          </ul>
+        </div>
+      </article>
 
-<article id="build-7">
-<h2>Build 7</h2>
-<p class="meta">Version 0.1.3 · December 16, 2026</p>
-<ul>
-<li><b>Artwork:</b> on some devices posters, backdrops and trailer images stayed as empty grey boxes. They all load now.</li>
-<li><b>Home:</b> title logos, genres and the In Theaters label on the large slides show reliably.</li>
-<li><b>Search:</b> the keyboard opens when you tap the search field.</li>
-<li><b>Title pages</b> open without waiting, and the app is smoother overall, especially on older iPhones.</li>
-</ul>
-</article>
+      <article class="build reveal" id="build-8">
+        <div class="when"><span class="num display">8</span><span class="date">Dec 17</span></div>
+        <div class="card">
+          <h3>Faster title pages and new widgets</h3>
+          <p class="meta">Version 0.1.3 · December 17, 2026</p>
+          <ul>
+            <li><span class="chip new">New</span><span><b>Airing Soon widget,</b> redesigned with posters, episodes released together on one line, and a new small size.</span></li>
+            <li><span class="chip">Improved</span><span><b>Title pages:</b> smoother scrolling, posters appear without waiting, nothing shifts as the page opens, and More expands the overview downward.</span></li>
+            <li><span class="chip">Improved</span><span><b>Age assurance:</b> where the law requires it, Lumen uses Apple's age range feature. The privacy policy was updated to match.</span></li>
+            <li><span class="chip fix">Fixed</span><span>Search results reloading when you come back from a title, and widgets opening the wrong show the second time.</span></li>
+          </ul>
+        </div>
+      </article>
 
-<article id="build-5">
-<h2>Build 5</h2>
-<p class="meta">Version 0.1.3 · December 15, 2026</p>
-<ul>
-<li><b>Posters on every network.</b> If a picture doesn't arrive within a few seconds, Lumen also fetches it from its own backup server, so posters no longer stay grey.</li>
-<li><b>Signing in is optional.</b> Tap Continue Without Account on the first screen. Your library still syncs through iCloud; signing in only adds alerts that arrive while the app is closed.</li>
-</ul>
-</article>
+      <article class="build reveal" id="build-7">
+        <div class="when"><span class="num display">7</span><span class="date">Dec 16</span></div>
+        <div class="card">
+          <h3>Fixes from your feedback</h3>
+          <p class="meta">Version 0.1.3 · December 16, 2026</p>
+          <ul>
+            <li><span class="chip fix">Fixed</span><span><b>Artwork:</b> posters, backdrops and trailer images that stayed as empty grey boxes on some devices.</span></li>
+            <li><span class="chip fix">Fixed</span><span><b>Home:</b> title logos, genres and the In Theaters label on the large slides now always show.</span></li>
+            <li><span class="chip fix">Fixed</span><span><b>Search:</b> the keyboard now opens when you tap the search field.</span></li>
+            <li><span class="chip">Improved</span><span><b>Speed:</b> title pages open without waiting, and the app is smoother overall, especially on older iPhones.</span></li>
+          </ul>
+        </div>
+      </article>
 
-<article id="build-1">
-<h2>First public beta</h2>
-<p class="meta">Version 0.1.3 · December 14, 2026</p>
-<ul>
-<li>Track every film and episode you watch, with Up Next, the Calendar, Statistics and your yearly Wrapped.</li>
-<li>Mark episodes watched right from the Up Next widget, and follow a countdown to a new episode as a Live Activity.</li>
-</ul>
-</article>
+      <article class="build reveal" id="build-5">
+        <div class="when"><span class="num display">5</span><span class="date">Dec 15</span></div>
+        <div class="card">
+          <h3>Posters everywhere, accounts optional</h3>
+          <p class="meta">Version 0.1.3 · December 15, 2026</p>
+          <ul>
+            <li><span class="chip fix">Fixed</span><span><b>Posters on every network.</b> If a picture doesn't arrive within a few seconds, Lumen also fetches it from its own backup server.</span></li>
+            <li><span class="chip new">New</span><span><b>Continue Without Account.</b> Signing in is optional. Your library still syncs through iCloud; signing in only adds alerts that arrive while the app is closed.</span></li>
+          </ul>
+        </div>
+      </article>
 
-<p class="foot"><a href="../">Lumen</a><a href="https://testflight.apple.com/join/e8Nz8Z3D">Join the beta</a><a href="../privacy/">Privacy Policy</a></p>
+      <article class="build first reveal" id="build-1">
+        <div class="when"><span class="num display">1</span><span class="date">Dec 14</span></div>
+        <div class="card">
+          <h3>The first public beta</h3>
+          <p class="meta">Version 0.1.3 · December 14, 2026</p>
+          <ul>
+            <li><span class="chip new">Hello</span><span>Track every film and episode you watch, with Up Next, the Calendar, Statistics and your yearly Wrapped.</span></li>
+            <li><span class="chip new">Hello</span><span>Mark episodes watched from the Up Next widget, and follow a countdown to a new episode as a Live Activity.</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="final reveal">
+  <div class="wrap">
+    <img src="../assets/icon.png" alt="">
+    <h2 class="display">Try the newest build.</h2>
+    <p>Free on TestFlight. Your feedback shapes the next one.</p>
+    <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join the beta on TestFlight</a>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">Lumen</a>
+    <a href="../privacy/">Privacy Policy</a>
+    <a href="../#support">Support</a>
+    <span>© 2026 Lumen</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Opened straight from disk, folder links need their index.html.
+  if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (!/^[a-z]+:|^#/i.test(h) && /\/(#.*)?$/.test(h)) a.setAttribute('href', h.replace(/\/(#.*)?$/, '/index.html$1'));
+  });
+  const tbtn = document.getElementById('themebtn');
+  const label = () => tbtn.setAttribute('aria-label', document.documentElement.dataset.theme === 'light' ? 'Switch to dark appearance' : 'Switch to light appearance');
+  label();
+  tbtn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    window.lumenThemeStore.set(next); window.lumenTheme(next); label();
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+  // The build chip row follows the build on screen.
+  const chips = [...document.querySelectorAll('.jump a')];
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    chips.forEach(c => c.classList.toggle('cur', c.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('#build-11, .build').forEach(el => so.observe(el));
+})();
+</script>
 </body>
 </html>
