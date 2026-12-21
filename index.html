@@ -417,9 +417,9 @@ section[id], #support { scroll-margin-top: 84px; }
       </ul>
     </div>
     <div class="media pair reveal d1">
-      <div class="halo" style="background-image:url(assets/video/3d.webp)"></div>
+      <div class="halo" style="background-image:url(assets/video/3d.webp?v=2)"></div>
       <div class="phone"><div class="screen"><img src="assets/m-johnwick.webp" alt="John Wick in Lumen" loading="lazy"></div></div>
-      <div class="phone"><div class="screen"><video data-clip="3d" muted loop playsinline preload="none" poster="assets/video/3d.webp" aria-label="Cinematic 3D Artwork on The Odyssey: the poster moves with the phone"></video></div></div>
+      <div class="phone"><div class="screen"><video data-clip="3d" muted loop playsinline preload="none" poster="assets/video/3d.webp?v=2" aria-label="Cinematic 3D Artwork on The Odyssey: the poster moves with the phone"></video></div></div>
     </div>
   </div>
 </section>
@@ -513,8 +513,8 @@ section[id], #support { scroll-margin-top: 84px; }
       <button role="tab" aria-selected="false" data-clip="oscarduo">Oscars</button>
     </div>
     <div class="duo-mock reveal d3">
-      <div class="halo" style="background-image:url(assets/video/duo.webp)"></div>
-      <video id="duovideo" data-clip="duo" muted loop playsinline preload="none" poster="assets/video/duo.webp" aria-label="Lumen on the iPhone Duo inner display"></video>
+      <div class="halo" style="background-image:url(assets/video/duo.webp?v=2)"></div>
+      <video id="duovideo" data-clip="duo" muted loop playsinline preload="none" poster="assets/video/duo.webp?v=2" aria-label="Lumen on the iPhone Duo inner display"></video>
     </div>
   </div>
 </section>
@@ -729,7 +729,7 @@ section[id], #support { scroll-margin-top: 84px; }
 
 <!-- ============ FINAL ============ -->
 <section class="final" id="get">
-  <div class="glow" style="background-image:url(assets/video/3d.webp)"></div>
+  <div class="glow" style="background-image:url(assets/video/3d.webp?v=2)"></div>
   <div class="wrap">
     <img class="icon reveal" src="assets/icon.png" alt="Lumen app icon">
     <h2 class="display reveal d1">Your next favourite<br>is waiting.</h2>
@@ -794,7 +794,9 @@ section[id], #support { scroll-margin-top: 84px; }
   const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
     (/Safari\//.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(ua));
   const formats = apple ? ['mov', 'webm'] : ['webm', 'mov'];
-  const srcFor = (name, k = 0) => `assets/video/${name}.${formats[k]}`;
+  // Bump when a clip is replaced, so browsers drop their cached copy.
+  const V = 2;
+  const srcFor = (name, k = 0) => `assets/video/${name}.${formats[k]}?v=${V}`;
   const videos = [...document.querySelectorAll('video[data-clip]')];
   // Each clip sits over a still of its own last frame, so a clip that loads late or not at all never
   // leaves a blank: the video only shows once it plays, and a format the browser refuses gives way
@@ -811,7 +813,7 @@ section[id], #support { scroll-margin-top: 84px; }
     });
     v.loadClip = (name) => {
       v.dataset.clip = name; v.dataset.k = '0';
-      still.src = `assets/video/${name}.webp`;
+      still.src = `assets/video/${name}.webp?v=${V}`;
       still.classList.remove('gone');
       v.classList.add('waiting');
       v.src = srcFor(name);
@@ -836,7 +838,7 @@ section[id], #support { scroll-margin-top: 84px; }
   duoTabs.forEach((t, i) => {
     t.addEventListener('click', () => {
       duoTabs.forEach(b => { b.setAttribute('aria-selected', b === t); b.tabIndex = b === t ? 0 : -1; });
-      if (reduce) { duoVideo.dataset.clip = t.dataset.clip; duoVideo.previousElementSibling.src = `assets/video/${t.dataset.clip}.webp`; return; }
+      if (reduce) { duoVideo.dataset.clip = t.dataset.clip; duoVideo.previousElementSibling.src = `assets/video/${t.dataset.clip}.webp?v=${V}`; return; }
       duoVideo.loadClip(t.dataset.clip);
     });
     t.addEventListener('keydown', e => {
