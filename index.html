@@ -465,7 +465,7 @@ section[id], #support { scroll-margin-top: 84px; }
     <p class="kicker reveal" style="justify-content:center">A quick tour</p>
     <h2 class="display reveal d1">Everything in its place.</h2>
     <p class="body reveal d2">Home for what is next, Discover for what is new, Calendar for what is coming, and Library, with your stats, for everything you have watched.</p>
-    <div class="tabs reveal d2" role="tablist" aria-label="App screens">
+    <div class="tabs reveal d2" role="tablist" aria-label="App screens" id="tourtabs">
       <button role="tab" aria-selected="true" data-i="0">Home</button>
       <button role="tab" aria-selected="false" data-i="1">Discover</button>
       <button role="tab" aria-selected="false" data-i="2">Calendar</button>
@@ -834,11 +834,38 @@ section[id], #support { scroll-margin-top: 84px; }
   // iPhone Duo screen picker
   const duoTabs = [...document.querySelectorAll('#duotabs button')];
   const duoVideo = document.getElementById('duovideo');
+  // Switching keeps the clip that is playing on screen until the new one actually plays, then the new
+  // one fades in over it: no still and no empty frame in between.
+  let duoCur = duoVideo;
+  const swapDuo = name => {
+    if (!duoCur.getAttribute('src')) { duoCur.loadClip(name); return; }
+    const nv = document.createElement('video');
+    nv.muted = true; nv.loop = true; nv.playsInline = true;
+    nv.setAttribute('muted', ''); nv.setAttribute('playsinline', '');
+    nv.setAttribute('aria-label', duoVideo.getAttribute('aria-label'));
+    nv.className = 'waiting'; nv.dataset.clip = name; nv.dataset.k = '0';
+    nv.addEventListener('error', () => {
+      if (nv.dataset.k === '0') { nv.dataset.k = '1'; nv.src = srcFor(name, 1); nv.play().catch(() => {}); }
+    });
+    nv.addEventListener('playing', () => {
+      if (nv !== duoCur) return;
+      nv.classList.remove('waiting');
+      setTimeout(() => {
+        if (nv !== duoCur) return;
+        nv.parentNode.querySelectorAll('video').forEach(x => { if (x !== nv) { vio.unobserve(x); x.remove(); } });
+      }, 400);
+    });
+    duoCur.parentNode.appendChild(nv);
+    duoCur = nv;
+    nv.src = srcFor(name);
+    vio.observe(nv);
+    nv.play().catch(() => {});
+  };
   duoTabs.forEach((t, i) => {
     t.addEventListener('click', () => {
       duoTabs.forEach(b => { b.setAttribute('aria-selected', b === t); b.tabIndex = b === t ? 0 : -1; });
       if (reduce) { duoVideo.dataset.clip = t.dataset.clip; duoVideo.previousElementSibling.src = `assets/video/${t.dataset.clip}.webp?v=${V}`; return; }
-      duoVideo.loadClip(t.dataset.clip);
+      swapDuo(t.dataset.clip);
     });
     t.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -859,7 +886,7 @@ section[id], #support { scroll-margin-top: 84px; }
   onScroll();
 
   // Screen switcher
-  const tabs = [...document.querySelectorAll('.tabs button')];
+  const tabs = [...document.querySelectorAll('#tourtabs button')];
   const shots = [...document.querySelectorAll('#switcher .screen img')];
   const left = [...document.querySelectorAll('.captions.left > div')];
   const right = [...document.querySelectorAll('.captions.right > div')];
