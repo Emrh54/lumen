@@ -101,6 +101,8 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .lede { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; line-height: 1.45; }
 .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .note { color: var(--dim); font-size: 13px; margin-top: 14px; }
+.note .whatsnew { display: inline-block; margin-top: 8px; color: var(--muted); font-weight: 500; text-decoration: none; }
+.note .whatsnew:hover { color: var(--fg); }
 
 .stage { position: relative; height: clamp(560px, 74vw, 860px); margin-top: 48px; perspective: 1600px; }
 .stage .phone { position: absolute; left: 50%; top: 0; transition: transform .9s var(--ease); will-change: transform; }
@@ -370,7 +372,7 @@ section[id], #support { scroll-margin-top: 84px; }
       </a>
       <a class="pill ghost" href="#tour">Take the tour</a>
     </div>
-    <p class="note reveal d3">Free public beta, coming soon to the App Store. No ads. Your library stays in your iCloud.</p>
+    <p class="note reveal d3">Free public beta, coming soon to the App Store. No ads. Your library stays in your iCloud.<br><a class="whatsnew" href="whats-new/">Build 11 · What's new ›</a></p>
   </div>
 
   <div class="stage" id="stage" aria-hidden="true">
@@ -748,6 +750,7 @@ section[id], #support { scroll-margin-top: 84px; }
   <div class="wrap">
     <div class="links">
       <a href="#top">Lumen</a>
+      <a href="whats-new/">What's New</a>
       <a href="privacy/">Privacy Policy</a>
       <a href="#support">Support</a>
       <a href="https://www.themoviedb.org" rel="noopener">TMDB</a>
