@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's New · Lumen</title>
+<meta name="description" content="Release notes for every Lumen beta build.">
+<link rel="icon" href="../assets/icon.png">
+<script>
+// Same theme as the main page: the saved choice, else the system setting.
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('lumen-theme'); } catch (e) {}
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+})();
+</script>
+<style>
+:root { color-scheme: light dark; --fg: #111; --muted: #6b6b70; --bg: #fff; --rule: #e5e5ea; --chip: #f2f2f7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; --chip: #1c1c1e; } }
+:root[data-theme="dark"] { color-scheme: dark; --fg: #f2f2f7; --muted: #98989f; --bg: #000; --rule: #2c2c2e; --chip: #1c1c1e; }
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+.home { display: inline-block; margin: 0 0 8px; font-weight: 600; text-decoration: none; }
+h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
+.lede { color: var(--muted); margin: 0 0 8px; }
+article { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 28px; }
+article:first-of-type { margin-top: 28px; }
+h2 { font-size: 21px; margin: 0; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--fg); color: var(--bg); letter-spacing: 0; }
+.meta { color: var(--muted); font-size: 15px; margin: 4px 0 16px; }
+ul { padding-inline-start: 22px; margin: 0; }
+li { margin: 0 0 10px; }
+li ul { margin-top: 8px; }
+b { font-weight: 600; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.foot { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px; font-size: 14px; color: var(--muted); }
+.foot a { margin-inline-end: 14px; }
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../">‹ Lumen</a>
+<h1>What's New</h1>
+<p class="lede">Lumen is in public beta on TestFlight. Here is what changed in each build, newest first.</p>
+
+<article id="build-11">
+<h2>Build 11 <span class="tag">Latest</span></h2>
+<p class="meta">Version 0.1.3 · December 19, 2026</p>
+<ul>
+<li><b>Smarter recommendations on Home.</b> "Because You Loved…" is built from a title you rated 4–5 stars or favourited, and changes daily. "Because You Watched…" follows what you watched most recently and skips titles you rated low. Both rows now have See All.</li>
+<li><b>See All pages, redesigned.</b> Lists open like Home instead of one long grid: a large header, genre chips that stay at the top while you scroll, and rows by genre with your most-watched genres first.</li>
+<li><b>Your platforms:</b> one row per streaming service you use, and each service opens split by genre.</li>
+<li><b>Coming Soon by month:</b> the next six months, without re-releases of old classics.</li>
+<li><b>Genre filters on full lists:</b> a chip bar narrows any grid to a single genre.</li>
+<li><b>Discover follows your taste.</b> The genre row on Discover now shows your most-watched genre.</li>
+<li><b>Choose your cover (Pro).</b> Open a title's artwork and tap Use as Cover to pick which textless poster or backdrop appears at the top of its page. It syncs across your devices.</li>
+<li><b>Import, redesigned.</b> Import is grouped into Apps (Letterboxd, Showline, AniList) and Streaming Services (Netflix), each with step-by-step instructions.</li>
+<li><b>AniList import.</b> Enter your AniList username to bring in your anime list.</li>
+<li><b>Better anime support.</b> Anime seasons show their proper names, and long-running shows are split into their real seasons.</li>
+<li><b>iPhone Duo:</b>
+  <ul>
+  <li>The Completed page uses the wide display, with shelves on one side and the selected title's details on the other.</li>
+  <li>Header artwork on list pages scales with the open display instead of being cut to a thin strip.</li>
+  </ul>
+</li>
+<li><b>Privacy policy updated</b> to cover AniList and Netflix imports.</li>
+</ul>
+</article>
+
+<article id="build-10">
+<h2>Build 10</h2>
+<p class="meta">Version 0.1.3 · December 18, 2026</p>
+<ul>
+<li><b>Import from Netflix.</b> Download your viewing history from netflix.com (Account › Profiles › Viewing activity › Download all) and choose the file in Settings › Import › Netflix.</li>
+<li><b>Smoother Home.</b> Scrolling is smoother while the featured hero is on screen, especially with large libraries and on iPhone Duo.</li>
+<li><b>Trakt:</b> a note on connecting players like Stremio, Plex, Infuse, Kodi and Jellyfin. Repeated Trakt entries for the same viewing are now counted once.</li>
+<li>Fixed a crash that could happen when leaving the app right after a change.</li>
+</ul>
+</article>
+
+<article id="build-8">
+<h2>Build 8</h2>
+<p class="meta">Version 0.1.3 · December 17, 2026</p>
+<ul>
+<li><b>Title pages:</b> smoother scrolling, artwork and buttons no longer shift when the page opens, posters appear without waiting, and More expands the overview downward.</li>
+<li><b>Search:</b> results no longer reload when you come back from a title.</li>
+<li><b>Widgets:</b> the Airing Soon widget is redesigned with posters, groups episodes released together into one line, and comes in a new small size. You can open different shows from a widget one after another.</li>
+<li><b>Age assurance:</b> where the law requires it, Lumen uses Apple's age range feature. The privacy policy was updated to match.</li>
+</ul>
+</article>
+
+<article id="build-7">
+<h2>Build 7</h2>
+<p class="meta">Version 0.1.3 · December 16, 2026</p>
+<ul>
+<li><b>Artwork:</b> on some devices posters, backdrops and trailer images stayed as empty grey boxes. They all load now.</li>
+<li><b>Home:</b> title logos, genres and the In Theaters label on the large slides show reliably.</li>
+<li><b>Search:</b> the keyboard opens when you tap the search field.</li>
+<li><b>Title pages</b> open without waiting, and the app is smoother overall, especially on older iPhones.</li>
+</ul>
+</article>
+
+<article id="build-5">
+<h2>Build 5</h2>
+<p class="meta">Version 0.1.3 · December 15, 2026</p>
+<ul>
+<li><b>Posters on every network.</b> If a picture doesn't arrive within a few seconds, Lumen also fetches it from its own backup server, so posters no longer stay grey.</li>
+<li><b>Signing in is optional.</b> Tap Continue Without Account on the first screen. Your library still syncs through iCloud; signing in only adds alerts that arrive while the app is closed.</li>
+</ul>
+</article>
+
+<article id="build-1">
+<h2>First public beta</h2>
+<p class="meta">Version 0.1.3 · December 14, 2026</p>
+<ul>
+<li>Track every film and episode you watch, with Up Next, the Calendar, Statistics and your yearly Wrapped.</li>
+<li>Mark episodes watched right from the Up Next widget, and follow a countdown to a new episode as a Live Activity.</li>
+</ul>
+</article>
+
+<p class="foot"><a href="../">Lumen</a><a href="https://testflight.apple.com/join/e8Nz8Z3D">Join the beta</a><a href="../privacy/">Privacy Policy</a></p>
+</main>
+</body>
+</html>
