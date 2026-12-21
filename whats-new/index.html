@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" hreflang="tr" href="https://emrh54.github.io/lumen/whats-new/tr/">
 <meta property="og:title" content="What's New · Lumen">
 <meta property="og:description" content="Release notes for every Lumen beta build.">
 <meta property="og:image" content="https://emrh54.github.io/lumen/assets/og.jpg">
@@ -64,6 +65,8 @@ a { color: inherit; }
 .theme-btn .moon { display: none; }
 :root[data-theme="light"] .theme-btn .sun { display: none; }
 :root[data-theme="light"] .theme-btn .moon { display: block; }
+.lang { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--muted); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--ghost); }
+.lang:hover { color: var(--fg); }
 .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; text-decoration: none; font-weight: 600; background: var(--fg); color: var(--on-fg); padding: 12px 22px; font-size: 16px; transition: transform .25s var(--ease); }
 .pill:hover { transform: translateY(-1px) scale(1.02); }
 .pill.small { padding: 8px 16px; font-size: 14px; }
@@ -177,6 +180,7 @@ footer a:hover { color: var(--fg); }
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="../"><img src="../assets/icon.png" alt="">Lumen</a>
+    <a class="lang" href="tr/" hreflang="tr" lang="tr">Türkçe</a>
     <button class="theme-btn" id="themebtn" type="button" aria-label="Switch to light appearance">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
