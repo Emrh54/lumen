@@ -26,6 +26,7 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 </head>
 <body>
 <main>
+<a class="home" href="../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Privacy Policy</h1>
 <p class="date">Effective: December 18, 2026</p>
 <p>Lumen is a film and TV tracking app. This policy explains what data Lumen handles, where it is kept and what you can do about it. "We" means Emrah BAŞTAN, the developer of Lumen.</p>
@@ -89,5 +90,11 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <p>Questions or requests: Emrah BAŞTAN · <a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
 <nav class="langs"><a href="./" lang="en" aria-current="page">English</a><a href="ar/" lang="ar">العربية</a><a href="de/" lang="de">Deutsch</a><a href="es/" lang="es">Español</a><a href="fr/" lang="fr">Français</a><a href="hi/" lang="hi">हिन्दी</a><a href="id/" lang="id">Bahasa Indonesia</a><a href="it/" lang="it">Italiano</a><a href="ja/" lang="ja">日本語</a><a href="ko/" lang="ko">한국어</a><a href="pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="ru/" lang="ru">Русский</a><a href="tr/" lang="tr">Türkçe</a><a href="zh-Hans/" lang="zh-Hans">简体中文</a><a href="zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
 </main>
+<script>
+if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(a => {
+  const h = a.getAttribute('href');
+  if (!/^[a-z]+:|^#|^\//i.test(h) && h.endsWith('/')) a.setAttribute('href', h + 'index.html');
+});
+</script>
 </body>
 </html>

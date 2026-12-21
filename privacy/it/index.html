@@ -26,6 +26,7 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 </head>
 <body>
 <main>
+<a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Informativa sulla privacy</h1>
 <p class="date">In vigore dal: 18 dicembre 2026</p>
 <p>Lumen è un'app per seguire film e serie TV. Questa informativa spiega quali dati tratta Lumen, dove vengono conservati e cosa puoi fare. "Noi" indica Emrah BAŞTAN, lo sviluppatore di Lumen.</p>
@@ -89,5 +90,11 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <p>Domande o richieste: Emrah BAŞTAN · <a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
 <nav class="langs"><a href="../" lang="en">English</a><a href="../ar/" lang="ar">العربية</a><a href="../de/" lang="de">Deutsch</a><a href="../es/" lang="es">Español</a><a href="../fr/" lang="fr">Français</a><a href="../hi/" lang="hi">हिन्दी</a><a href="../id/" lang="id">Bahasa Indonesia</a><a href="../it/" lang="it" aria-current="page">Italiano</a><a href="../ja/" lang="ja">日本語</a><a href="../ko/" lang="ko">한국어</a><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="../pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="../ru/" lang="ru">Русский</a><a href="../tr/" lang="tr">Türkçe</a><a href="../zh-Hans/" lang="zh-Hans">简体中文</a><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
 </main>
+<script>
+if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(a => {
+  const h = a.getAttribute('href');
+  if (!/^[a-z]+:|^#|^\//i.test(h) && h.endsWith('/')) a.setAttribute('href', h + 'index.html');
+});
+</script>
 </body>
 </html>
