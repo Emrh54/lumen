@@ -419,7 +419,7 @@ section[id], #support { scroll-margin-top: 84px; }
     <div class="media pair reveal d1">
       <div class="halo" style="background-image:url(assets/video/3d.webp?v=2)"></div>
       <div class="phone"><div class="screen"><img src="assets/m-johnwick.webp" alt="John Wick in Lumen" loading="lazy"></div></div>
-      <div class="phone"><div class="screen"><video data-clip="3d" muted loop playsinline preload="none" poster="assets/video/3d.webp?v=2" aria-label="Cinematic 3D Artwork on The Odyssey: the poster moves with the phone"></video></div></div>
+      <div class="phone"><div class="screen"><video data-clip="3d" muted loop playsinline preload="none" aria-label="Cinematic 3D Artwork on The Odyssey: the poster moves with the phone"></video></div></div>
     </div>
   </div>
 </section>
@@ -802,11 +802,10 @@ section[id], #support { scroll-margin-top: 84px; }
   // leaves a blank: the video only shows once it plays, and a format the browser refuses gives way
   // to the other one, then to the still.
   videos.forEach(v => {
+    // A clip without a poster (the 3D one) just plays: no still in front of it.
     const still = document.createElement('img');
-    still.className = 'still'; still.alt = ''; still.src = v.poster;
-    v.before(still);
-    v.removeAttribute('poster');
-    v.classList.add('waiting');
+    still.className = 'still'; still.alt = '';
+    if (v.poster) { still.src = v.poster; v.before(still); v.removeAttribute('poster'); v.classList.add('waiting'); }
     v.addEventListener('playing', () => { v.classList.remove('waiting'); still.classList.add('gone'); });
     v.addEventListener('error', () => {
       if (v.dataset.k === '0') { v.dataset.k = '1'; v.src = srcFor(v.dataset.clip, 1); if (!reduce) v.play().catch(() => {}); }
