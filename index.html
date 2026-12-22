@@ -3,27 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What's New · Lumen</title>
-<meta name="description" content="Release notes for every Lumen beta build, newest first.">
+<title>Lumen · Films and shows, in their best light</title>
+<meta name="description" content="Lumen is a film and TV tracker for iPhone and iPad. Up Next, a calendar of new episodes, where to watch, Academy Awards, stats and spoiler protection, in cinematic artwork and Liquid Glass.">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="../assets/icon.png">
-<link rel="apple-touch-icon" href="../assets/icon.png">
-<link rel="canonical" href="https://emrh54.github.io/lumen/whats-new/">
-<link rel="alternate" hreflang="tr" href="https://emrh54.github.io/lumen/whats-new/tr/">
-<meta property="og:title" content="What's New · Lumen">
-<meta property="og:description" content="Release notes for every Lumen beta build.">
+<link rel="canonical" href="https://emrh54.github.io/lumen/">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumen · Films and shows, in their best light">
+<meta property="og:description" content="A film and TV tracker for iPhone and iPad, with cinematic artwork, Up Next, a calendar of new episodes and where to watch.">
 <meta property="og:image" content="https://emrh54.github.io/lumen/assets/og.jpg">
+<meta property="og:url" content="https://emrh54.github.io/lumen/">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 (() => {
   const store = { get: () => { try { return localStorage.getItem('lumen-theme'); } catch { return null; } },
                   set: v => { try { localStorage.setItem('lumen-theme', v); } catch {} } };
+  const saved = store.get();
   const sys = matchMedia('(prefers-color-scheme: light)');
   const apply = t => {
     document.documentElement.dataset.theme = t;
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = t === 'light' ? '#fbfbfd' : '#000000';
   };
-  apply(store.get() || (sys.matches ? 'light' : 'dark'));
+  apply(saved || (sys.matches ? 'light' : 'dark'));
   sys.addEventListener('change', e => { if (!store.get()) apply(e.matches ? 'light' : 'dark'); });
   window.lumenTheme = apply; window.lumenThemeStore = store;
 })();
@@ -31,167 +34,331 @@
 <style>
 :root {
   --bg: #000; --fg: #f5f5f7; --muted: #a1a1a6; --dim: #6e6e73; --line: rgba(255,255,255,.12);
-  --card: rgba(255,255,255,.055); --gold: #e9b45c;
+  --card: rgba(255,255,255,.055); --gold: #e9b45c; --gold-hi: #ffe0a3;
   --on-fg: #000; --nav: rgba(0,0,0,.62); --ghost: rgba(255,255,255,.1); --soft-a: #fff; --soft-b: #8d8d93;
   --glow-k: 1; --tile-a: rgba(255,255,255,.07); --tile-b: rgba(255,255,255,.02); --tile-shadow: none;
-  --icon-bg: rgba(255,255,255,.08);
+  --notif-bg: rgba(60,60,67,.42); --notif-fg: #d1d1d6; --notif-line: rgba(255,255,255,.1);
   --ease: cubic-bezier(.2,.8,.2,1);
+  --wrap: 1180px;
 }
 :root[data-theme="light"] {
   --bg: #fbfbfd; --fg: #1d1d1f; --muted: #6e6e73; --dim: #86868b; --line: rgba(0,0,0,.1);
-  --card: rgba(0,0,0,.035); --gold: #b47a1c;
+  --card: rgba(0,0,0,.035); --gold: #b47a1c; --gold-hi: #d9a23f;
   --on-fg: #fff; --nav: rgba(251,251,253,.72); --ghost: rgba(0,0,0,.05); --soft-a: #1d1d1f; --soft-b: #86868b;
   --glow-k: .45; --tile-a: #fff; --tile-b: #fff; --tile-shadow: 0 24px 60px -36px rgba(0,0,0,.28);
-  --icon-bg: rgba(0,0,0,.05);
+  --notif-bg: rgba(255,255,255,.78); --notif-fg: #3a3a3c; --notif-line: rgba(0,0,0,.08);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
-body { margin: 0; color: var(--fg); background: var(--bg); overflow-x: hidden;
+html { background: var(--bg); color-scheme: dark; transition: background .3s; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--fg); background: var(--bg); overflow-x: hidden;
   font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased; }
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 .display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif; }
 
-/* Nav */
-.nav { position: fixed; inset: 0 0 auto; z-index: 50; background: var(--nav); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.01em; margin-right: auto; }
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; transition: background .4s var(--ease), border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+.nav.solid { background: var(--nav); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
 .brand img { width: 30px; height: 30px; border-radius: 8px; }
+.nav nav { display: flex; gap: 26px; margin-left: auto; font-size: 14px; color: var(--muted); }
+.nav nav a { text-decoration: none; transition: color .2s; }
+.nav nav a:hover { color: var(--fg); }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; text-decoration: none; font-weight: 600;
+  background: var(--fg); color: var(--on-fg); padding: 12px 22px; font-size: 16px; transition: transform .25s var(--ease), background .25s;
+}
+.pill:hover { transform: translateY(-1px) scale(1.02); }
+.pill.small { padding: 8px 16px; font-size: 14px; }
+.pill.ghost { background: var(--ghost); color: var(--fg); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.pill svg { width: 18px; height: 18px; }
+
+/* ---------- Phone: the product owner's iPhone mockups (transparent PNG / alpha video, shadow included) ----------
+   --w is the width of the phone's screen; the image is wider because it carries the frame and shadow. */
+.phone { --w: 300px; width: calc(var(--w) * 1.18); aspect-ratio: 640 / 1250; position: relative; flex: none; }
+.phone .screen { position: absolute; inset: 0; }
+.phone .screen img, .phone .screen video { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.duo-mock { width: 100%; aspect-ratio: 1200 / 912; position: relative; }
+.duo-mock video, .duo-mock img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; padding: 104px 0 0; overflow: hidden; isolation: isolate; }
+.hero .glow { position: absolute; inset: -10%; z-index: -2; background-size: cover; background-position: center 30%; filter: blur(90px) saturate(1.4); opacity: calc(.55 * var(--glow-k)); transform: scale(1.1); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 80% 60% at 50% 30%, transparent, var(--bg) 75%), linear-gradient(transparent 60%, var(--bg)); }
+.hero .copy { text-align: center; max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; letter-spacing: .02em; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.eyebrow img { width: 24px; height: 24px; border-radius: 6px; }
+h1 { font-size: clamp(46px, 8.4vw, 104px); line-height: .98; letter-spacing: -.045em; margin: 24px 0 22px; font-weight: 700; }
+h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; line-height: 1.45; }
+.ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.note { color: var(--dim); font-size: 13px; margin-top: 14px; }
+.newbadge { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .25s var(--ease), border-color .25s; }
+.newbadge:hover { transform: translateY(-1px); border-color: var(--muted); }
+.newbadge .nb-tag { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #1d1d1f; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; }
+.newbadge svg { width: 14px; height: 14px; color: var(--muted); }
+
+.stage { position: relative; height: clamp(560px, 74vw, 860px); margin-top: 48px; perspective: 1600px; }
+.stage .phone { position: absolute; left: 50%; top: 0; transition: transform .9s var(--ease); will-change: transform; }
+.stage .p-center { --w: clamp(250px, 27vw, 340px); transform: translateX(-50%) translateY(calc(var(--p, 0) * -40px)); z-index: 3; }
+.stage .p-left  { --w: clamp(210px, 23vw, 290px); top: 60px; transform: translateX(calc(-50% - var(--spread))) rotate(-6deg) translateY(calc(var(--p, 0) * 30px)); z-index: 2; opacity: .92; }
+.stage .p-right { --w: clamp(210px, 23vw, 290px); top: 60px; transform: translateX(calc(-50% + var(--spread))) rotate(6deg) translateY(calc(var(--p, 0) * 30px)); z-index: 2; opacity: .92; }
+.stage { --spread: clamp(180px, 25vw, 330px); }
+.stage .p-far-left, .stage .p-far-right { --w: clamp(180px, 19vw, 240px); top: 150px; z-index: 1; opacity: .5; filter: saturate(.8); }
+.stage .p-far-left  { transform: translateX(calc(-50% - var(--spread) * 1.85)) rotate(-11deg) translateY(calc(var(--p, 0) * 70px)); }
+.stage .p-far-right { transform: translateX(calc(-50% + var(--spread) * 1.85)) rotate(11deg) translateY(calc(var(--p, 0) * 70px)); }
+.stage::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--bg) 85%); z-index: 4; pointer-events: none; }
+
+/* ---------- Sections ---------- */
+section { position: relative; }
+.block { padding: clamp(72px, 9vw, 120px) 0; }
+.kicker { color: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: .01em; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+.kicker svg { width: 18px; height: 18px; }
+h2 { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 22px; font-weight: 700; }
+h3 { font-size: 22px; letter-spacing: -.02em; margin: 0 0 8px; }
+.body { font-size: clamp(18px, 1.7vw, 21px); color: var(--muted); max-width: 520px; line-height: 1.5; margin: 0; }
+.body b { color: var(--fg); font-weight: 600; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 88px); align-items: center; }
+.split.flip .text { order: 2; }
+.split > * { min-width: 0; }
+.split .media { display: flex; justify-content: center; position: relative; isolation: isolate; }
+.split .media .halo { position: absolute; inset: 10% 0; z-index: -1; background-size: cover; background-position: center; filter: blur(80px) saturate(1.5); opacity: calc(.5 * var(--glow-k)); border-radius: 50%; }
+.points { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; }
+.points li { display: flex; gap: 12px; color: var(--muted); font-size: 16px; }
+.points li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); margin-top: 9px; }
+
+/* Duo of phones */
+.pair { display: flex; gap: clamp(16px, 2vw, 28px); justify-content: center; align-items: flex-start; }
+.pair .phone { --w: clamp(170px, 16vw, 230px); }
+.pair .phone:nth-child(2) { margin-top: 70px; }
+
+/* Showcase switcher */
+.showcase { text-align: center; }
+.showcase .body { margin: 0 auto; }
+.tabs { display: inline-flex; gap: 4px; padding: 5px; margin: 40px auto 48px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); flex-wrap: wrap; justify-content: center; }
+.tabs button { all: unset; cursor: pointer; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--muted); transition: color .25s, background .35s var(--ease); }
+.tabs button[aria-selected="true"] { background: var(--fg); color: var(--on-fg); }
+.tabs button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.switcher { display: grid; grid-template-columns: 1fr auto 1fr; gap: 56px; align-items: center; }
+.switcher .phone { --w: clamp(260px, 26vw, 330px); }
+.switcher .screen img { opacity: 0; transform: scale(1.04); }
+.switcher .screen img.on { opacity: 1; transform: none; }
+.captions { position: relative; min-height: 180px; text-align: left; }
+.captions > div { position: absolute; inset: 0; opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none; }
+.captions > div.on { opacity: 1; transform: none; pointer-events: auto; }
+.captions p { color: var(--muted); margin: 0; font-size: 17px; }
+.captions.left { text-align: right; }
+.captions.left p { margin-left: auto; max-width: 300px; }
+.captions.right p { max-width: 300px; }
+.captions .stat { font-size: 54px; font-weight: 700; letter-spacing: -.04em; line-height: 1; margin-bottom: 8px; }
+
+.duo { text-align: center; }
+.duo .body { margin: 0 auto; }
+.duo .tabs { margin: 40px auto 24px; }
+.duo-mock { max-width: min(1040px, calc((100vh - 200px) * 1.3)); margin: 0 auto; isolation: isolate; }
+.duo-mock .halo { position: absolute; inset: 15% 10%; z-index: -1; background-size: cover; background-position: center; filter: blur(90px) saturate(1.5); opacity: calc(.45 * var(--glow-k)); border-radius: 50%; }
+.duo-mock video { transition: opacity .35s var(--ease); }
+video.waiting { opacity: 0; }
+.still.gone { visibility: hidden; transition: visibility 0s .3s; }
+.duo-mock .still, .phone .screen .still { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+.duo-mock video, .phone .screen video { z-index: 1; transition: opacity .3s var(--ease); }
+/* Notifications */
+.notes { display: grid; gap: 12px; margin-top: 36px; max-width: 420px; }
+.notif {
+  display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: start; padding: 14px 16px; border-radius: 22px;
+  background: var(--notif-bg); border: 1px solid var(--notif-line); backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%);
+  box-shadow: 0 20px 40px -20px rgba(0,0,0,calc(.25 + .45 * var(--glow-k)));
+}
+.notif img { width: 38px; height: 38px; border-radius: 9px; }
+.notif b { display: block; font-size: 15px; }
+.notif span { font-size: 14px; color: var(--notif-fg); }
+.notif time { font-size: 12px; color: var(--muted); }
+
+/* Platforms marquee */
+.platforms { text-align: center; }
+.marquee { margin-top: 48px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee .row { display: flex; gap: 14px; width: max-content; animation: slide 40s linear infinite; }
+.marquee .row span { display: inline-flex; align-items: center; gap: 14px; padding: 10px 22px 10px 10px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); font-size: 18px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.marquee .row img { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--line); }
+@keyframes slide { to { transform: translateX(-50%); } }
+.badge-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); }
+.badge svg { width: 16px; height: 16px; }
+
+/* Bento */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 56px; }
+.tile { position: relative; overflow: hidden; border-radius: 34px; background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); border: 1px solid var(--line); padding: 34px; min-height: 300px; isolation: isolate; }
+.tile h3 { font-size: 26px; }
+.tile p { color: var(--muted); margin: 0; max-width: 360px; }
+.tile .big { font-size: clamp(44px, 4.8vw, 64px); font-weight: 700; letter-spacing: -.05em; line-height: 1; margin: 6px 0 10px; }
+.tile.gold .big { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tile > :not(.peek):not(.glowbg):not(.globe) { position: relative; z-index: 2; }
+/* The phone follows the text (never under it); only its top part counts toward the tile height, the rest is cut off. */
+.tile .peek { position: relative; --w: 280px; --show: 316px; z-index: 1; margin: 56px auto calc(var(--show) - var(--w) * 1.18 * 1250 / 640); transition: transform .8s var(--ease); }
+.tile:hover .peek { transform: translateY(-16px); }
+.t-oscar, .t-stats, .t-world, .t-people { text-align: center; }
+.t-oscar p, .t-stats p, .t-world p, .t-people p { margin: 0 auto; }
+.canon-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.canon-list span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 500; }
+.canon-list span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.t-world p { max-width: 460px; }
+.t-people p { max-width: 380px; }
+.tile .glowbg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; filter: blur(60px) saturate(1.4); opacity: calc(.35 * var(--glow-k)); }
+.t-oscar { grid-column: span 7; min-height: 640px; }
+.t-stats { grid-column: span 5; min-height: 640px; }
+.t-lists { grid-column: span 12; min-height: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 40px; align-items: center; }
+.t-lists h3, .t-lists .big { grid-column: 1; }
+.t-lists p { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.t-lists .canon-list { grid-column: 1 / -1; }
+.t-world { grid-column: span 7; min-height: 640px; }
+.t-people { grid-column: span 5; min-height: 640px; }
+.t-small { grid-column: span 4; min-height: 220px; }
+.t-small svg { width: 30px; height: 30px; margin-bottom: 18px; }
+
+/* Privacy */
+.privacy { text-align: center; }
+.privacy .body { margin: 0 auto; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; text-align: left; }
+.trio .tile { min-height: 0; }
+.trio svg { width: 34px; height: 34px; margin-bottom: 22px; }
+
+/* Final */
+.final { text-align: center; padding: clamp(80px, 10vw, 140px) 0; overflow: hidden; isolation: isolate; }
+.final .glow { position: absolute; inset: 8% 0; -webkit-mask-image: radial-gradient(ellipse 60% 50% at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 60% 50% at center, #000 30%, transparent 75%); z-index: -1; background-size: cover; background-position: center; filter: blur(110px) saturate(1.5); opacity: calc(.45 * var(--glow-k)); }
+.final::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, transparent 20%, var(--bg) 75%); }
+.final .icon { width: 120px; height: 120px; border-radius: 27px; margin: 0 auto 34px; box-shadow: 0 30px 80px -10px rgba(255,170,80,.35), 0 0 0 1px rgba(255,255,255,.1); }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--dim); font-size: 13px; }
+footer .wrap { display: grid; gap: 18px; }
+footer .links { display: flex; gap: 22px; flex-wrap: wrap; color: var(--muted); }
+footer .links a { text-decoration: none; }
+footer .links a:hover { color: var(--fg); }
+footer .tmdb img { width: 44px; height: 44px; border-radius: 10px; }
+footer p { margin: 0; max-width: 820px; line-height: 1.6; }
+
+/* Light: the blurred-phone glows turn into grey smudges on white, and the mockups carry their own shadow. */
+:root[data-theme="light"] :is(.hero .glow, .halo, .tile .glowbg, .final .glow) { display: none; }
+:root[data-theme="light"] .stage .p-far-left, :root[data-theme="light"] .stage .p-far-right { opacity: .7; }
+section[id], #support { scroll-margin-top: 84px; }
+/* Theme toggle */
 .theme-btn { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); border: 1px solid var(--line); background: var(--ghost); flex: none; }
 .theme-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .theme-btn svg { width: 18px; height: 18px; }
 .theme-btn .moon { display: none; }
 :root[data-theme="light"] .theme-btn .sun { display: none; }
 :root[data-theme="light"] .theme-btn .moon { display: block; }
-.lang { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--muted); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--ghost); }
-.lang:hover { color: var(--fg); }
-.pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; text-decoration: none; font-weight: 600; background: var(--fg); color: var(--on-fg); padding: 12px 22px; font-size: 16px; transition: transform .25s var(--ease); }
-.pill:hover { transform: translateY(-1px) scale(1.02); }
-.pill.small { padding: 8px 16px; font-size: 14px; }
 
-/* Hero */
-.hero { position: relative; padding: 140px 0 40px; text-align: center; isolation: isolate; overflow: hidden; }
-.hero .glow { position: absolute; inset: -20% -10% 0; z-index: -2; background: url(../assets/m-netflix.webp?v=1) center 20% / cover; filter: blur(100px) saturate(1.5); opacity: calc(.4 * var(--glow-k)); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 70% at 50% 20%, transparent, var(--bg) 75%); }
-:root[data-theme="light"] .hero .glow { display: none; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
-.eyebrow img { width: 24px; height: 24px; border-radius: 6px; }
-h1 { font-size: clamp(44px, 7.4vw, 88px); line-height: 1; letter-spacing: -.045em; margin: 22px 0 18px; font-weight: 700; }
-h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 600px; margin: 0 auto 30px; line-height: 1.45; }
-.jump { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-.jump a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); transition: color .2s, background .2s; }
-.jump a:hover { color: var(--fg); }
-.jump a.cur { background: var(--fg); color: var(--on-fg); border-color: transparent; }
+/* Languages */
+.langs { text-align: center; }
+.langs .body { margin: 0 auto; }
+.lang-cloud { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 900px; margin: 40px auto 0; }
+.lang-cloud span { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 17px; font-weight: 500; }
 
-/* Latest build */
-.latest { padding: 50px 0 30px; scroll-margin-top: 70px; }
-.feature { position: relative; border-radius: 34px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); overflow: hidden; isolation: isolate; }
-.feature .head { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; border-bottom: 1px solid var(--line); }
-.feature .txt { padding: 48px 0 44px 48px; }
-.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
-.badge .tag { background: var(--fg); color: var(--on-fg); padding: 4px 10px; border-radius: 999px; font-size: 12px; letter-spacing: .02em; }
-.feature h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.02; letter-spacing: -.04em; margin: 16px 0 14px; }
-.feature .sub { color: var(--muted); margin: 0; font-size: 19px; max-width: 460px; }
-.feature .art { position: relative; height: 380px; overflow: hidden; display: flex; justify-content: center; }
-.feature .art .halo { position: absolute; inset: 25% 5% -20%; z-index: -1; background: url(../assets/m-netflix.webp?v=1) center / cover; filter: blur(70px) saturate(1.5); opacity: calc(.6 * var(--glow-k)); border-radius: 50%; }
-:root[data-theme="light"] .feature .art .halo { display: none; }
-.feature .art img { width: 300px; height: auto; margin-top: 44px; align-self: flex-start; }
-.feature .body { padding: 40px 48px 44px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 34px; }
-.item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
-.ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--icon-bg); border: 1px solid var(--line); }
-.ico svg { width: 20px; height: 20px; }
-.item h3 { margin: 1px 0 4px; font-size: 16px; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
-.pro { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--gold); border: 1px solid currentColor; border-radius: 6px; padding: 1px 5px; }
-.also { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
-.also h4 { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
-.also ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 34px; }
-.also li { color: var(--muted); font-size: 15px; padding-left: 18px; position: relative; }
-.also li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
-.also b { color: var(--fg); font-weight: 600; }
+/* Pricing */
+.pricing { text-align: center; }
+.pricing .body { margin: 0 auto; }
+.plans { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin: 56px auto 0; max-width: 940px; text-align: left; }
+.plan h3 { font-size: 28px; margin-bottom: 4px; }
+.plan .price { font-size: 17px; color: var(--muted); margin: 0 0 26px; }
+.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.plan li { display: flex; gap: 12px; font-size: 16px; }
+.plan li svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.plan.pro { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.plan.pro h3 { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 26px; }
+.prices div { border: 1px solid var(--line); border-radius: 18px; padding: 14px 12px; background: var(--card); }
+.prices b { display: block; font-size: 22px; letter-spacing: -.02em; }
+.prices small { color: var(--muted); font-size: 13px; }
+.fine { color: var(--dim); font-size: 13px; margin-top: 18px; }
 
-/* Timeline */
-.earlier { padding: 70px 0 40px; }
-/* A small build above the featured one: the same timeline card, just under its own heading. */
-.earlier.recent { padding: 50px 0 0; }
-.earlier.recent > .wrap > p { margin-bottom: 28px; }
-.earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
-.earlier > .wrap > p { color: var(--muted); margin: 0 0 40px; }
-.timeline { position: relative; display: grid; gap: 22px; }
-.timeline::before { content: ""; position: absolute; left: 89px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(var(--line), var(--line) 85%, transparent); }
-.build { display: grid; grid-template-columns: 70px 1fr; gap: 40px; scroll-margin-top: 80px; }
-.when { text-align: right; padding-top: 22px; position: relative; }
-.when .num { font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1; display: block; }
-.when .date { font-size: 13px; color: var(--dim); display: block; margin-top: 6px; }
-.when::after { content: ""; position: absolute; right: -25px; top: 32px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
-.card { border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); padding: 26px 28px; }
-.card h3 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.02em; }
-.card .meta { color: var(--dim); font-size: 14px; margin: 0 0 16px; }
-.card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.card li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
-.card li b { color: var(--fg); font-weight: 600; }
-.chip { font-size: 11.5px; font-weight: 600; letter-spacing: .02em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); white-space: nowrap; min-width: 64px; text-align: center; }
-.chip.new { background: var(--fg); color: var(--on-fg); border-color: transparent; }
-.chip.fix { color: var(--muted); }
-.build.first .when::after { background: var(--fg); border-color: var(--fg); }
-/* A build card with a phone peeking up from its bottom edge, beside the notes. */
-.card.with-art { display: grid; grid-template-columns: 1fr 200px; gap: 0 30px; padding-bottom: 0; overflow: hidden; }
-.card.with-art .notes { padding-bottom: 26px; }
-.card .peek { align-self: end; height: 250px; overflow: hidden; display: flex; justify-content: center; }
-.card .peek img { width: 200px; height: auto; align-self: flex-start; }
-
-/* Closing */
-.final { text-align: center; padding: 80px 0 100px; }
-.final img { width: 72px; height: 72px; border-radius: 18px; margin: 0 auto 22px; box-shadow: 0 20px 50px -20px rgba(233,180,92,.5); }
-.final h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.035em; margin: 0 0 10px; }
-.final p { color: var(--muted); margin: 0 0 26px; }
-footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--dim); font-size: 13px; }
-footer .wrap { display: flex; gap: 22px; flex-wrap: wrap; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--fg); }
+/* FAQ */
+.faq { max-width: 820px; }
+.faq h2 { text-align: center; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-size: 19px; font-weight: 600; letter-spacing: -.01em; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 300; color: var(--muted); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { margin: 0 0 22px; color: var(--muted); font-size: 17px; max-width: 700px; }
+.support { margin-top: 56px; text-align: center; }
+.support .tile { display: inline-block; min-height: 0; text-align: center; padding: 30px 40px; }
+.support a { font-weight: 600; }
 
 /* Reveal */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+.reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; }
 
-@media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 760px) {
-  .feature .head { grid-template-columns: 1fr; }
-  .feature .txt { padding: 32px 24px 8px; }
-  .feature .art { height: 300px; }
-  .feature .art img { width: 250px; margin-top: 24px; }
-  .feature .body { padding: 28px 24px 30px; }
-  .grid, .also ul { grid-template-columns: 1fr; gap: 20px; }
-  .also ul { gap: 10px; }
+@media (max-width: 900px) {
+  .nav nav { display: none; }
+  .nav .theme-btn { margin-left: auto; }
+  .split, .switcher { grid-template-columns: 1fr; gap: 44px; }
+  .split.flip .text { order: 0; }
+  .split .text { text-align: center; }
+  .split .body, .notes { margin-left: auto; margin-right: auto; }
+  .points { text-align: left; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .captions { min-height: 120px; text-align: center; }
+  .captions.left, .captions.right { text-align: center; }
+  .captions p { margin: 0 auto; }
+  .captions.left { order: 2; } .switcher .phone { order: 1; margin: 0 auto; } .captions.right { order: 3; text-align: center; }
+  .bento { grid-template-columns: 1fr; }
+  .bento > .tile { grid-column: auto; }
+  .t-oscar, .t-stats, .t-world, .t-people { min-height: 600px; }
+  .t-lists { display: block; }
+  .t-lists p { margin-top: 10px; }
+  .tile .peek { --w: 250px; --show: 300px; margin-top: 48px; }
+  .trio { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  .stage .p-far-left, .stage .p-far-right { display: none; }
+  .stage { --spread: 34vw; height: 150vw; max-height: 760px; }
+  .stage .p-center { --w: 56vw; }
+  .stage .p-left, .stage .p-right { --w: 46vw; top: 40px; opacity: .7; }
 }
-@media (max-width: 600px) {
-  .nav .pill { display: none; }
-  .hero { padding-top: 116px; }
-  .timeline::before { left: 7px; }
-  .build { grid-template-columns: 1fr; gap: 10px; padding-left: 28px; }
-  .when { text-align: left; padding-top: 0; display: flex; align-items: baseline; gap: 10px; }
-  .when .num { font-size: 26px; }
-  .when .date { margin-top: 0; }
-  .card.with-art { grid-template-columns: 1fr; }
-  .card .peek { height: 230px; }
-  .when::after { left: -27px; right: auto; top: 9px; }
-  .card { padding: 22px 20px; }
-  .card li { grid-template-columns: 1fr; gap: 6px; }
-  .chip { justify-self: start; min-width: 0; }
+@media (max-width: 520px) {
+  .pair .phone { --w: 34vw; }
+  .pair { gap: 14px; }
+  .tile { padding: 26px; border-radius: 28px; }
+  .tabs { flex-wrap: nowrap; }
+  .duo .tabs { flex-wrap: wrap; }
+  .showcase .wrap { padding: 0 12px; }
+  .tabs button { padding: 8px 9px; font-size: 13px; }
+  .plan { padding: 26px 22px; }
+  .prices { gap: 8px; }
+  .prices div { padding: 12px 10px; }
+  .prices b { font-size: 19px; }
+  .prices small { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee .row { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+  .marquee .row span:nth-child(n+11) { display: none; }
+  .stage .phone, .switcher .screen img, .captions > div, .tile .peek { transition: none; }
 }
 </style>
 </head>
 <body>
-<header class="nav">
+
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/icon.png" alt="">Lumen</a>
-    <a class="lang" href="tr/" hreflang="tr" lang="tr">Türkçe</a>
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">Lumen</a>
+    <nav aria-label="Sections">
+      <a href="#tour">Tour</a>
+      <a href="#duo">iPhone Duo</a>
+      <a href="#cinephiles">For cinephiles</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
     <button class="theme-btn" id="themebtn" type="button" aria-label="Switch to light appearance">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -201,207 +368,434 @@ footer a:hover { color: var(--fg); }
 </header>
 
 <main>
-<section class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <span class="eyebrow"><img src="../assets/icon.png" alt="">Public beta on TestFlight</span>
-    <h1 class="display">What's new <span class="soft">in Lumen.</span></h1>
-    <p class="lede">Every beta build, newest first. Here is what changed and what got fixed.</p>
-    <nav class="jump" aria-label="Builds">
-      <a class="cur" href="#build-12">Build 12</a>
-      <a href="#build-11">11</a>
-      <a href="#build-10">10</a>
-      <a href="#build-8">8</a>
-      <a href="#build-7">7</a>
-      <a href="#build-5">5</a>
-      <a href="#build-1">First beta</a>
-    </nav>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="glow" style="background-image:url(assets/m-home.webp?v=2)"></div>
+  <div class="copy">
+    <span class="eyebrow reveal"><img src="assets/icon.png" alt="">For iPhone and iPad</span>
+    <h1 class="display reveal d1">Films and shows,<br><span class="soft">in their best light.</span></h1>
+    <p class="lede reveal d2">Lumen keeps track of every film and episode you watch, tells you when the next one airs and where to stream it, all in cinematic artwork and Liquid Glass.</p>
+    <div class="ctas reveal d3">
+      <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">
+        Join the beta on TestFlight
+      </a>
+      <a class="pill ghost" href="#tour">Take the tour</a>
+    </div>
+    <p class="note reveal d3">Free public beta for iPhone, iPad and iPhone Duo. Coming soon to the App Store. No ads, and your library stays in your iCloud.</p>
+    <a class="newbadge reveal d3" href="whats-new/"><span class="nb-tag">NEW</span>Build 12 · See what's new<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="phone p-far-left"><div class="screen"><img src="assets/m-calendar.webp?v=2" alt="" loading="lazy"></div></div>
+    <div class="phone p-left"><div class="screen"><img src="assets/m-johnwick.webp?v=2" alt=""></div></div>
+    <div class="phone p-center"><div class="screen"><img src="assets/m-home.webp?v=2" alt="Lumen home screen with Lucy in the hero"></div></div>
+    <div class="phone p-right"><div class="screen"><img src="assets/m-oscars.webp?v=2" alt=""></div></div>
+    <div class="phone p-far-right"><div class="screen"><img src="assets/m-stats.webp?v=2" alt="" loading="lazy"></div></div>
   </div>
 </section>
 
-<section class="earlier recent">
-  <div class="wrap">
-    <h2 class="display reveal">Latest build.</h2>
-    <p class="reveal">A quick fix on top of the big update below.</p>
-    <div class="timeline">
-
-      <article class="build first reveal" id="build-12">
-        <div class="when"><span class="num display">12</span><span class="date">Dec 22</span></div>
-        <div class="card with-art">
-          <div class="notes">
-          <h3>Short episodes, fixed</h3>
-          <p class="meta">Version 0.1.3 · December 22, 2026</p>
-          <ul>
-            <li><span class="chip fix">Fixed</span><span><b>"What should I watch?"</b> on the Shows tab with Short episodes kept spinning on some phones. It now fills in within a second or two, and "Another" really brings another show.</span></li>
-            <li><span class="chip">Improved</span><span><b>Thrilling</b> shows now include anime such as Hunter x Hunter and Bungo Stray Dogs. Kids' and family shows stay out.</span></li>
-            <li><span class="chip">Improved</span><span>Each suggestion leads with the genre that matches your mood, so a pick under Moving shows Drama first.</span></li>
-          </ul>
-          </div>
-          <div class="peek"><img src="../assets/m-tonight.webp?v=1" alt="The What should I watch? card on the Shows tab, suggesting From" loading="lazy"></div>
-        </div>
-      </article>
-
+<!-- ============ UP NEXT ============ -->
+<section class="block" id="tour">
+  <div class="wrap split">
+    <div class="text reveal">
+      <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Up Next</p>
+      <h2 class="display">Pick up right where you left off.</h2>
+      <p class="body">Every show you are watching lines up its next episode. <b>One tap marks it watched</b>, and the row glides on to the next one, into the next season when a season ends.</p>
+      <ul class="points">
+        <li>Mark films, episodes, whole seasons or whole shows, with the date.</li>
+        <li>Long-press an episode to mark everything before it.</li>
+        <li>Rewatches, ratings down to the episode, and a film diary.</li>
+      </ul>
+    </div>
+    <div class="media reveal d1">
+      <div class="halo" style="background-image:url(assets/m-library.webp?v=2)"></div>
+      <div class="phone" style="--w:clamp(260px,27vw,340px)"><div class="screen"><img src="assets/m-library.webp?v=2" alt="Library with Continue Watching, lists and the year's watch time" loading="lazy"></div></div>
     </div>
   </div>
 </section>
 
-<section class="latest" id="build-11">
-  <div class="wrap">
-    <article class="feature reveal">
-      <div class="head">
-      <div class="txt">
-        <span class="badge"><span class="tag">BIG UPDATE</span>Build 11 · Version 0.1.3 · December 19, 2026</span>
-        <h2 class="display">A smarter Home and a new way to browse.</h2>
-        <p class="sub">Recommendations that follow your taste, redesigned lists and a cover you choose yourself.</p>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="halo"></div>
-        <img src="../assets/m-netflix.webp?v=1" alt="" loading="lazy">
-      </div>
-      </div>
-      <div class="body">
-        <div class="grid">
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-            <div><h3>Smarter recommendations</h3><p>"Because You Loved…" builds on titles you rated highly or favorited and changes daily. "Because You Watched…" follows your latest watch.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="5" height="6" rx="1.5"/><rect x="9.5" y="14" width="5" height="6" rx="1.5"/><rect x="16" y="14" width="5" height="6" rx="1.5"/></svg></span>
-            <div><h3>See All, redesigned</h3><p>Lists open like Home: a large header, genre chips that stay on top, and rows by genre with your favorites first.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-            <div><h3>Your platforms</h3><p>One row for every streaming service you use, and each service opens split by genre.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
-            <div><h3>Choose your cover <span class="pro">PRO</span></h3><p>Tap Use as Cover on any textless poster or backdrop to put it at the top of the page. It syncs across your devices.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-            <div><h3>Import, redesigned</h3><p>Apps (Letterboxd, Showline, AniList) and streaming services (Netflix), each with step-by-step instructions. New: AniList.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M12 5v14"/></svg></span>
-            <div><h3>iPhone Duo</h3><p>Completed uses the wide display with shelves beside the details, and list headers scale with the open display.</p></div>
-          </div>
-        </div>
-        <div class="also">
-          <h4>Also in this build</h4>
-          <ul>
-            <li><b>Coming Soon by month</b> for the next six months, without re-releases of old classics.</li>
-            <li><b>Genre filters</b> on every full list, and Discover now leads with your most-watched genre.</li>
-            <li><b>Better anime:</b> proper season names, and long-running shows split into their real seasons.</li>
-            <li><b>Privacy policy</b> updated to cover AniList and Netflix imports.</li>
-          </ul>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="earlier">
-  <div class="wrap">
-    <h2 class="display reveal">Earlier builds.</h2>
-    <p class="reveal">How the beta got here, one build at a time. Builds not listed were internal or replaced within hours.</p>
-    <div class="timeline">
-
-      <article class="build reveal" id="build-10">
-        <div class="when"><span class="num display">10</span><span class="date">Dec 18</span></div>
-        <div class="card">
-          <h3>Netflix import and a smoother Home</h3>
-          <p class="meta">Version 0.1.3 · December 18, 2026</p>
-          <ul>
-            <li><span class="chip new">New</span><span><b>Import from Netflix.</b> Download your viewing history from netflix.com (Account › Profiles › Viewing activity › Download all) and choose it in Settings › Import › Netflix.</span></li>
-            <li><span class="chip">Improved</span><span><b>Home</b> now scrolls more smoothly while the featured artwork is on screen, especially with large libraries and on iPhone Duo.</span></li>
-            <li><span class="chip">Improved</span><span><b>Trakt:</b> a note on connecting players like Stremio, Plex, Infuse, Kodi and Jellyfin. Repeated entries for the same viewing now count once.</span></li>
-            <li><span class="chip fix">Fixed</span><span>A crash that could occur when leaving the app right after making a change.</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="build reveal" id="build-8">
-        <div class="when"><span class="num display">8</span><span class="date">Dec 17</span></div>
-        <div class="card">
-          <h3>Faster title pages and new widgets</h3>
-          <p class="meta">Version 0.1.3 · December 17, 2026</p>
-          <ul>
-            <li><span class="chip new">New</span><span><b>Airing Soon widget,</b> redesigned with posters, episodes released together on one line, and a new small size.</span></li>
-            <li><span class="chip">Improved</span><span><b>Title pages:</b> smoother scrolling, posters appear without waiting, nothing shifts as the page opens, and More expands the overview downward.</span></li>
-            <li><span class="chip">Improved</span><span><b>Age assurance:</b> where the law requires it, Lumen uses Apple's age range feature. The privacy policy was updated to match.</span></li>
-            <li><span class="chip fix">Fixed</span><span>Search results reloading when you come back from a title, and widgets opening the wrong show the second time.</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="build reveal" id="build-7">
-        <div class="when"><span class="num display">7</span><span class="date">Dec 16</span></div>
-        <div class="card">
-          <h3>Fixes from your feedback</h3>
-          <p class="meta">Version 0.1.3 · December 16, 2026</p>
-          <ul>
-            <li><span class="chip fix">Fixed</span><span><b>Artwork:</b> posters, backdrops and trailer images that stayed as empty gray boxes on some devices.</span></li>
-            <li><span class="chip fix">Fixed</span><span><b>Home:</b> title logos, genres and the In Theaters label on the large slides now always show.</span></li>
-            <li><span class="chip fix">Fixed</span><span><b>Search:</b> the keyboard now opens when you tap the search field.</span></li>
-            <li><span class="chip">Improved</span><span><b>Speed:</b> title pages open without waiting, and the app is smoother overall, especially on older iPhones.</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="build reveal" id="build-5">
-        <div class="when"><span class="num display">5</span><span class="date">Dec 15</span></div>
-        <div class="card">
-          <h3>Posters everywhere, accounts optional</h3>
-          <p class="meta">Version 0.1.3 · December 15, 2026</p>
-          <ul>
-            <li><span class="chip fix">Fixed</span><span><b>Posters on every network.</b> If a picture doesn't arrive within a few seconds, Lumen also fetches it from its own backup server.</span></li>
-            <li><span class="chip new">New</span><span><b>Continue Without Account.</b> Signing in is optional. Your library still syncs through iCloud; signing in only adds alerts that arrive while the app is closed.</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="build first reveal" id="build-1">
-        <div class="when"><span class="num display">1</span><span class="date">Dec 14</span></div>
-        <div class="card">
-          <h3>The first public beta</h3>
-          <p class="meta">Version 0.1.3 · December 14, 2026</p>
-          <ul>
-            <li><span class="chip new">New</span><span>Track every film and episode you watch, with Up Next, Calendar, Statistics and your yearly Wrapped.</span></li>
-            <li><span class="chip new">New</span><span>Mark episodes as watched right from the Up Next widget, and follow the countdown to the next episode with a Live Activity.</span></li>
-          </ul>
-        </div>
-      </article>
-
+<!-- ============ CINEMATIC PAGES ============ -->
+<section class="block" style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="text reveal">
+      <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/></svg>Title pages</p>
+      <h2 class="display">Every page is a premiere.</h2>
+      <p class="body">Tall artwork with the official title logo, one big button and a few round ones, just like the Apple TV app. <b>Each page takes on the colors of its poster.</b></p>
+      <ul class="points">
+        <li>Trailers in your language, played right in the app.</li>
+        <li>Cast and crew, film series with your progress, studios and tags.</li>
+        <li>Cinematic 3D Artwork with Lumen Pro: the poster gains depth and moves as you tilt your phone.</li>
+        <li>Spoiler protection blurs episodes you have not seen yet.</li>
+      </ul>
+    </div>
+    <div class="media pair reveal d1">
+      <div class="halo" style="background-image:url(assets/video/3d.webp?v=4)"></div>
+      <div class="phone"><div class="screen"><img src="assets/m-johnwick.webp?v=2" alt="John Wick in Lumen" loading="lazy"></div></div>
+      <div class="phone"><div class="screen"><video data-clip="3d" muted loop playsinline preload="none" aria-label="Cinematic 3D Artwork on The Odyssey: the poster moves with the phone"></video></div></div>
     </div>
   </div>
 </section>
 
-<section class="final reveal">
+<!-- ============ COMPLETED SHELF ============ -->
+<section class="block" style="padding-top:0">
+  <div class="wrap split">
+    <div class="text reveal">
+      <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M9 19V5M14 19l3-14 4 1-3 14"/></svg>Completed</p>
+      <h2 class="display">A shelf for everything you finished.</h2>
+      <p class="body">Your completed films and shows stand <b>spine out, like a video store shelf</b>, grouped by year. Tap one to pull it off the shelf and see when you watched it.</p>
+    </div>
+    <div class="media reveal d1">
+      <div class="halo" style="background-image:url(assets/m-completed.webp?v=2)"></div>
+      <div class="phone" style="--w:clamp(260px,27vw,340px)"><div class="screen"><video data-clip="shelf" muted loop playsinline preload="none" aria-label="The Completed shelf with Avatar: The Last Airbender pulled out"></video></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<section class="block" id="calendar" style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="text reveal">
+      <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar and alerts</p>
+      <h2 class="display">Know the minute it airs.</h2>
+      <p class="body">A calendar of every upcoming episode from the shows you follow, in your time zone. Alerts arrive <b>when the episode actually airs</b>, not just on the day.</p>
+      <div class="notes" aria-label="Example notifications">
+        <div class="notif reveal d1"><img src="assets/icon.png" alt=""><div><b>The Simpsons</b><span>S38E12 · The Offendables is out now.</span></div><time>now</time></div>
+        <div class="notif reveal d2"><img src="assets/icon.png" alt=""><div><b>Now on one of your platforms</b><span>Dune: Part Two from your watchlist is streaming.</span></div><time>9:17</time></div>
+        <div class="notif reveal d3"><img src="assets/icon.png" alt=""><div><b>New season announced</b><span>A show you follow is coming back.</span></div><time>Mon</time></div>
+      </div>
+    </div>
+    <div class="media reveal d1">
+      <div class="halo" style="background-image:url(assets/m-calendar.webp?v=2)"></div>
+      <div class="phone" style="--w:clamp(260px,27vw,340px)"><div class="screen"><img src="assets/m-calendar.webp?v=2" alt="Lumen calendar with today's and the coming days' episodes" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="block showcase" style="padding-top:0">
   <div class="wrap">
-    <img src="../assets/icon.png" alt="">
-    <h2 class="display">Try the newest build.</h2>
-    <p>Free on TestFlight. Your feedback shapes the next one.</p>
-    <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join the beta on TestFlight</a>
+    <p class="kicker reveal" style="justify-content:center">A quick tour</p>
+    <h2 class="display reveal d1">Everything in its place.</h2>
+    <p class="body reveal d2">Home for what is next, Discover for what is new, Calendar for what is coming, and Library, with your stats, for everything you have watched.</p>
+    <div class="tabs reveal d2" role="tablist" aria-label="App screens" id="tourtabs">
+      <button role="tab" aria-selected="true" data-i="0">Home</button>
+      <button role="tab" aria-selected="false" data-i="1">Discover</button>
+      <button role="tab" aria-selected="false" data-i="2">Calendar</button>
+      <button role="tab" aria-selected="false" data-i="3">Library</button>
+      <button role="tab" aria-selected="false" data-i="4">Stats</button>
+    </div>
+    <div class="switcher reveal d3" id="switcher">
+      <div class="captions left">
+        <div class="on"><div class="stat display">Up Next</div><p>A hero of what is popular and every show you are in the middle of.</p></div>
+        <div><div class="stat display">Top 10</div><p>Trending, popular and upcoming, with this week's most watched.</p></div>
+        <div><div class="stat display">7 days</div><p>A day strip and month grid of new episodes, with air times.</p></div>
+        <div><div class="stat display">Library</div><p>Watching, Watchlist, Following and Completed, plus custom lists.</p></div>
+        <div><div class="stat display">Your year</div><p>Total watch time, a heatmap, genres and an animated Wrapped.</p></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <img class="on" src="assets/m-home.webp?v=2" alt="Home" loading="lazy">
+        <img src="assets/m-discover.webp?v=2" alt="Discover" loading="lazy">
+        <img src="assets/m-calendar.webp?v=2" alt="Calendar" loading="lazy">
+        <img src="assets/m-library.webp?v=2" alt="Library" loading="lazy">
+        <img src="assets/m-stats.webp?v=2" alt="Statistics" loading="lazy">
+      </div></div>
+      <div class="captions right">
+        <div class="on"><p>Pages fill with the artwork of what you watch, edge to edge.</p></div>
+        <div><p>Browse by genre, by month or by the platforms you pay for.</p></div>
+        <div><p>Filter to just the shows you follow, or everything on your services.</p></div>
+        <div><p>Continue Watching sits on top, with your progress on every show.</p></div>
+        <div><p>Share your year as a card, and set a yearly film goal.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPHONE DUO ============ -->
+<section class="block duo" id="duo" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 4v16"/></svg>iPhone Duo</p>
+    <h2 class="display reveal d1">Unfold it. Lumen unfolds too.</h2>
+    <p class="body reveal d2">On the big inner display, pages spread out: a month grid next to the week's episodes, statistics side by side, wider artwork everywhere.</p>
+    <div class="tabs reveal d2" role="tablist" aria-label="iPhone Duo screens" id="duotabs">
+      <button role="tab" aria-selected="true" data-clip="duo">Title page</button>
+      <button role="tab" aria-selected="false" data-clip="duocalendar">Calendar</button>
+      <button role="tab" aria-selected="false" data-clip="duodiscovery">Discover</button>
+      <button role="tab" aria-selected="false" data-clip="duosearch">Search</button>
+      <button role="tab" aria-selected="false" data-clip="duostatistic">Stats</button>
+      <button role="tab" aria-selected="false" data-clip="oscarduo">Oscars</button>
+    </div>
+    <div class="duo-mock reveal d3">
+      <div class="halo" style="background-image:url(assets/video/duo.webp?v=4)"></div>
+      <video id="duovideo" data-clip="duo" muted loop playsinline preload="none" poster="assets/video/duo.webp?v=4" aria-label="Lumen on the iPhone Duo inner display"></video>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE TO WATCH ============ -->
+<section class="block platforms" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center">Where to watch</p>
+    <h2 class="display reveal d1">The right service, one tap away.</h2>
+    <p class="body reveal d2" style="margin:0 auto">Stream, rent and buy options for your country, with your own platforms first. When it can, Lumen opens the title straight in Netflix, Disney+, Apple TV, Prime Video, HBO Max or Hulu.</p>
+  </div>
+  <div class="marquee reveal d2" aria-hidden="true">
+    <div class="row">
+      <span><img src="assets/providers/netflix.webp" alt="" width="40" height="40" loading="lazy">Netflix</span><span><img src="assets/providers/disney.webp" alt="" width="40" height="40" loading="lazy">Disney+</span><span><img src="assets/providers/appletv.webp" alt="" width="40" height="40" loading="lazy">Apple TV</span><span><img src="assets/providers/prime.webp" alt="" width="40" height="40" loading="lazy">Prime Video</span><span><img src="assets/providers/hbomax.webp" alt="" width="40" height="40" loading="lazy">HBO Max</span><span><img src="assets/providers/hulu.webp" alt="" width="40" height="40" loading="lazy">Hulu</span><span><img src="assets/providers/paramount.webp" alt="" width="40" height="40" loading="lazy">Paramount+</span><span><img src="assets/providers/peacock.webp" alt="" width="40" height="40" loading="lazy">Peacock</span><span><img src="assets/providers/mubi.webp" alt="" width="40" height="40" loading="lazy">MUBI</span><span><img src="assets/providers/crunchyroll.webp" alt="" width="40" height="40" loading="lazy">Crunchyroll</span>
+      <span><img src="assets/providers/netflix.webp" alt="" width="40" height="40" loading="lazy">Netflix</span><span><img src="assets/providers/disney.webp" alt="" width="40" height="40" loading="lazy">Disney+</span><span><img src="assets/providers/appletv.webp" alt="" width="40" height="40" loading="lazy">Apple TV</span><span><img src="assets/providers/prime.webp" alt="" width="40" height="40" loading="lazy">Prime Video</span><span><img src="assets/providers/hbomax.webp" alt="" width="40" height="40" loading="lazy">HBO Max</span><span><img src="assets/providers/hulu.webp" alt="" width="40" height="40" loading="lazy">Hulu</span><span><img src="assets/providers/paramount.webp" alt="" width="40" height="40" loading="lazy">Paramount+</span><span><img src="assets/providers/peacock.webp" alt="" width="40" height="40" loading="lazy">Peacock</span><span><img src="assets/providers/mubi.webp" alt="" width="40" height="40" loading="lazy">MUBI</span><span><img src="assets/providers/crunchyroll.webp" alt="" width="40" height="40" loading="lazy">Crunchyroll</span>
+    </div>
+  </div>
+  <div class="wrap badge-row reveal d3">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Official sources only</span>
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Your country's catalog</span>
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerts when a film lands on your service</span>
+  </div>
+</section>
+
+<!-- ============ CINEPHILES ============ -->
+<section class="block" id="cinephiles" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>For cinephiles</p>
+    <h2 class="display reveal d1">Made for people who<br>love the movies.</h2>
+    <div class="bento">
+      <article class="tile gold t-oscar reveal">
+        <div class="glowbg" style="background-image:url(assets/m-oscarnight.webp?v=1)"></div>
+        <h3>Academy Awards</h3>
+        <div class="big display">1929 → today</div>
+        <p>Every ceremony, every category and nominee, Best Picture winners and all-time records, with your progress everywhere.</p>
+        <div class="phone peek"><div class="screen"><img src="assets/m-oscarnight.webp?v=1" alt="The 98th Academy Awards night with your progress, most wins and the winners" loading="lazy"></div></div>
+      </article>
+      <article class="tile t-stats reveal d1">
+        <div class="glowbg" style="background-image:url(assets/m-stats.webp?v=2)"></div>
+        <h3>Statistics and Wrapped</h3>
+        <div class="big display">42d 10h</div>
+        <p>Watch time, genres, a year heatmap, binge records and your favorite directors, with Lumen Pro.</p>
+        <div class="phone peek"><div class="screen"><img src="assets/m-stats.webp?v=2" alt="Statistics screen" loading="lazy"></div></div>
+      </article>
+      <article class="tile t-world reveal">
+        <div class="glowbg" style="background-image:url(assets/m-world.webp?v=1)"></div>
+        <h3>World Cinema</h3>
+        <div class="big display">195 countries</div>
+        <p>A map of where your films come from, films by continent and a first film to try from every country you have not visited yet.</p>
+        <div class="phone peek"><div class="screen"><img src="assets/m-world.webp?v=1" alt="World Cinema: a map of the countries your films come from and films by continent" loading="lazy"></div></div>
+      </article>
+      <article class="tile t-people reveal d1">
+        <div class="glowbg" style="background-image:url(assets/m-person.webp?v=1)"></div>
+        <h3>Cast and crew</h3>
+        <div class="big display">Follow anyone</div>
+        <p>Their awards, how much of their work you have seen, and alerts for anything new with Lumen Pro.</p>
+        <div class="phone peek"><div class="screen"><img src="assets/m-person.webp?v=1" alt="An actor page with the Follow button and Academy Awards" loading="lazy"></div></div>
+      </article>
+      <article class="tile t-lists reveal">
+        <div class="glowbg" style="background-image:url(assets/cinephile.webp)"></div>
+        <h3>The canon</h3>
+        <div class="big display">2,058</div>
+        <p>The great lists of cinema, ticked off as you go.</p>
+        <div class="canon-list"><span>National Film Registry</span><span>Criterion Collection</span><span>Palme d'Or</span><span>Golden Lion</span><span>Golden Bear</span></div>
+      </article>
+      <article class="tile t-small reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>What tonight?</h3>
+        <p>Pick a mood, thrilling, funny, moving or easygoing, and get a film for the night.</p>
+      </article>
+      <article class="tile t-small reveal d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        <h3>Bring your history</h3>
+        <p>Import your viewing history from Netflix, or bring it over from Letterboxd, Showline and AniList. Trakt syncs both ways.</p>
+      </article>
+      <article class="tile t-small reveal d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <h3>All over iOS</h3>
+        <p>Widgets, a Live Activity countdown, Siri and Shortcuts, Spotlight, and iPad and foldable layouts.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LANGUAGES ============ -->
+<section class="block langs" id="languages" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Languages</p>
+    <h2 class="display reveal d1">Speaks 16 languages.</h2>
+    <p class="body reveal d2">The whole app, right-to-left Arabic included. Descriptions and episode summaries arrive in your language too, and the app and content languages can be set apart.</p>
+    <div class="lang-cloud reveal d3">
+      <span lang="en">English</span>
+      <span lang="tr">Türkçe</span>
+      <span lang="de">Deutsch</span>
+      <span lang="fr">Français</span>
+      <span lang="es">Español</span>
+      <span lang="it">Italiano</span>
+      <span lang="pt-BR">Português (Brasil)</span>
+      <span lang="pt-PT">Português (Portugal)</span>
+      <span lang="ru">Русский</span>
+      <span lang="ja">日本語</span>
+      <span lang="ko">한국어</span>
+      <span lang="zh-Hans">简体中文</span>
+      <span lang="zh-Hant">繁體中文</span>
+      <span lang="ar" dir="rtl">العربية</span>
+      <span lang="hi">हिन्दी</span>
+      <span lang="id">Bahasa Indonesia</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="block pricing" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center">Pricing</p>
+    <h2 class="display reveal d1">Free to track. Pro when you want more.</h2>
+    <p class="body reveal d2">Everything you need to follow what you watch costs nothing. Lumen Pro adds stats, widgets and the extras.</p>
+    <div class="plans">
+      <article class="tile plan reveal">
+        <h3>Free</h3>
+        <p class="price">Forever, no ads</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Track films, episodes and whole seasons, with Up Next</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Watchlist, favorites and up to 3 custom lists</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Calendar and new-episode alerts</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Where to watch in your country</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Discover, Academy Awards and the canon lists</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spoiler protection and iCloud sync</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Import from Netflix, Letterboxd, Showline and AniList</span></li>
+        </ul>
+      </article>
+      <article class="tile plan pro reveal d1">
+        <h3>Lumen Pro</h3>
+        <p class="price">Everything in Free, plus</p>
+        <div class="prices">
+          <div><b>$4.99</b><small>per month</small></div>
+          <div><b>$49.99</b><small>per year</small></div>
+          <div><b>$149.99</b><small>once, for life</small></div>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cinematic 3D Artwork and your own covers</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Stats and your yearly Wrapped</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited custom lists</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Home Screen widgets</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Follow actors and directors for new-title alerts</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Advanced notifications and quiet hours</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Trakt sync</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Streaming info for multiple countries</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Custom app icons and accent colors</span></li>
+        </ul>
+      </article>
+    </div>
+    <p class="fine reveal">US prices. The App Store shows the price for your country. Subscriptions renew until you cancel them in your Apple Account settings.</p>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="block privacy" id="privacy" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Privacy</p>
+    <h2 class="display reveal d1">Your watching is your business.</h2>
+    <p class="body reveal d2">No ads, no analytics, no tracking. Your data is never sold or shared.</p>
+    <div class="trio">
+      <article class="tile reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <h3>On your device and your iCloud</h3>
+        <p>Your history, ratings and lists live on your iPhone and in your private iCloud database. We cannot see them.</p>
+      </article>
+      <article class="tile reveal d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+        <h3>Account optional</h3>
+        <p>Sign in with Apple only if you want alerts. The server keeps just what alerts need.</p>
+      </article>
+      <article class="tile reveal d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        <h3>Delete anytime</h3>
+        <p>Erase all your data from inside the app, whenever you like.</p>
+      </article>
+    </div>
+    <p class="reveal" style="margin-top:34px"><a class="pill ghost small" href="privacy/">Read the privacy policy</a></p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="block" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <h2 class="display reveal">Questions.</h2>
+    <details class="reveal">
+      <summary>Is Lumen free?</summary>
+      <p>Yes. Tracking, watchlists, the calendar, episode alerts and where to watch are free, with no ads. Lumen Pro is optional and adds stats, widgets, Trakt sync and more.</p>
+    </details>
+    <details class="reveal">
+      <summary>When will it be on the App Store?</summary>
+      <p>Lumen is in public beta on TestFlight right now. Install TestFlight from the App Store, then open the beta link on your iPhone or iPad. The App Store release is coming soon.</p>
+    </details>
+    <details class="reveal">
+      <summary>Does Lumen play films or episodes?</summary>
+      <p>No. Lumen shows where a title is legally available in your country and opens it in the official app, such as Netflix, Disney+, Apple TV, Prime Video, HBO Max or Hulu, when it can. It never links to unofficial sources.</p>
+    </details>
+    <details class="reveal">
+      <summary>Where is my data kept?</summary>
+      <p>Your history, ratings and lists stay on your device and in your private iCloud. An account is optional and only needed for alerts. You can delete all your data from inside the app.</p>
+    </details>
+    <details class="reveal">
+      <summary>Can I bring my history from another app?</summary>
+      <p>Yes. Import your Netflix viewing history, or a Letterboxd export, Showline backup or AniList list, for free. With Lumen Pro, Trakt stays in sync both ways.</p>
+    </details>
+    <details class="reveal">
+      <summary>Which devices does it run on?</summary>
+      <p>iPhone and iPad with iOS 18 or later, with a layout made for iPhone Duo. There is no Android version.</p>
+    </details>
+    <div class="support reveal" id="support">
+      <div class="tile">
+        <h3>Need help or have an idea?</h3>
+        <p>Write to <a href="mailto:emrahbastan7@gmail.com?subject=Lumen">emrahbastan7@gmail.com</a>. Every message is read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final" id="get">
+  <div class="glow" style="background-image:url(assets/video/3d.webp?v=4)"></div>
+  <div class="wrap">
+    <img class="icon reveal" src="assets/icon.png" alt="Lumen app icon">
+    <h2 class="display reveal d1">Your next favorite<br>is waiting.</h2>
+    <p class="body reveal d2" style="margin:0 auto 36px">Free to track, with watchlists, alerts and where to watch. Lumen Pro adds stats, Wrapped, widgets, Trakt sync and more.</p>
+    <div class="ctas reveal d3">
+      <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">
+        Join the beta on TestFlight
+      </a>
+    </div>
+    <p class="note reveal d3">Install TestFlight from the App Store, then open this link on your iPhone or iPad.<br>iOS 18 or later · 16 languages</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a href="../">Lumen</a>
-    <a href="../privacy/">Privacy Policy</a>
-    <a href="../#support">Support</a>
-    <span>© 2026 Lumen</span>
+    <div class="links">
+      <a href="#top">Lumen</a>
+      <a href="whats-new/">What's New</a>
+      <a href="privacy/">Privacy Policy</a>
+      <a href="#support">Support</a>
+      <a href="https://www.themoviedb.org" rel="noopener">TMDB</a>
+      <a href="https://www.justwatch.com" rel="noopener">JustWatch</a>
+    </div>
+    <a href="https://www.themoviedb.org" rel="noopener" class="tmdb"><img src="assets/tmdb.png" alt="The Movie Database (TMDB)" width="44" height="44"></a>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability is powered by JustWatch. Additional data from TVMaze and Wikidata. Film and show artwork in the screenshots comes from TMDB and belongs to its owners.</p>
+    <p>Apple, iPhone, iPad, Apple TV and iCloud are trademarks of Apple Inc. Streaming service names and logos belong to their owners and are shown to identify where titles are available; Lumen is not affiliated with or endorsed by them.</p>
+    <p>© 2026 Lumen</p>
   </div>
 </footer>
 
 <script>
 (() => {
-  // Opened straight from disk, folder links need their index.html.
-  if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(a => {
-    const h = a.getAttribute('href');
-    if (!/^[a-z]+:|^#/i.test(h) && /\/(#.*)?$/.test(h)) a.setAttribute('href', h.replace(/\/(#.*)?$/, '/index.html$1'));
-  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  const stage = document.getElementById('stage');
+
+  // Opened straight from disk (file://), folder links don't resolve to their index.html: spell it out.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (!/^[a-z]+:|^#|^\//i.test(h) && h.endsWith('/')) a.setAttribute('href', h + 'index.html');
+    });
+  }
+
+  // Appearance toggle (the choice is remembered; until then the page follows the system)
   const tbtn = document.getElementById('themebtn');
   const label = () => tbtn.setAttribute('aria-label', document.documentElement.dataset.theme === 'light' ? 'Switch to dark appearance' : 'Switch to light appearance');
   label();
@@ -409,16 +803,131 @@ footer a:hover { color: var(--fg); }
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
     window.lumenThemeStore.set(next); window.lumenTheme(next); label();
   });
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
-  // The build chip row follows the build on screen.
-  const chips = [...document.querySelectorAll('.jump a')];
-  const so = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    chips.forEach(c => c.classList.toggle('cur', c.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('#build-11, .build').forEach(el => so.observe(el));
+
+  // Alpha videos: HEVC with alpha for Safari and every iOS browser, VP9 WebM with alpha elsewhere
+  const ua = navigator.userAgent;
+  const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
+    (/Safari\//.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(ua));
+  const formats = apple ? ['mov', 'webm'] : ['webm', 'mov'];
+  // Bump when a clip is replaced, so browsers drop their cached copy.
+  const V = 4;
+  const srcFor = (name, k = 0) => `assets/video/${name}.${formats[k]}?v=${V}`;
+  const videos = [...document.querySelectorAll('video[data-clip]')];
+  // Each clip sits over a still of its own last frame, so a clip that loads late or not at all never
+  // leaves a blank: the video only shows once it plays, and a format the browser refuses gives way
+  // to the other one, then to the still.
+  videos.forEach(v => {
+    // A clip without a poster (the 3D one) just plays: no still in front of it.
+    const still = document.createElement('img');
+    still.className = 'still'; still.alt = '';
+    if (v.poster) { still.src = v.poster; v.before(still); v.removeAttribute('poster'); v.classList.add('waiting'); }
+    v.addEventListener('playing', () => { v.classList.remove('waiting'); still.classList.add('gone'); });
+    v.addEventListener('error', () => {
+      if (v.dataset.k === '0') { v.dataset.k = '1'; v.src = srcFor(v.dataset.clip, 1); if (!reduce) v.play().catch(() => {}); }
+    });
+    v.loadClip = (name) => {
+      v.dataset.clip = name; v.dataset.k = '0';
+      still.src = `assets/video/${name}.webp?v=${V}`;
+      still.classList.remove('gone');
+      v.classList.add('waiting');
+      v.src = srcFor(name);
+      if (!reduce) v.play().catch(() => {});
+    };
+  });
+  const vio = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (reduce) continue;
+        if (!v.getAttribute('src')) v.loadClip(v.dataset.clip);
+        else v.play().catch(() => {});
+      } else v.pause();
+    }
+  }, { threshold: .25 });
+  videos.forEach(v => vio.observe(v));
+
+  // iPhone Duo screen picker
+  const duoTabs = [...document.querySelectorAll('#duotabs button')];
+  const duoVideo = document.getElementById('duovideo');
+  // Switching keeps the clip that is playing on screen until the new one actually plays, then the new
+  // one fades in over it: no still and no empty frame in between.
+  let duoCur = duoVideo;
+  const swapDuo = name => {
+    if (!duoCur.getAttribute('src')) { duoCur.loadClip(name); return; }
+    const nv = document.createElement('video');
+    nv.muted = true; nv.loop = true; nv.playsInline = true;
+    nv.setAttribute('muted', ''); nv.setAttribute('playsinline', '');
+    nv.setAttribute('aria-label', duoVideo.getAttribute('aria-label'));
+    nv.className = 'waiting'; nv.dataset.clip = name; nv.dataset.k = '0';
+    nv.addEventListener('error', () => {
+      if (nv.dataset.k === '0') { nv.dataset.k = '1'; nv.src = srcFor(name, 1); nv.play().catch(() => {}); }
+    });
+    nv.addEventListener('playing', () => {
+      if (nv !== duoCur) return;
+      nv.classList.remove('waiting');
+      setTimeout(() => {
+        if (nv !== duoCur) return;
+        nv.parentNode.querySelectorAll('video').forEach(x => { if (x !== nv) { vio.unobserve(x); x.remove(); } });
+      }, 400);
+    });
+    duoCur.parentNode.appendChild(nv);
+    duoCur = nv;
+    nv.src = srcFor(name);
+    vio.observe(nv);
+    nv.play().catch(() => {});
+  };
+  duoTabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      duoTabs.forEach(b => { b.setAttribute('aria-selected', b === t); b.tabIndex = b === t ? 0 : -1; });
+      if (reduce) { duoVideo.dataset.clip = t.dataset.clip; duoVideo.previousElementSibling.src = `assets/video/${t.dataset.clip}.webp?v=${V}`; return; }
+      swapDuo(t.dataset.clip);
+    });
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = (i + (e.key === 'ArrowRight' ? 1 : duoTabs.length - 1)) % duoTabs.length;
+      duoTabs[n].click(); duoTabs[n].focus();
+    });
+  });
+
+  // Nav background and hero phones drifting apart as you scroll
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY;
+    nav.classList.toggle('solid', y > 20);
+    if (!reduce) stage.style.setProperty('--p', Math.min(1, y / innerHeight).toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // Screen switcher
+  const tabs = [...document.querySelectorAll('#tourtabs button')];
+  const shots = [...document.querySelectorAll('#switcher .screen img')];
+  const left = [...document.querySelectorAll('.captions.left > div')];
+  const right = [...document.querySelectorAll('.captions.right > div')];
+  let current = 0, timer;
+  const show = i => {
+    current = i;
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    [shots, left, right].forEach(list => list.forEach((el, j) => el.classList.toggle('on', j === i)));
+  };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((current + 1) % tabs.length), 4200); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); auto(); });
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      show(n); tabs[n].focus(); auto();
+    });
+  });
+  // Only cycle while the switcher is on screen
+  new IntersectionObserver(([e]) => e.isIntersecting ? auto() : clearInterval(timer)).observe(document.getElementById('switcher'));
 })();
 </script>
 </body>
