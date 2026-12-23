@@ -214,7 +214,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">What's new <span class="soft">in Lumen.</span></h1>
     <p class="lede">Every beta build, newest first. Here is what changed and what got fixed.</p>
     <nav class="jump" aria-label="Builds">
-      <a class="cur" href="#build-14">Build 14</a>
+      <a class="cur" href="#build-16">Build 16</a>
+      <a href="#build-15">15</a>
       <a href="#build-12">12</a>
       <a href="#build-11">11</a>
       <a href="#build-10">10</a>
@@ -226,12 +227,12 @@ footer a:hover { color: var(--fg); }
   </div>
 </section>
 
-<section class="latest" id="build-14">
+<section class="latest" id="build-16">
   <div class="wrap">
     <article class="feature reveal">
       <div class="head">
         <div class="txt">
-          <span class="badge"><span class="tag">BIG UPDATE</span>Build 14 · Version 0.1.3 · December 23, 2026</span>
+          <span class="badge"><span class="tag">BIG UPDATE</span>Build 16 · Version 0.1.3 · December 23, 2026</span>
           <h2 class="display">Lumen comes to Apple TV.</h2>
           <p class="sub">A new app, made for the big screen. Your library is already there: it arrives through your iCloud.</p>
         </div>
@@ -271,9 +272,9 @@ footer a:hover { color: var(--fg); }
           <h4>Also on Apple TV</h4>
           <ul>
             <li><b>Search and people:</b> find any title, and open the cast and crew to see what else they made.</li>
-            <li><b>Your services first:</b> pick your country and platforms in Settings, and they lead Where to Watch.</li>
+            <li><b>Your services first:</b> your country and platforms come from your iPhone with build 15, and they lead Where to Watch.</li>
             <li><b>16 languages,</b> on any Apple TV with tvOS 18 or later.</li>
-            <li><b>iPhone and iPad</b> stay on build 12. Nothing changes there.</li>
+            <li><b>iPhone and iPad</b> get build 15, which fixes iCloud sync. <a href="#build-15">See what changed</a></li>
           </ul>
         </div>
         <div class="how">
@@ -291,9 +292,28 @@ footer a:hover { color: var(--fg); }
 
 <section class="earlier">
   <div class="wrap">
-    <h2 class="display reveal">Earlier builds.</h2>
+    <h2 class="display reveal">On iPhone and iPad.</h2>
     <p class="reveal">How the beta got here, one build at a time. Builds not listed were internal or replaced within hours.</p>
     <div class="timeline">
+
+      <article class="build reveal" id="build-15">
+        <div class="when"><span class="num display">15</span><span class="date">Dec 23</span></div>
+        <div class="card with-art">
+          <div class="notes">
+          <h3>iCloud sync, fixed</h3>
+          <p class="meta">Version 0.1.3 · December 23, 2026</p>
+          <ul>
+            <li><span class="chip fix">Fixed</span><span><b>Your library on every device.</b> For some testers, watched titles, ratings and diary notes stopped reaching their other devices. They sync again. Update without deleting the app, open Lumen on your iPhone first and keep it open for a few minutes.</span></li>
+            <li><span class="chip fix">Fixed</span><span>Shows keep their correct status while your library is still arriving.</span></li>
+            <li><span class="chip new">New</span><span><b>Your country and streaming services</b> now sync between your iPhone, iPad and Apple TV.</span></li>
+            <li><span class="chip new">New</span><span>Lumen tells you when your iCloud storage is full and new changes can't sync.</span></li>
+            <li><span class="chip">Improved</span><span><b>"What should I watch?"</b> starts with shows of any length, so the suggestions are far more varied.</span></li>
+            <li><span class="chip">Improved</span><span><b>Letterboxd import:</b> your reviews become diary notes.</span></li>
+          </ul>
+          </div>
+          <div class="peek"><img src="../assets/m-library.webp?v=2" alt="The Library in Lumen" loading="lazy"></div>
+        </div>
+      </article>
 
       <article class="build reveal" id="build-12">
         <div class="when"><span class="num display">12</span><span class="date">Dec 22</span></div>
@@ -442,7 +462,7 @@ footer a:hover { color: var(--fg); }
     if (!e.isIntersecting) return;
     chips.forEach(c => c.classList.toggle('cur', c.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('#build-14, .build').forEach(el => so.observe(el));
+  document.querySelectorAll('#build-16, .build').forEach(el => so.observe(el));
 })();
 </script>
 </body>
