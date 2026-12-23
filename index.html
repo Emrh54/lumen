@@ -127,6 +127,54 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .stage .phone:nth-child(6) { --n: 1; --dir: -1; z-index: 2; }
 .stage img { -webkit-user-drag: none; }
 .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--bg) 85%); z-index: 4; pointer-events: none; }
+.stage .phone { cursor: zoom-in; }
+.stage .phone:focus-visible { outline: none; }
+.stage .phone:focus-visible .screen { outline: 2px solid var(--fg); outline-offset: -8px; border-radius: 48px; }
+.stage .phone .screen { transition: transform .5s var(--ease); }
+@media (hover: hover) { .stage:not(.dragging) .phone:hover .screen { transform: translateY(-10px); } }
+.stage.spreading { transition: --spread .8s var(--ease); }
+.stage.opened { --spread: clamp(300px, 40vw, 560px); }
+.stage .phone.lifted { visibility: hidden; }
+
+/* A phone opened from the fan: it flies to the middle of the window and the page dims behind it. */
+.viewer { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--fg); overflow: hidden; touch-action: none; cursor: zoom-out; user-select: none; -webkit-user-select: none; }
+.viewer::backdrop { background: none; }
+.viewer-back { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(26px) saturate(1.3); -webkit-backdrop-filter: blur(26px) saturate(1.3); overflow: hidden; }
+.viewer-glow { position: absolute; left: 50%; top: 50%; width: min(90vw, 1000px); height: 90%; transform: translate(-50%, -50%); background-size: cover; background-position: center 20%; filter: blur(90px) saturate(1.6); opacity: .5; border-radius: 50%; }
+:root[data-theme="light"] .viewer-glow { opacity: .22; }
+.viewer-in { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 28px; padding: 0 clamp(88px, 8vw, 150px); }
+.viewer-phone { --vw: min(calc((100vh - 56px) / 1.773), 520px); --vw: min(calc((100dvh - 56px) / 1.773), 520px); grid-column: 2; grid-row: 1; width: var(--vw); aspect-ratio: 640 / 1250; position: relative; transform: translateY(3.5%); }
+.viewer-card, .viewer-card div, .viewer-card img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viewer-card { will-change: transform; }
+.viewer-card img { object-fit: contain; -webkit-user-drag: none; }
+.viewer-title { grid-column: 1; grid-row: 1; margin: 0; text-align: right; font-size: clamp(34px, 4vw, 60px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; text-wrap: balance; }
+.viewer-more { grid-column: 3; grid-row: 1; margin: 0; max-width: 340px; color: var(--muted); font-size: 19px; line-height: 1.5; }
+.viewer button { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--ghost); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: transform .25s var(--ease); }
+.viewer button:hover { transform: scale(1.07); }
+.viewer button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.viewer button svg { width: 20px; height: 20px; }
+.viewer .viewer-close { top: 22px; right: 22px; }
+.viewer .viewer-prev, .viewer .viewer-next { top: calc(50% - 23px); }
+.viewer .viewer-prev { left: 22px; }
+.viewer .viewer-next { right: 22px; }
+/* The mockups' own shadow stops at the picture's edge, which shows on white: cut it off along the phone's
+   outline and put a soft one behind instead. */
+:root[data-theme="light"] :is(.stage .screen, .viewer-card) img { clip-path: inset(1.13% 7.75% 8.1% round 15.6% / 8%); }
+:root[data-theme="light"] :is(.stage .screen, .viewer-card div)::before { content: ""; position: absolute; inset: 1.13% 7.75% 8.1%; border-radius: 18.4% / 8.8%; box-shadow: 0 40px 70px -24px rgba(0,0,0,.42), 0 10px 26px -8px rgba(0,0,0,.2); }
+@media (max-width: 1100px) and (min-height: 561px) {
+  .viewer-in { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: center; justify-items: center; gap: 0; padding: 0 24px; }
+  .viewer-phone { --vw: min(calc((100vh - 230px) / 1.773), 96vw, 520px); --vw: min(calc((100dvh - 230px) / 1.773), 96vw, 520px); grid-column: 1; margin-bottom: calc(var(--vw) * -.1); transform: none; }
+  .viewer-title { grid-row: 2; text-align: center; font-size: 28px; letter-spacing: -.03em; }
+  .viewer-more { grid-column: 1; grid-row: 3; text-align: center; max-width: 440px; margin-top: 8px; font-size: 16px; line-height: 1.45; }
+  .viewer .viewer-close { top: 14px; right: 14px; }
+}
+@media (max-height: 560px) {
+  .viewer-in { padding: 0 80px; gap: 20px; }
+  .viewer-title { font-size: 26px; }
+  .viewer-more { font-size: 15px; }
+}
+@media (max-width: 700px) { .viewer .viewer-prev, .viewer .viewer-next { display: none; } }
+
 .stage-bar { position: relative; z-index: 5; margin-top: clamp(-110px, -8vw, -56px); padding: 0 24px; text-align: center; }
 .stage-lines { display: grid; }
 .stage-lines p { grid-area: 1 / 1; margin: 0; color: var(--muted); font-size: 17px; text-wrap: balance; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s; }
@@ -395,7 +443,7 @@ section[id], #support { scroll-margin-top: 84px; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee .row { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
   .marquee .row span:nth-child(n+11) { display: none; }
-  .stage-lines p, .stage-dots i, .stage-dots i::after, .switcher .screen img, .captions > div, .tile .peek { transition: none; }
+  .stage-lines p, .stage-dots i, .stage-dots i::after, .stage .phone .screen, .stage.spreading, .switcher .screen img, .captions > div, .tile .peek { transition: none; }
   .stage-dots .play { display: none; }
 }
 </style>
@@ -441,21 +489,21 @@ section[id], #support { scroll-margin-top: 84px; }
 
   <div id="slider" role="group" aria-roledescription="carousel" aria-label="Screens from Lumen">
   <div class="stage" id="stage">
-    <div class="phone"><div class="screen"><img src="assets/m-home.webp?v=2" alt="Lumen's Home, with Lucy filling the top of the screen" draggable="false"></div></div>
-    <div class="phone" aria-hidden="true"><div class="screen"><img src="assets/m-johnwick.webp?v=2" alt="The John Wick page, in teal" draggable="false"></div></div>
-    <div class="phone" aria-hidden="true"><div class="screen"><img src="assets/m-oscars.webp?v=2" alt="The Academy Awards page" draggable="false" loading="lazy"></div></div>
-    <div class="phone" aria-hidden="true"><div class="screen"><img src="assets/m-netflix.webp?v=1" alt="The Netflix page, split by genre" draggable="false" loading="lazy"></div></div>
-    <div class="phone" aria-hidden="true"><div class="screen"><img src="assets/m-tonight.webp?v=1" alt="The What should I watch? card, suggesting From" draggable="false" loading="lazy"></div></div>
-    <div class="phone" aria-hidden="true"><div class="screen"><img src="assets/m-seeall.webp?v=1" alt="The full Popular Movies list, split by genre" draggable="false"></div></div>
+    <div class="phone" role="button" aria-haspopup="dialog" tabindex="0"><div class="screen"><img src="assets/m-home.webp?v=2" alt="Lumen's Home, with Lucy filling the top of the screen" draggable="false"></div></div>
+    <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-johnwick.webp?v=2" alt="The John Wick page, in teal" draggable="false"></div></div>
+    <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-oscars.webp?v=2" alt="The Academy Awards page" draggable="false" loading="lazy"></div></div>
+    <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-netflix.webp?v=1" alt="The Netflix page, split by genre" draggable="false" loading="lazy"></div></div>
+    <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-tonight.webp?v=1" alt="The What should I watch? card, suggesting From" draggable="false" loading="lazy"></div></div>
+    <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-seeall.webp?v=1" alt="The full Popular Movies list, split by genre" draggable="false"></div></div>
   </div>
   <div class="stage-bar">
     <div class="stage-lines" id="stagelines">
-      <p class="on"><b>Home.</b> Up Next and fresh picks, every time you open it.</p>
-      <p><b>Title pages.</b> Each one takes on the colors of its poster.</p>
-      <p><b>Academy Awards.</b> Every ceremony, winner and record since 1929.</p>
-      <p><b>Your platforms.</b> Every service you use, split by genre.</p>
-      <p><b>What should I watch?</b> Pick a mood and get something for tonight.</p>
-      <p><b>See All.</b> Every list in full, genre by genre.</p>
+      <p data-more="What is popular fills the top of the screen, and every show you are in the middle of waits right below it. One tap marks an episode watched." class="on"><b>Home.</b> Up Next and fresh picks, every time you open it.</p>
+      <p data-more="Tall artwork with the official title logo, the trailer, the cast and where to watch it in your country, in the colors of its own poster."><b>Title pages.</b> Each one takes on the colors of its poster.</p>
+      <p data-more="Every category and nominee, Best Picture winners and all-time records, with your own progress through them."><b>Academy Awards.</b> Every ceremony, winner and record since 1929.</p>
+      <p data-more="Each streaming service gets its own page. When it can, Lumen opens a title right in the app that streams it."><b>Your platforms.</b> Every service you use, split by genre.</p>
+      <p data-more="Thrilling, funny, moving or easygoing: choose a mood and a length and one suggestion fills the card. Not tonight? Ask for another."><b>What should I watch?</b> Pick a mood and get something for tonight.</p>
+      <p data-more="The whole list behind every shelf, with genre chips that stay on top and your favorite genres first."><b>See All.</b> Every list in full, genre by genre.</p>
     </div>
     <div class="stage-dots" id="stagedots">
       <button type="button" aria-label="Home" aria-current="true"><i></i></button>
@@ -468,6 +516,17 @@ section[id], #support { scroll-margin-top: 84px; }
     </div>
   </div>
   </div>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewertitle">
+    <div class="viewer-back"></div>
+    <div class="viewer-in">
+      <div class="viewer-phone"></div>
+      <h2 class="viewer-title display" id="viewertitle"></h2>
+      <p class="viewer-more" aria-live="polite"></p>
+    </div>
+    <button type="button" class="viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="viewer-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="viewer-next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </dialog>
 </section>
 
 <!-- ============ UP NEXT ============ -->
@@ -1042,7 +1101,7 @@ section[id], #support { scroll-margin-top: 84px; }
       const i = mod(Math.round(pos));
       if (i === shown) return;
       shown = i;
-      phones.forEach((el, k) => k === i ? el.removeAttribute('aria-hidden') : el.setAttribute('aria-hidden', 'true'));
+      phones.forEach((el, k) => { el.tabIndex = k === i ? 0 : -1; k === i ? el.removeAttribute('aria-hidden') : el.setAttribute('aria-hidden', 'true'); });
       lines.forEach((el, k) => el.classList.toggle('on', k === i));
       mark();
     };
@@ -1106,9 +1165,10 @@ section[id], #support { scroll-margin-top: 84px; }
       const v = getComputedStyle(stage).getPropertyValue('--spread').trim();
       return v.endsWith('px') ? parseFloat(v) : phones[0].offsetWidth * .7;
     };
-    let drag = null;
+    let drag = null, dragged = false;
     stage.addEventListener('pointerdown', e => {
       if (e.button || drag) return;
+      dragged = false;
       drag = { id: e.pointerId, x: e.clientX, from: 0, moved: false, phone: e.target.closest('.phone'), lastX: e.clientX, lastT: e.timeStamp, v: 0,
         width: spread() };
     });
@@ -1135,13 +1195,149 @@ section[id], #support { scroll-margin-top: 84px; }
         speed = e.type === 'pointercancel' || e.timeStamp - d.lastT > 80 ? 0 : Math.max(-6, Math.min(6, d.v));
         const start = Math.round(d.from), most = Math.max(1, Math.round(Math.abs(pos - start)));
         go(Math.max(start - most, Math.min(start + most, Math.round(pos + speed * .18))));
-      } else if (e.type === 'pointerup' && d.phone) {
-        const i = phones.indexOf(d.phone);
-        if (i !== mod(Math.round(target))) take(near(i));
+        dragged = true;
       }
     };
     stage.addEventListener('pointerup', drop);
     stage.addEventListener('pointercancel', drop);
+
+    // A clicked phone leaves its place in the fan and opens in the middle of the window. There the arrows, a
+    // swipe or the arrow keys bring the next one; closing sends it back to where it belongs.
+    const viewer = document.getElementById('viewer');
+    const part = name => viewer.querySelector('.viewer-' + name);
+    const back = part('back'), holder = part('phone'), title = part('title'), more = part('more');
+    const buttons = [...viewer.querySelectorAll('button')];
+    const spring = 'cubic-bezier(.2, 1.12, .3, 1)', soft = 'cubic-bezier(.2, .8, .2, 1)';
+    const move = (el, frames, ms, easing = soft, delay = 0) =>
+      el.animate(frames, { duration: reduce ? 1 : ms, delay: reduce ? 0 : delay, easing, fill: 'both' });
+    const pose = (x = 0, y = 0, turn = 0, size = 1) => `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${size})`;
+    let at = 0, card = null, closing = false, pull = null, pulled = false;
+
+    // Where phone i stands in the fan, as a transform of the big one.
+    const seat = i => {
+      const el = phones[i], a = el.getBoundingClientRect(), b = holder.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(el).transform);
+      return pose(a.left + a.width / 2 - b.left - b.width / 2, a.top + a.height / 2 - b.top - b.height / 2,
+        Math.atan2(m.b, m.a) * 180 / Math.PI, el.offsetWidth * Math.hypot(m.a, m.b) / b.width);
+    };
+    const lift = i => phones.forEach((el, k) => el.classList.toggle('lifted', k === i));
+    const fill = i => {
+      at = i;
+      const src = phones[i].querySelector('img');
+      card = document.createElement('div');
+      card.className = 'viewer-card';
+      const tilt = document.createElement('div'), img = new Image();
+      img.src = src.src; img.alt = src.alt; img.draggable = false;
+      tilt.append(img); card.append(tilt); holder.append(card);
+      const old = [...back.children], glow = document.createElement('div');
+      glow.className = 'viewer-glow';
+      glow.style.backgroundImage = `url("${src.src}")`;
+      back.append(glow);
+      move(glow, [{ opacity: 0 }, {}], 700).finished.then(() => old.forEach(el => el.remove()), () => {});
+      title.textContent = lines[i].querySelector('b').textContent.replace(/\.$/, '');
+      more.textContent = lines[i].dataset.more;
+      return tilt;
+    };
+    const say = wait => [title, more].forEach((el, k) =>
+      move(el, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], 650, soft, wait + k * 90));
+
+    const open = i => {
+      if (viewer.open) return;
+      run(false);
+      viewer.showModal();
+      const from = seat(i), side = Math.sign(near(i) - Math.round(target)) || 1, tilt = fill(i);
+      go(near(i));
+      stage.classList.add('spreading', 'opened');
+      move(back, [{ opacity: 0 }, { opacity: 1 }], 450);
+      move(card, [{ opacity: 0 }, { opacity: 1 }], 110).finished.then(() => { if (viewer.open && !closing) lift(at); }, () => {});
+      move(card, [{ transform: from }, { transform: pose() }], 900, 'cubic-bezier(.42, .45, .12, 1.03)');
+      // On its way it turns in space a little, like a phone picked up from a table.
+      if (!reduce) move(tilt, [{ transform: 'perspective(1400px) rotateY(0deg)' }, { transform: `perspective(1400px) rotateY(${side * -24}deg)`, offset: .32 }, { transform: 'perspective(1400px) rotateY(0deg)' }], 1000, 'ease-in-out');
+      say(320);
+      buttons.forEach(el => move(el, [{ opacity: 0 }, { opacity: 1 }], 400, soft, 350));
+    };
+
+    const shut = async () => {
+      if (!viewer.open || closing) return;
+      closing = true;
+      stage.classList.remove('opened');
+      halt(); pos = target = at; speed = 0; place();
+      lift(at);
+      [title, more, ...buttons].forEach(el => move(el, [{}, { opacity: 0 }], 180));
+      move(back, [{}, { opacity: 0 }], 520, 'ease-in-out');
+      const now = card.style.transform || getComputedStyle(card).transform;
+      await move(card, [{ transform: now === 'none' ? pose() : now }, { transform: seat(at) }], 560, 'cubic-bezier(.4, 0, .1, 1)').finished.catch(() => {});
+      lift(-1);
+      await move(card, [{ opacity: 1 }, { opacity: 0 }], 160).finished.catch(() => {});
+      viewer.close();
+    };
+    viewer.addEventListener('close', () => {
+      lift(-1); holder.replaceChildren(); back.replaceChildren();
+      [back, title, more, ...buttons].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+      stage.classList.remove('opened'); setTimeout(() => { if (!viewer.open) stage.classList.remove('spreading'); }, 800);
+      closing = false; pull = null;
+    });
+
+    const turn = way => {
+      if (!viewer.open || closing) return;
+      // Anything still on its way out from the last turn goes at once, so quick taps never pile up.
+      [...holder.children].forEach(el => { if (el !== card) el.remove(); });
+      const old = card, room = Math.min(innerWidth * .62, holder.offsetWidth * 1.5);
+      old.getAnimations().forEach(a => { if (a.playState !== 'finished') a.finish(); });
+      move(old, [{ transform: old.style.transform || pose(), opacity: 1 }, { transform: pose(-way * room, 40, -way * 9, .78), opacity: 0 }], 480).finished.then(() => old.remove(), () => {});
+      fill(mod(at + way));
+      go(Math.round(target) + way); lift(at);
+      move(card, [{ transform: pose(way * room, 40, way * 9, .78), opacity: 0 }, { transform: pose(), opacity: 1 }], 620, spring);
+      say(80);
+    };
+
+    stage.addEventListener('click', e => {
+      const el = e.target.closest('.phone');
+      if (el && !dragged) open(phones.indexOf(el));
+    });
+    stage.addEventListener('keydown', e => {
+      if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.closest('.phone')) return;
+      e.preventDefault(); open(phones.indexOf(e.target.closest('.phone')));
+    });
+
+    part('close').addEventListener('click', shut);
+    part('prev').addEventListener('click', () => turn(-1));
+    part('next').addEventListener('click', () => turn(1));
+    viewer.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+    viewer.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); turn(e.key === 'ArrowRight' ? 1 : -1); }
+      else if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key) || (e.key === ' ' && !e.target.closest('button'))) e.preventDefault();
+    });
+    // The page behind stays where it is.
+    viewer.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+    viewer.addEventListener('click', e => { if (!pulled && !e.target.closest('button')) shut(); });
+
+    // The open phone follows the finger: sideways for the next one, down to put it back.
+    viewer.addEventListener('pointerdown', e => {
+      pulled = false;
+      if (e.button || closing || pull || e.target.closest('button')) return;
+      pull = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+    });
+    viewer.addEventListener('pointermove', e => {
+      if (!pull || e.pointerId !== pull.id || closing) return;
+      pull.dx = e.clientX - pull.x; pull.dy = e.clientY - pull.y;
+      if (!pulled) {
+        if (Math.hypot(pull.dx, pull.dy) < 8) return;
+        pulled = true; viewer.setPointerCapture(e.pointerId);
+        card.getAnimations().forEach(a => a.cancel());
+      }
+      const down = Math.max(0, pull.dy);
+      card.style.transform = pose(pull.dx, pull.dy > 0 ? pull.dy : pull.dy * .25, pull.dx * .02, 1 - Math.min(.25, down / 1600));
+    });
+    const release = e => {
+      if (!pull || e.pointerId !== pull.id) return;
+      const { dx, dy } = pull; pull = null;
+      if (!pulled || closing) return;
+      if (e.type === 'pointerup' && dy > 90 && dy > Math.abs(dx)) shut();
+      else if (e.type === 'pointerup' && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+      else { const from = card.style.transform; card.style.transform = ''; move(card, [{ transform: from }, { transform: pose() }], 500, spring); }
+    };
+    viewer.addEventListener('pointerup', release);
+    viewer.addEventListener('pointercancel', release);
   })();
 
   // Nav background and hero phones drifting apart as you scroll
