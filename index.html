@@ -135,9 +135,16 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .stage-dots { display: inline-flex; align-items: center; margin-top: 14px; }
 .stage-dots button { all: unset; cursor: pointer; display: grid; place-items: center; height: 32px; padding: 0 5px; border-radius: 10px; }
 .stage-dots button:focus-visible { outline: 2px solid var(--fg); }
-.stage-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--fg); opacity: .28; transition: width .45s var(--ease), opacity .3s; }
-.stage-dots button:hover i { opacity: .5; }
-.stage-dots [aria-current="true"] i { width: 26px; opacity: 1; }
+/* The app's own page indicator: the current screen is a wide capsule that fills like a countdown, and the
+   next screen comes when it is full. */
+.stage-dots i { position: relative; overflow: hidden; width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 35%, transparent); transition: width .45s var(--ease), transform .45s var(--ease), background .3s; }
+.stage-dots i::after { content: ""; position: absolute; left: 0; top: 0; width: 36px; height: 8px; border-radius: 4px; background: var(--fg); opacity: 0; transition: opacity .3s, transform .35s var(--ease); }
+.stage-dots button:hover i { background: color-mix(in srgb, var(--fg) 60%, transparent); }
+.stage-dots button[aria-current="true"] i { width: 36px; background: color-mix(in srgb, var(--fg) 25%, transparent); }
+.stage-dots [aria-current="true"] i::after { opacity: 1; transition: transform .35s var(--ease); }
+.stage-dots.timing [aria-current="true"] i::after { animation: stagefill 4s linear both; }
+.stage-dots.held [aria-current="true"] i::after { animation-play-state: paused; }
+@keyframes stagefill { from { transform: translateX(-28px); } to { transform: none; } }
 .stage-dots .play { width: 32px; padding: 0; margin-left: 8px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); box-sizing: border-box; color: var(--fg); }
 .stage-dots .play svg { width: 14px; height: 14px; grid-area: 1 / 1; }
 .stage-dots .play .go, .stage-dots .play.stopped .hold { visibility: hidden; }
@@ -388,7 +395,7 @@ section[id], #support { scroll-margin-top: 84px; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee .row { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
   .marquee .row span:nth-child(n+11) { display: none; }
-  .stage-lines p, .stage-dots i, .switcher .screen img, .captions > div, .tile .peek { transition: none; }
+  .stage-lines p, .stage-dots i, .stage-dots i::after, .switcher .screen img, .captions > div, .tile .peek { transition: none; }
   .stage-dots .play { display: none; }
 }
 </style>
@@ -1037,8 +1044,15 @@ section[id], #support { scroll-margin-top: 84px; }
       shown = i;
       phones.forEach((el, k) => k === i ? el.removeAttribute('aria-hidden') : el.setAttribute('aria-hidden', 'true'));
       lines.forEach((el, k) => el.classList.toggle('on', k === i));
-      dots.forEach((el, k) => k === i ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'));
+      mark();
     };
+    // As in the app, dots far from the current one shrink.
+    const mark = () => dots.forEach((el, k) => {
+      const far = Math.abs(k - shown);
+      el.firstElementChild.style.transform = far < 3 ? '' : `scale(${far === 3 ? .75 : .55})`;
+      k === shown ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
+    });
+    mark();
     // A critically damped spring, solved exactly: it keeps the speed of the finger and arrives on time
     // however many frames the browser draws.
     const step = now => {
@@ -1057,11 +1071,13 @@ section[id], #support { scroll-margin-top: 84px; }
     };
     const halt = () => { cancelAnimationFrame(frame); frame = 0; };
 
-    // On its own: only while on screen, not under the mouse, and never again once someone takes over.
-    let running = !reduce, inView = false, hover = false, timer;
+    // On its own: the bar under the phones fills and then brings the next screen. It holds while off screen
+    // or under the mouse, and stops once someone takes over.
+    const bar = document.getElementById('stagedots');
+    let running = !reduce, inView = false, hover = false;
     const tick = () => {
-      clearInterval(timer);
-      if (running && inView && !hover) timer = setInterval(() => { if (!document.hidden) go(Math.round(target) + 1); }, 4000);
+      bar.classList.toggle('timing', running);
+      bar.classList.toggle('held', !inView || hover || document.hidden);
     };
     const run = on => {
       running = on; tick();
@@ -1069,10 +1085,13 @@ section[id], #support { scroll-margin-top: 84px; }
       play.setAttribute('aria-label', on ? 'Pause' : 'Play');
     };
     const take = to => { run(false); go(to); };
+    tick();
+    bar.addEventListener('animationend', e => { if (running && e.animationName === 'stagefill') go(Math.round(target) + 1); });
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; tick(); }, { threshold: .25 }).observe(stage);
-    slider.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; tick(); } });
-    slider.addEventListener('pointerleave', () => { hover = false; tick(); });
-    play.addEventListener('click', () => { run(!running); if (running) go(Math.round(target) + 1); });
+    document.addEventListener('visibilitychange', tick);
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; tick(); } });
+    stage.addEventListener('pointerleave', () => { hover = false; tick(); });
+    play.addEventListener('click', () => run(!running));
 
     const near = i => { const t = Math.round(target); return t + mod(i - t + n / 2) - n / 2; };
     dots.forEach((b, i) => b.addEventListener('click', () => take(near(i))));
