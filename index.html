@@ -7,7 +7,7 @@
 <meta name="description" content="Lumen is a film and TV tracker for iPhone, iPad and Apple TV. Up Next, a calendar of new episodes, where to watch, Academy Awards, stats and spoiler protection, in cinematic artwork and Liquid Glass.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://emrh54.github.io/lumen/">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lumen · Films and shows, in their best light">
@@ -71,7 +71,7 @@ a { color: inherit; }
 .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 72px; }
 .nav .wrap > * { pointer-events: auto; }
 .brand { justify-self: start; display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -.01em; padding: 5px 15px 5px 6px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border: 1px solid var(--line); box-shadow: var(--glass-edge); }
-.brand img { width: 26px; height: 26px; margin: 2px; }
+.brand img { width: 30px; height: 30px; border-radius: 50%; }
 .nav-end { justify-self: end; display: flex; align-items: center; gap: 10px; }
 .nav .theme-btn { width: 42px; height: 42px; box-sizing: border-box; background: var(--glass); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border: 1px solid var(--line); box-shadow: var(--glass-edge); }
 .nav .pill.small { height: 42px; padding: 0 18px; white-space: nowrap; }
@@ -108,7 +108,7 @@ a { color: inherit; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 80% 60% at 50% 30%, transparent, var(--bg) 75%), linear-gradient(transparent 60%, var(--bg)); }
 .hero .copy { text-align: center; max-width: 860px; margin: 0 auto; padding: 0 24px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; letter-spacing: .02em; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.eyebrow img { width: 20px; height: 20px; margin: 2px; }
+.eyebrow img { width: 24px; height: 24px; border-radius: 6px; }
 h1 { font-size: clamp(46px, 8.4vw, 104px); line-height: .98; letter-spacing: -.045em; margin: 24px 0 22px; font-weight: 700; }
 h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; line-height: 1.45; }
@@ -491,7 +491,7 @@ section[id], #support { scroll-margin-top: 84px; }
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/logo.png" alt="">Lumen</a>
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">Lumen</a>
     <nav aria-label="Sections">
       <span class="hl"></span>
       <a href="#tour">Tour</a>
@@ -516,7 +516,7 @@ section[id], #support { scroll-margin-top: 84px; }
 <section class="hero" id="top">
   <div class="glow" style="background-image:url(assets/m-home.webp?v=2)"></div>
   <div class="copy">
-    <span class="eyebrow reveal"><img src="assets/logo.png" alt="">For iPhone, iPad and Apple TV</span>
+    <span class="eyebrow reveal"><img src="assets/icon.png" alt="">For iPhone, iPad and Apple TV</span>
     <h1 class="display reveal d1">Films and shows,<br><span class="soft">in their best light.</span></h1>
     <p class="lede reveal d2">Lumen keeps track of every film and episode you watch, tells you when the next one airs and where to stream it, all in cinematic artwork and Liquid Glass.</p>
     <div class="ctas reveal d3">
