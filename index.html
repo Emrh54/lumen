@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumen · Films and shows, in their best light</title>
-<meta name="description" content="Lumen is a film and TV tracker for iPhone and iPad. Up Next, a calendar of new episodes, where to watch, Academy Awards, stats and spoiler protection, in cinematic artwork and Liquid Glass.">
+<meta name="description" content="Lumen is a film and TV tracker for iPhone, iPad and Apple TV. Up Next, a calendar of new episodes, where to watch, Academy Awards, stats and spoiler protection, in cinematic artwork and Liquid Glass.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://emrh54.github.io/lumen/">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lumen · Films and shows, in their best light">
-<meta property="og:description" content="A film and TV tracker for iPhone and iPad, with cinematic artwork, Up Next, a calendar of new episodes and where to watch.">
+<meta property="og:description" content="A film and TV tracker for iPhone, iPad and Apple TV, with cinematic artwork, Up Next, a calendar of new episodes and where to watch.">
 <meta property="og:image" content="https://emrh54.github.io/lumen/assets/og.jpg">
 <meta property="og:url" content="https://emrh54.github.io/lumen/">
 <meta name="twitter:card" content="summary_large_image">
@@ -101,7 +101,7 @@ h1 { font-size: clamp(46px, 8.4vw, 104px); line-height: .98; letter-spacing: -.0
 h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; line-height: 1.45; }
 .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.note { color: var(--dim); font-size: 13px; margin-top: 14px; }
+.note { color: var(--dim); font-size: 13px; margin-top: 14px; text-wrap: balance; }
 .newbadge { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .25s var(--ease), border-color .25s; }
 .newbadge:hover { transform: translateY(-1px); border-color: var(--muted); }
 .newbadge .nb-tag { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #1d1d1f; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; }
@@ -172,6 +172,22 @@ video.waiting { opacity: 0; }
 .still.gone { visibility: hidden; transition: visibility 0s .3s; }
 .duo-mock .still, .phone .screen .still { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
 .duo-mock video, .phone .screen video { z-index: 1; transition: opacity .3s var(--ease); }
+/* Apple TV */
+.appletv { text-align: center; }
+.appletv .body { margin: 0 auto; max-width: 620px; text-wrap: balance; }
+.appletv .tabs { margin: 40px auto 36px; }
+.tv { position: relative; width: 100%; padding-bottom: 5.2%; isolation: isolate; }
+.tv .panel { position: relative; aspect-ratio: 16 / 9; border-radius: clamp(8px, 1.1vw, 14px); overflow: hidden; background: #000; border: clamp(3px, .45vw, 6px) solid #0b0b0d; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 50px 90px -40px rgba(0,0,0,.75); }
+.tv .panel img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.tv::before, .tv::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); z-index: -1; }
+.tv::before { bottom: 1.4%; width: 11%; height: 12%; background: linear-gradient(#26262a, #3b3b40); }
+.tv::after { bottom: 0; width: 27%; height: 1.5%; border-radius: 6px 6px 3px 3px; background: linear-gradient(#5a5a60, #2b2b2f); box-shadow: 0 14px 24px -6px rgba(0,0,0,.6); }
+.tv-stage { position: relative; max-width: min(1060px, calc((100vh - 170px) * 1.72)); margin: 0 auto; isolation: isolate; }
+.tv-stage .halo { position: absolute; inset: 0 -4%; z-index: -1; background-size: cover; background-position: center; filter: blur(90px) saturate(1.5); opacity: calc(.5 * var(--glow-k)); border-radius: 50%; transition: background-image .6s; }
+.tv-stage .panel img { opacity: 0; transform: scale(1.03); transition: opacity .6s var(--ease), transform .9s var(--ease); }
+.tv-stage .panel img.on { opacity: 1; transform: none; }
+.tv-caption { color: var(--muted); font-size: 17px; margin: 28px auto 0; max-width: 560px; min-height: 3em; }
+.appletv .trio { margin-top: 36px; }
 /* Notifications */
 .notes { display: grid; gap: 12px; margin-top: 36px; max-width: 420px; }
 .notif {
@@ -330,6 +346,10 @@ section[id], #support { scroll-margin-top: 84px; }
   .tile { padding: 26px; border-radius: 28px; }
   .tabs { flex-wrap: nowrap; }
   .duo .tabs { flex-wrap: wrap; }
+  .appletv .tabs { gap: 0; }
+  .appletv .tabs button { padding: 8px 5.5px; font-size: 12px; white-space: nowrap; letter-spacing: -.01em; }
+  .appletv h2 { text-wrap: balance; }
+  .appletv h2 br { display: none; }
   .showcase .wrap { padding: 0 12px; }
   .tabs button { padding: 8px 9px; font-size: 13px; }
   .plan { padding: 26px 22px; }
@@ -354,6 +374,7 @@ section[id], #support { scroll-margin-top: 84px; }
     <a class="brand" href="./"><img src="assets/icon.png" alt="">Lumen</a>
     <nav aria-label="Sections">
       <a href="#tour">Tour</a>
+      <a href="#apple-tv">Apple TV</a>
       <a href="#duo">iPhone Duo</a>
       <a href="#cinephiles">For cinephiles</a>
       <a href="#pricing">Pricing</a>
@@ -372,7 +393,7 @@ section[id], #support { scroll-margin-top: 84px; }
 <section class="hero" id="top">
   <div class="glow" style="background-image:url(assets/m-home.webp?v=2)"></div>
   <div class="copy">
-    <span class="eyebrow reveal"><img src="assets/icon.png" alt="">For iPhone and iPad</span>
+    <span class="eyebrow reveal"><img src="assets/icon.png" alt="">For iPhone, iPad and Apple TV</span>
     <h1 class="display reveal d1">Films and shows,<br><span class="soft">in their best light.</span></h1>
     <p class="lede reveal d2">Lumen keeps track of every film and episode you watch, tells you when the next one airs and where to stream it, all in cinematic artwork and Liquid Glass.</p>
     <div class="ctas reveal d3">
@@ -381,8 +402,8 @@ section[id], #support { scroll-margin-top: 84px; }
       </a>
       <a class="pill ghost" href="#tour">Take the tour</a>
     </div>
-    <p class="note reveal d3">Free public beta for iPhone, iPad and iPhone Duo. Coming soon to the App Store. No ads, and your library stays in your iCloud.</p>
-    <a class="newbadge reveal d3" href="whats-new/"><span class="nb-tag">NEW</span>Build 12 · See what's new<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <p class="note reveal d3">Free public beta for iPhone, iPad, iPhone Duo and Apple TV. Coming soon to the App Store. No ads, and your library stays in your iCloud.</p>
+    <a class="newbadge reveal d3" href="whats-new/"><span class="nb-tag">NEW</span>Build 14 · Lumen for Apple TV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </div>
 
   <div class="stage" id="stage" aria-hidden="true">
@@ -506,6 +527,50 @@ section[id], #support { scroll-margin-top: 84px; }
         <div><p>Continue Watching sits on top, with your progress on every show.</p></div>
         <div><p>Share your year as a card, and set a yearly film goal.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLE TV ============ -->
+<section class="block appletv" id="apple-tv" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8"/></svg>New: Apple TV</p>
+    <h2 class="display reveal d1">Now on the biggest screen <br>in the house.</h2>
+    <p class="body reveal d2">Your library, your progress and your next episode, on Apple TV. Decide what to watch from the sofa and open it right where it streams.</p>
+    <div class="tabs reveal d2" role="tablist" aria-label="Apple TV screens" id="tvtabs">
+      <button role="tab" aria-selected="true" data-caption="What is new and popular fills the screen, with Up Next right below it.">Home</button>
+      <button role="tab" aria-selected="false" data-caption="Every show you are in the middle of, how far you are and the service it is on.">Up Next</button>
+      <button role="tab" aria-selected="false" data-caption="One press opens a title in the app that streams it, when that app allows it.">Title page</button>
+      <button role="tab" aria-selected="false" data-caption="Press an episode to mark it watched, or hold to mark everything up to it.">Episodes</button>
+      <button role="tab" aria-selected="false" data-caption="Longer shelves end in Show All, and more arrives as you scroll.">Show All</button>
+    </div>
+    <div class="tv-stage reveal d3" id="tvstage">
+      <div class="halo" style="background-image:url(assets/tv-home.webp?v=1)"></div>
+      <div class="tv"><div class="panel">
+        <img class="on" src="assets/tv-home.webp?v=1" alt="Lumen's Home on Apple TV, with Dune: Part Three filling the screen" loading="lazy">
+        <img src="assets/tv-shelves.webp?v=1" alt="Up Next and Trending This Week on Apple TV" loading="lazy">
+        <img src="assets/tv-title.webp?v=1" alt="The Severance page on Apple TV, with an Open in Apple TV button" loading="lazy">
+        <img src="assets/tv-episodes.webp?v=1" alt="Episodes of Severance on Apple TV" loading="lazy">
+        <img src="assets/tv-all.webp?v=1" alt="The full Trending This Week list on Apple TV" loading="lazy">
+      </div></div>
+    </div>
+    <p class="tv-caption reveal" id="tvcaption" aria-live="polite">What is new and popular fills the screen, with Up Next right below it.</p>
+    <div class="trio">
+      <article class="tile reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <h3>The same library</h3>
+        <p>Watchlist, favorites and progress sync through your iCloud. Mark an episode on the TV and your iPhone knows.</p>
+      </article>
+      <article class="tile reveal d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>
+        <h3>Straight to the stream</h3>
+        <p>See where a title is available in your country and open that app. If it can't be opened, a code hands it to your phone.</p>
+      </article>
+      <article class="tile reveal d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>
+        <h3>Included in Lumen Pro</h3>
+        <p>One purchase covers iPhone, iPad and Apple TV. During the beta it is open to every tester.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -668,6 +733,7 @@ section[id], #support { scroll-margin-top: 84px; }
         </div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cinematic 3D Artwork and your own covers</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lumen for Apple TV</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Stats and your yearly Wrapped</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited custom lists</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Home Screen widgets</span></li>
@@ -693,7 +759,7 @@ section[id], #support { scroll-margin-top: 84px; }
       <article class="tile reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
         <h3>On your device and your iCloud</h3>
-        <p>Your history, ratings and lists live on your iPhone and in your private iCloud database. We cannot see them.</p>
+        <p>Your history, ratings and lists live on your own devices and in your private iCloud database. We cannot see them.</p>
       </article>
       <article class="tile reveal d1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
@@ -736,7 +802,11 @@ section[id], #support { scroll-margin-top: 84px; }
     </details>
     <details class="reveal">
       <summary>Which devices does it run on?</summary>
-      <p>iPhone and iPad with iOS 18 or later, with a layout made for iPhone Duo. There is no Android version.</p>
+      <p>iPhone and iPad with iOS 18 or later, with a layout made for iPhone Duo, and Apple TV with tvOS 18 or later. There is no Android version.</p>
+    </details>
+    <details class="reveal">
+      <summary>How do I get Lumen on my Apple TV?</summary>
+      <p>Join the beta on your iPhone first. Then install TestFlight from the App Store on your Apple TV, sign in with the same Apple Account, and Lumen is listed there. Your library arrives through iCloud. Lumen for Apple TV is part of Lumen Pro, and open to every tester during the beta.</p>
     </details>
     <div class="support reveal" id="support">
       <div class="tile">
@@ -759,7 +829,7 @@ section[id], #support { scroll-margin-top: 84px; }
         Join the beta on TestFlight
       </a>
     </div>
-    <p class="note reveal d3">Install TestFlight from the App Store, then open this link on your iPhone or iPad.<br>iOS 18 or later · 16 languages</p>
+    <p class="note reveal d3">Install TestFlight from the App Store, then open this link on your iPhone or iPad.<br>iOS 18 or tvOS 18 or later · 16 languages</p>
   </div>
 </section>
 </main>
@@ -907,6 +977,16 @@ section[id], #support { scroll-margin-top: 84px; }
   onScroll();
 
   // Screen switcher
+  // Apple TV: the picture, the light behind it and the line under it change together.
+  const tvTabs = [...document.querySelectorAll('#tvtabs button')];
+  const tvShots = [...document.querySelectorAll('#tvstage .panel img')];
+  tvTabs.forEach((b, i) => b.addEventListener('click', () => {
+    tvTabs.forEach(x => x.setAttribute('aria-selected', x === b));
+    tvShots.forEach((im, k) => im.classList.toggle('on', k === i));
+    document.querySelector('#tvstage .halo').style.backgroundImage = `url(${tvShots[i].getAttribute('src')})`;
+    document.getElementById('tvcaption').textContent = b.dataset.caption;
+  }));
+
   const tabs = [...document.querySelectorAll('#tourtabs button')];
   const shots = [...document.querySelectorAll('#switcher .screen img')];
   const left = [...document.querySelectorAll('.captions.left > div')];

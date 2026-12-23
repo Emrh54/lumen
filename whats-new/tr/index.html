@@ -74,7 +74,7 @@ a { color: inherit; }
 
 /* Hero */
 .hero { position: relative; padding: 140px 0 40px; text-align: center; isolation: isolate; overflow: hidden; }
-.hero .glow { position: absolute; inset: -20% -10% 0; z-index: -2; background: url(../../assets/m-netflix.webp?v=1) center 20% / cover; filter: blur(100px) saturate(1.5); opacity: calc(.4 * var(--glow-k)); }
+.hero .glow { position: absolute; inset: -20% -10% 0; z-index: -2; background: url(../../assets/tv-home.webp?v=1) center 20% / cover; filter: blur(100px) saturate(1.5); opacity: calc(.4 * var(--glow-k)); }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 70% at 50% 20%, transparent, var(--bg) 75%); }
 :root[data-theme="light"] .hero .glow { display: none; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
@@ -90,16 +90,21 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 /* Latest build */
 .latest { padding: 50px 0 30px; scroll-margin-top: 70px; }
 .feature { position: relative; border-radius: 34px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); overflow: hidden; isolation: isolate; }
-.feature .head { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; border-bottom: 1px solid var(--line); }
-.feature .txt { padding: 48px 0 44px 48px; }
-.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+.feature .head { border-bottom: 1px solid var(--line); text-align: center; }
+.feature .txt { padding: 52px 32px 40px; }
+.badge { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
 .badge .tag { background: var(--fg); color: var(--on-fg); padding: 4px 10px; border-radius: 999px; font-size: 12px; letter-spacing: .02em; }
 .feature h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.02; letter-spacing: -.04em; margin: 16px 0 14px; }
-.feature .sub { color: var(--muted); margin: 0; font-size: 19px; max-width: 460px; }
-.feature .art { position: relative; height: 380px; overflow: hidden; display: flex; justify-content: center; }
-.feature .art .halo { position: absolute; inset: 25% 5% -20%; z-index: -1; background: url(../../assets/m-netflix.webp?v=1) center / cover; filter: blur(70px) saturate(1.5); opacity: calc(.6 * var(--glow-k)); border-radius: 50%; }
-:root[data-theme="light"] .feature .art .halo { display: none; }
-.feature .art img { width: 300px; height: auto; margin-top: 44px; align-self: flex-start; }
+.feature .sub { color: var(--muted); margin: 0 auto; font-size: 19px; max-width: 560px; }
+.tv { position: relative; width: 100%; padding-bottom: 5.2%; isolation: isolate; }
+.tv .panel { position: relative; aspect-ratio: 16 / 9; border-radius: clamp(8px, 1.1vw, 14px); overflow: hidden; background: #000; border: clamp(3px, .45vw, 6px) solid #0b0b0d; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 50px 90px -40px rgba(0,0,0,.75); }
+.tv .panel img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.tv::before, .tv::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); z-index: -1; }
+.tv::before { bottom: 1.4%; width: 11%; height: 12%; background: linear-gradient(#26262a, #3b3b40); }
+.tv::after { bottom: 0; width: 27%; height: 1.5%; border-radius: 6px 6px 3px 3px; background: linear-gradient(#5a5a60, #2b2b2f); box-shadow: 0 14px 24px -6px rgba(0,0,0,.6); }
+.feature .tv-art { position: relative; max-width: 860px; margin: 0 auto; padding: 0 32px 40px; isolation: isolate; }
+.feature .tv-art .halo { position: absolute; inset: 0 -6% 10%; z-index: -1; background: url(../../assets/tv-home.webp?v=1) center / cover; filter: blur(80px) saturate(1.5); opacity: calc(.55 * var(--glow-k)); border-radius: 50%; }
+:root[data-theme="light"] .feature .tv-art .halo { display: none; }
 .feature .body { padding: 40px 48px 44px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 34px; }
 .item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
@@ -114,12 +119,14 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .also li { color: var(--muted); font-size: 15px; padding-left: 18px; position: relative; }
 .also li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
 .also b { color: var(--fg); font-weight: 600; }
+.how { margin-top: 30px; padding: 24px 26px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); }
+.how h4 { margin: 0 0 16px; font-size: 17px; letter-spacing: -.01em; }
+.how ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 30px; }
+.how li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.how li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--on-fg); font-size: 14px; font-weight: 700; }
 
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
-/* A small build above the featured one: the same timeline card, just under its own heading. */
-.earlier.recent { padding: 50px 0 0; }
-.earlier.recent > .wrap > p { margin-bottom: 28px; }
 .earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
 .earlier > .wrap > p { color: var(--muted); margin: 0 0 40px; }
 .timeline { position: relative; display: grid; gap: 22px; }
@@ -162,10 +169,9 @@ footer a:hover { color: var(--fg); }
 
 @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) {
-  .feature .head { grid-template-columns: 1fr; }
-  .feature .txt { padding: 32px 24px 8px; }
-  .feature .art { height: 300px; }
-  .feature .art img { width: 250px; margin-top: 24px; }
+  .feature .txt { padding: 36px 20px 28px; }
+  .feature .tv-art { padding: 0 16px 28px; }
+  .how ol { grid-template-columns: 1fr; }
   .feature .body { padding: 28px 24px 30px; }
   .grid, .also ul { grid-template-columns: 1fr; gap: 20px; }
   .also ul { gap: 10px; }
@@ -208,7 +214,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">Lumen'de <span class="soft">neler yeni.</span></h1>
     <p class="lede">Her beta sürümü, en yenisi en üstte. Nelerin değiştiğini ve nelerin düzeltildiğini burada bulabilirsin.</p>
     <nav class="jump" aria-label="Sürümler">
-      <a class="cur" href="#build-12">Build 12</a>
+      <a class="cur" href="#build-14">Build 14</a>
+      <a href="#build-12">12</a>
       <a href="#build-11">11</a>
       <a href="#build-10">10</a>
       <a href="#build-8">8</a>
@@ -219,13 +226,76 @@ footer a:hover { color: var(--fg); }
   </div>
 </section>
 
-<section class="earlier recent">
+<section class="latest" id="build-14">
   <div class="wrap">
-    <h2 class="display reveal">En yeni sürüm.</h2>
-    <p class="reveal">Aşağıdaki büyük güncellemenin üstüne küçük bir düzeltme.</p>
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">BÜYÜK GÜNCELLEME</span>Build 14 · Sürüm 0.1.3 · 23 Aralık 2026</span>
+          <h2 class="display">Lumen artık Apple TV'de.</h2>
+          <p class="sub">Büyük ekran için yapılmış yepyeni bir uygulama. Kütüphanen de hazır: iCloud'undan kendiliğinden geliyor.</p>
+        </div>
+        <div class="tv-art">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="tv"><div class="panel"><img src="../../assets/tv-home.webp?v=1" alt="Apple TV'de Lumen Ana sayfası"></div></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8"/></svg></span>
+            <div><h3>Televizyon için tasarlandı</h3><p>4K'ya varan görseller ekranı dolduruyor, hemen altında geniş kartlı raflar duruyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg></span>
+            <div><h3>Sıradaki, koltuktan</h3><p>Kaldığın yerden devam et. Bir bölüme basınca izlendi olarak işaretlenir, basılı tutunca oraya kadarki bölümlerin hepsi.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>
+            <div><h3>Yayınlandığı yerde aç</h3><p>Tek basışla yapımı yayınlayan uygulamada aç. Açılamıyorsa ekrana gelen kodla telefonunda devam et.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span>
+            <div><h3>Tümünü Gör</h3><p>Uzun rafların sonundan tam listeye geçiliyor, aşağı indikçe yenileri geliyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+            <div><h3>Tek kütüphane</h3><p>İzleme listen, favorilerin ve ilerlemen iPhone, iPad ve Apple TV arasında iki yönlü eşitleniyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span>
+            <div><h3>Lumen Pro'ya dahil <span class="pro">PRO</span></h3><p>Tek satın alma bütün cihazlarını kapsıyor. Beta süresince bütün testçilere açık.</p></div>
+          </div>
+        </div>
+        <div class="also">
+          <h4>Apple TV'de ayrıca</h4>
+          <ul>
+            <li><b>Arama ve oyuncular:</b> istediğin yapımı bul, oyuncu ve ekipten birini açıp başka nelerde yer aldığını gör.</li>
+            <li><b>Önce senin platformların:</b> Ayarlar'da ülkeni ve platformlarını seç, Nerede İzlenir'de öne geçsinler.</li>
+            <li><b>16 dil,</b> tvOS 18 ve üzeri her Apple TV'de.</li>
+            <li><b>iPhone ve iPad</b> Build 12'de kalıyor, orada bir şey değişmiyor.</li>
+          </ul>
+        </div>
+        <div class="how">
+          <h4>Apple TV'ne kur</h4>
+          <ol>
+            <li>iPhone'unda betaya katıl.</li>
+            <li>Apple TV'nin App Store'undan TestFlight'ı indir.</li>
+            <li>Aynı Apple Hesabı ile giriş yap ve Lumen'i kur.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="earlier">
+  <div class="wrap">
+    <h2 class="display reveal">Önceki sürümler.</h2>
+    <p class="reveal">Beta buraya nasıl geldi, sürüm sürüm. Listede olmayan sürümler ya dahiliydi ya da birkaç saat içinde yenisiyle değiştirildi.</p>
     <div class="timeline">
 
-      <article class="build first reveal" id="build-12">
+      <article class="build reveal" id="build-12">
         <div class="when"><span class="num display">12</span><span class="date">22 Ara</span></div>
         <div class="card with-art">
           <div class="notes">
@@ -241,70 +311,24 @@ footer a:hover { color: var(--fg); }
         </div>
       </article>
 
-    </div>
-  </div>
-</section>
-
-<section class="latest" id="build-11">
-  <div class="wrap">
-    <article class="feature reveal">
-      <div class="head">
-      <div class="txt">
-        <span class="badge"><span class="tag">BÜYÜK GÜNCELLEME</span>Build 11 · Sürüm 0.1.3 · 19 Aralık 2026</span>
-        <h2 class="display">Daha akıllı bir Ana sayfa, yeni bir gezinme biçimi.</h2>
-        <p class="sub">İzleme zevkine göre öneriler, yenilenen listeler ve kendi seçtiğin kapak.</p>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="halo"></div>
-        <img src="../../assets/m-netflix.webp?v=1" alt="" loading="lazy">
-      </div>
-      </div>
-      <div class="body">
-        <div class="grid">
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-            <div><h3>Daha akıllı öneriler</h3><p>"… sevenlere" rafı yüksek puan verdiğin ya da favorilediğin yapımlara göre hazırlanıyor ve her gün değişiyor. "… izleyenlere" rafı en son izlediğini takip ediyor.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="5" height="6" rx="1.5"/><rect x="9.5" y="14" width="5" height="6" rx="1.5"/><rect x="16" y="14" width="5" height="6" rx="1.5"/></svg></span>
-            <div><h3>Yeni "Tümünü Gör"</h3><p>Listeler Ana sayfa gibi açılıyor: büyük bir kapak, üstte kalan tür düğmeleri ve en sevdiğin türler önde olacak şekilde türlere göre raflar.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-            <div><h3>Yayın platformların</h3><p>Kullandığın her yayın servisi için bir raf; her servis de kendi içinde türlere göre açılıyor.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
-            <div><h3>Kendi kapağını seç <span class="pro">PRO</span></h3><p>Yazısız bir afiş ya da arka planda "Kapak Yap"a dokun, sayfanın en üstüne o gelsin. Seçimin tüm cihazlarında eşitleniyor.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-            <div><h3>Yenilenen İçe Aktar</h3><p>Uygulamalar (Letterboxd, Showline, AniList) ve yayın servisleri (Netflix), her biri adım adım anlatımla. Yeni: AniList.</p></div>
-          </div>
-          <div class="item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M12 5v14"/></svg></span>
-            <div><h3>iPhone Duo</h3><p>Tamamlananlar sayfası geniş ekranı kullanıyor, raflar ayrıntıların yanında duruyor. Liste kapakları açık ekrana göre ölçekleniyor.</p></div>
-          </div>
-        </div>
-        <div class="also">
-          <h4>Bu sürümde ayrıca</h4>
+      <article class="build reveal" id="build-11">
+        <div class="when"><span class="num display">11</span><span class="date">19 Ara</span></div>
+        <div class="card with-art">
+          <div class="notes">
+          <h3>Daha akıllı bir Ana sayfa, yeni bir gezinme biçimi</h3>
+          <p class="meta">Sürüm 0.1.3 · 19 Aralık 2026</p>
           <ul>
-            <li><b>Aylık Yakında görünümü:</b> önümüzdeki altı ay, yeniden vizyona giren eski klasikler olmadan.</li>
-            <li><b>Tür filtresi</b> her tam listede; Keşfet artık en çok izlediğin türle başlıyor.</li>
-            <li><b>Daha iyi anime:</b> doğru sezon adları, uzun süren diziler gerçek sezonlarına ayrılıyor.</li>
-            <li><b>Gizlilik politikası</b> AniList ve Netflix içe aktarmalarını kapsayacak şekilde güncellendi.</li>
+            <li><span class="chip">İyileştirildi</span><span><b>Daha akıllı öneriler.</b> "… sevenlere" rafı yüksek puan verdiğin ya da favorilediğin yapımlara göre her gün değişiyor. "… izleyenlere" rafı en son izlediğini takip ediyor.</span></li>
+            <li><span class="chip new">Yeni</span><span><b>Yeni "Tümünü Gör":</b> büyük bir kapak, üstte kalan tür düğmeleri ve en sevdiğin türler önde olacak şekilde türlere göre raflar.</span></li>
+            <li><span class="chip new">Yeni</span><span><b>Yayın platformların:</b> kullandığın her yayın servisi için bir raf; her servis kendi içinde türlere göre açılıyor.</span></li>
+            <li><span class="chip new">Yeni</span><span><b>Kendi kapağını seç</b> <span class="pro">PRO</span> Yazısız bir afiş ya da arka planda "Kapak Yap"a dokun, sayfanın en üstüne o gelsin.</span></li>
+            <li><span class="chip">İyileştirildi</span><span><b>İçe Aktar:</b> her uygulama ve servis için adım adım anlatım. Yeni: AniList.</span></li>
+            <li><span class="chip">İyileştirildi</span><span><b>Aylık Yakında görünümü,</b> her tam listede tür filtresi, daha doğru anime sezonları ve iPhone Duo'da daha geniş sayfalar.</span></li>
           </ul>
+          </div>
+          <div class="peek"><img src="../../assets/m-netflix.webp?v=1" alt="Lumen'de türlere ayrılmış Netflix sayfası" loading="lazy"></div>
         </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="earlier">
-  <div class="wrap">
-    <h2 class="display reveal">Önceki sürümler.</h2>
-    <p class="reveal">Beta buraya nasıl geldi, sürüm sürüm. Listede olmayan sürümler ya dahiliydi ya da birkaç saat içinde yenisiyle değiştirildi.</p>
-    <div class="timeline">
+      </article>
 
       <article class="build reveal" id="build-10">
         <div class="when"><span class="num display">10</span><span class="date">18 Ara</span></div>
@@ -418,7 +442,7 @@ footer a:hover { color: var(--fg); }
     if (!e.isIntersecting) return;
     chips.forEach(c => c.classList.toggle('cur', c.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('#build-11, .build').forEach(el => so.observe(el));
+  document.querySelectorAll('#build-14, .build').forEach(el => so.observe(el));
 })();
 </script>
 </body>
