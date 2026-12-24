@@ -28,7 +28,7 @@
   window.lumenTheme = apply; window.lumenThemeStore = store;
 })();
 </script>
-<link rel="stylesheet" href="../requests.css?v=1">
+<link rel="stylesheet" href="../requests.css?v=2">
 </head>
 <body>
 <header class="nav">
@@ -44,48 +44,51 @@
 </header>
 
 <main>
-<section class="hero">
-  <div class="glow"></div>
+<section class="stage gel-0" id="added">
   <div class="wrap">
-    <h1 class="display">Senin fikrin,<br><span class="soft">Lumen'de.</span></h1>
-    <p class="lede">Lumen'de görmek istediğini yaz. Senin de istediklerine oy ver, hangi sürümde geldiğini buradan gör.</p>
-    <button class="pill" id="open" type="button" aria-expanded="false" aria-controls="ask">İstek gönder<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <h1 class="display">Senin fikrin,<br>Lumen'de.</h1>
+    <p class="lede">Lumen'de görmek istediğini yaz. Eklenince jenerikte senin adın da geçsin.</p>
+    <a class="pill jump" href="#send">İstek gönder</a>
+  </div>
+  <div class="set" aria-hidden="true">
+    <svg class="lamp" viewBox="0 0 1280 900">
+      <g class="beam" id="beam">
+        <path d="M640 240 320 860h640z" opacity=".1"/><path d="M640 240 420 860h440z" opacity=".12"/><path d="M640 240 510 860h260z" opacity=".14"/>
+        <ellipse cx="640" cy="860" rx="320" ry="32" opacity=".16"/><ellipse cx="640" cy="860" rx="220" ry="22" opacity=".26"/><ellipse cx="640" cy="860" rx="130" ry="13" opacity=".5"/>
+      </g>
+    </svg>
+    <div class="prop" id="prop"></div>
+  </div>
+  <div class="roll" id="roll"></div>
+  <button class="hold" id="hold" type="button" aria-label="Jeneriği duraklat" hidden></button>
+  <div class="cardbox" id="send">
+    <form class="slip" id="form" novalidate>
+      <h2 class="display">Jenerikte yerini al</h2>
+      <div class="field">
+        <label for="f-title">Ne istersin?</label>
+        <input id="f-title" name="title" maxlength="120" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="f-body">Ayrıntılar <span>isteğe bağlı</span></label>
+        <textarea id="f-body" name="body" maxlength="1500" rows="1"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-name">Ad <span>isteğe bağlı</span></label>
+        <input id="f-name" name="name" maxlength="60" autocomplete="name" placeholder="Jenerikte görünecek ad">
+      </div>
+      <div class="field">
+        <label for="f-email">E-posta <span>isteğe bağlı, sayfada görünmez</span></label>
+        <input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="trap" aria-hidden="true"><label>Ref<input name="ref_code" tabindex="-1" autocomplete="off"></label></div>
+      <p class="problem" id="problem" role="alert"></p>
+      <button class="pill" type="submit">Gönder</button>
+      <small>İstekler onaylandıktan sonra burada görünür. <span class="keep">E-postan</span> yalnızca bu istek hakkında sana yazmak için kullanılır. <a href="../../privacy/tr/">Gizlilik Politikası</a></small>
+    </form>
   </div>
 </section>
 
 <div class="wrap">
-  <div class="ask" id="ask" inert>
-    <div>
-      <form class="panel" id="form" novalidate>
-        <div class="field">
-          <label for="f-title">Ne istersin?</label>
-          <input id="f-title" name="title" maxlength="120" autocomplete="off" required>
-        </div>
-        <div class="field">
-          <label for="f-body">Ayrıntılar <span>isteğe bağlı</span></label>
-          <textarea id="f-body" name="body" maxlength="1500"></textarea>
-        </div>
-        <div class="pair">
-          <div class="field">
-            <label for="f-name">Ad <span>isteğe bağlı</span></label>
-            <input id="f-name" name="name" maxlength="60" autocomplete="name" aria-describedby="h-name">
-            <small id="h-name">İsteğinin yanında görünür. Eklendiğinde de seni bu adla anarız.</small>
-          </div>
-          <div class="field">
-            <label for="f-email">E-posta <span>isteğe bağlı</span></label>
-            <input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="h-email">
-            <small id="h-email">Bu sayfada görünmez. Yalnızca bu istek hakkında sana yazmak için kullanılır.</small>
-          </div>
-        </div>
-        <div class="trap" aria-hidden="true"><label>Ref<input name="ref_code" tabindex="-1" autocomplete="off"></label></div>
-        <p class="problem" id="problem" role="alert"></p>
-        <div class="send">
-          <button class="pill" type="submit">Gönder</button>
-          <p>İstekler onaylandıktan sonra burada görünür. <a href="../../privacy/tr/">Gizlilik Politikası</a></p>
-        </div>
-      </form>
-    </div>
-  </div>
   <div id="lists" aria-live="polite"><noscript><div class="quiet"><p>İstekleri görmek için JavaScript açık olmalı.</p></div></noscript></div>
 </div>
 </main>
@@ -99,6 +102,6 @@
     <span>© 2026 Lumen</span>
   </div>
 </footer>
-<script src="../requests.js?v=2"></script>
+<script src="../requests.js?v=3"></script>
 </body>
 </html>
