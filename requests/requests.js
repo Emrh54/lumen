@@ -154,6 +154,7 @@
     if (open) form.elements.title.focus({ preventScroll: true });
   };
   opener.addEventListener('click', () => toggle(!ask.classList.contains('open')));
+  if (location.hash === '#send') toggle(true); // "Send a request" on the other pages
   const fail = code => {
     problem.textContent = T.errors[code] || T.errors.other;
     const field = { title_required: 'title', email_invalid: 'email' }[code];

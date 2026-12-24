@@ -212,6 +212,8 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .final img { width: 72px; height: 72px; border-radius: 18px; margin: 0 auto 22px; box-shadow: 0 20px 50px -20px rgba(233,180,92,.5); }
 .final h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.035em; margin: 0 0 10px; }
 .final p { color: var(--muted); margin: 0 0 26px; }
+.final .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pill.ghost { background: var(--ghost); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
 footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--dim); font-size: 13px; }
 footer .wrap { display: flex; gap: 22px; flex-wrap: wrap; }
 footer a { text-decoration: none; }
@@ -552,7 +554,10 @@ footer a:hover { color: var(--fg); }
     <img src="../assets/icon.png" alt="">
     <h2 class="display">Try the newest build.</h2>
     <p>Free on TestFlight. Your feedback shapes the next one.</p>
-    <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join the beta on TestFlight</a>
+    <div class="ctas">
+      <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join the beta on TestFlight</a>
+      <a class="pill ghost" href="../requests/#send">Send a request</a>
+    </div>
   </div>
 </section>
 </main>
