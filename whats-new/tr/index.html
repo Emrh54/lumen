@@ -134,6 +134,40 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .how li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .how li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--on-fg); font-size: 14px; font-weight: 700; }
 
+/* A small build above the big one */
+.slim { display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start; padding: 26px 30px; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); }
+.slim .ico { width: 48px; height: 48px; border-radius: 14px; }
+.slim .ico svg { width: 24px; height: 24px; }
+.slim .badge { justify-content: flex-start; }
+.slim h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.025em; line-height: 1.15; margin: 8px 0 6px; }
+.slim p { margin: 0; color: var(--muted); font-size: 16px; max-width: 760px; }
+
+/* The Trakt test: two bars on one scale */
+.race { max-width: 800px; margin: 0 auto; padding: 0 32px 44px; text-align: left; }
+.race h3 { margin: 0 0 18px; font-size: 17px; letter-spacing: -.01em; }
+.race .run { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: center; margin-bottom: 14px; }
+.race .who { font-size: 15px; font-weight: 600; color: var(--muted); }
+.race .run.now .who { color: var(--fg); }
+.race .track { display: flex; align-items: center; gap: 12px; height: 46px; border-radius: 14px; background: var(--card); overflow: hidden; }
+.race .bar { flex: none; height: 100%; border-radius: 14px; background: var(--ghost); width: var(--w); display: flex; align-items: center; transform-origin: left; transition: transform 1.6s var(--ease) .25s; }
+.race .run.now .bar { background: var(--fg); border-radius: 5px; min-width: 10px; }
+.race .reveal-bar { transform: scaleX(0); }
+.reveal.in .race .reveal-bar { transform: none; }
+.race .val { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.race .val span { color: var(--muted); font-weight: 400; }
+.race .bar .val { padding-left: 16px; }
+.race .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+.race .facts li { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 16px 18px; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.race .facts b { display: block; color: var(--fg); font-size: 26px; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 4px; }
+.race figcaption { color: var(--dim); font-size: 13.5px; margin-top: 18px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .race .bar { transition: none; } }
+@media (max-width: 760px) {
+  .race { padding: 0 20px 32px; }
+  .race .facts { grid-template-columns: 1fr; gap: 10px; }
+  .race .run { grid-template-columns: 1fr; gap: 6px; }
+  .slim { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+}
+
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
 .earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
@@ -223,7 +257,9 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">Lumen'de <span class="soft">neler yeni.</span></h1>
     <p class="lede">Her beta sürümü, en yenisi en üstte. Nelerin değiştiğini ve nelerin düzeltildiğini burada bulabilirsin.</p>
     <nav class="jump" aria-label="Sürümler">
-      <a class="cur" href="#build-16">Build 16</a>
+      <a class="cur" href="#build-18">Build 18</a>
+      <a href="#build-17">17</a>
+      <a href="#build-16">16</a>
       <a href="#build-15">15</a>
       <a href="#build-12">12</a>
       <a href="#build-11">11</a>
@@ -233,6 +269,73 @@ footer a:hover { color: var(--fg); }
       <a href="#build-5">5</a>
       <a href="#build-1">İlk beta</a>
     </nav>
+  </div>
+</section>
+
+<section class="latest" id="build-18" style="padding-bottom:0">
+  <div class="wrap">
+    <article class="slim reveal">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8"/><circle cx="12" cy="9" r="1.9"/><path d="M8.6 14c.6-1.5 1.9-2.2 3.4-2.2s2.8.7 3.4 2.2"/></svg></span>
+      <div>
+        <span class="badge">Build 18 · Apple TV · 24 Aralık 2026</span>
+        <h2 class="display">Senin profilin, senin kütüphanen.</h2>
+        <p>Apple TV'deki Lumen artık açık olan profilin kütüphanesini gösteriyor. Önceden hep varsayılan kullanıcınınkini açıyordu; TV'yi kullanan diğer kişiler boş ya da başkasına ait bir kütüphane görüyordu. Başka bir profilden eklediklerin varsayılan kullanıcının kütüphanesine kaydedildi, onları kendi profilinde yeniden ekle.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="latest" id="build-17">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">YENİ</span>Build 17 · iPhone ve iPad · 24 Aralık 2026</span>
+          <h2 class="display">Yılların Trakt geçmişi, donmadan.</h2>
+          <p class="sub">Trakt geçmişi büyük olanlarda Lumen aktarım sırasında donabiliyor, kapanıyor ve sonraki açılışta baştan başlıyordu. Aktarımı yeniden yazdık ve 8.000 izlemeyle denedik.</p>
+        </div>
+        <figure class="race">
+          <h3>8.000 izlemeyi kütüphaneye eklemek</h3>
+          <div class="run"><span class="who">Önce</span><div class="track"><div class="bar reveal-bar" style="--w:100%"><span class="val">101 saniye <span>ve uygulama donuk</span></span></div></div></div>
+          <div class="run now"><span class="who">Build 17</span><div class="track"><div class="bar reveal-bar" style="--w:1.7%"></div><span class="val">1,7 saniye</span></div></div>
+          <ul class="facts"><li><b>0,14 sn</b>uygulamanın bir seferde en uzun bekleyişi</li><li><b>3,1 sn</b>20.000 izleme için</li><li><b>200</b>izleme tek seferde kaydediliyor</li></ul>
+          <figcaption>iPhone simülatöründe, uydurma bir geçmişle yaptığımız kendi denememiz. Trakt'tan indirme süresi buna dahil değil, iPhone'undaki süreler farklı olacaktır.</figcaption>
+        </figure>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg></span>
+            <div><h3>Parça parça</h3><p>Lumen eskiden her izlemeyi tek tek arıyor ve ancak en sonda kaydediyordu; bu yüzden her biri bir öncekinden uzun sürüyordu. Artık 200 tanesini birlikte işleyip sonrakilere geçmeden kaydediyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 19v-5h5"/><path d="M12 8v4.3l2.8 1.7"/></svg></span>
+            <div><h3>Kaldığı yerden devam</h3><p>Yarıda uygulamadan çıksan da gelenler yerinde kalıyor. Sonraki eşitleme baştan başlamıyor, eksikleri ekliyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+            <div><h3>Hesap değiştirmek güvenli</h3><p>Başka bir Trakt hesabı bağlamak izleme listeni, favorilerini ve puanlarını Lumen'den silebiliyordu. Artık ilk eşitleme iki tarafı birleştiriyor, hiçbir şey silmiyor.</p></div>
+          </div>
+        </div>
+        <div class="also">
+          <h4><span lang="en">Build</span> 17'de ayrıca</h4>
+          <ul>
+            <li><b>Trakt'ı yeniden bağlayınca:</b> izleme listen, favorilerin ve puanların o hesaba da ekleniyor. İki tarafta da puan varsa Lumen'deki kalıyor.</li>
+            <li><b>Bağlantı kesikken bir şey mi sildin?</b> İlk eşitlemede geri gelebilir. Bir kez daha silersen bir daha gelmez.</li>
+            <li><b>Arka planda çökme:</b> kütüphanen cihazında Lumen'in kendi alanına taşındı, böylece olası neden ortadan kalktı.</li>
+            <li><b>Uygulamayı silmeden güncelle,</b> sonrasında da lütfen eski bir sürüme dönme. Afişler ilk açılışta yeniden yüklenebilir.</li>
+          </ul>
+        </div>
+        <div class="how">
+          <h4>Trakt aktarımın hiç bitmediyse</h4>
+          <ol>
+            <li>Build 17'ye güncelle ve Lumen'i aç.</li>
+            <li>Ayarlar › Trakt'a gir ve Şimdi Eşitle düğmesine dokun.</li>
+            <li>Son eşitleme satırında zaman görünene kadar Lumen'i açık tut. Görünmezse TestFlight'tan bize yaz.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -471,7 +574,7 @@ footer a:hover { color: var(--fg); }
     if (!e.isIntersecting) return;
     chips.forEach(c => c.classList.toggle('cur', c.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('#build-16, .build').forEach(el => so.observe(el));
+  document.querySelectorAll('#build-18, #build-17, #build-16, .build').forEach(el => so.observe(el));
 })();
 </script>
 </body>

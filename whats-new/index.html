@@ -134,6 +134,40 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .how li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .how li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--on-fg); font-size: 14px; font-weight: 700; }
 
+/* A small build above the big one */
+.slim { display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start; padding: 26px 30px; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); }
+.slim .ico { width: 48px; height: 48px; border-radius: 14px; }
+.slim .ico svg { width: 24px; height: 24px; }
+.slim .badge { justify-content: flex-start; }
+.slim h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.025em; line-height: 1.15; margin: 8px 0 6px; }
+.slim p { margin: 0; color: var(--muted); font-size: 16px; max-width: 760px; }
+
+/* The Trakt test: two bars on one scale */
+.race { max-width: 800px; margin: 0 auto; padding: 0 32px 44px; text-align: left; }
+.race h3 { margin: 0 0 18px; font-size: 17px; letter-spacing: -.01em; }
+.race .run { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: center; margin-bottom: 14px; }
+.race .who { font-size: 15px; font-weight: 600; color: var(--muted); }
+.race .run.now .who { color: var(--fg); }
+.race .track { display: flex; align-items: center; gap: 12px; height: 46px; border-radius: 14px; background: var(--card); overflow: hidden; }
+.race .bar { flex: none; height: 100%; border-radius: 14px; background: var(--ghost); width: var(--w); display: flex; align-items: center; transform-origin: left; transition: transform 1.6s var(--ease) .25s; }
+.race .run.now .bar { background: var(--fg); border-radius: 5px; min-width: 10px; }
+.race .reveal-bar { transform: scaleX(0); }
+.reveal.in .race .reveal-bar { transform: none; }
+.race .val { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.race .val span { color: var(--muted); font-weight: 400; }
+.race .bar .val { padding-left: 16px; }
+.race .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+.race .facts li { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 16px 18px; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.race .facts b { display: block; color: var(--fg); font-size: 26px; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 4px; }
+.race figcaption { color: var(--dim); font-size: 13.5px; margin-top: 18px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .race .bar { transition: none; } }
+@media (max-width: 760px) {
+  .race { padding: 0 20px 32px; }
+  .race .facts { grid-template-columns: 1fr; gap: 10px; }
+  .race .run { grid-template-columns: 1fr; gap: 6px; }
+  .slim { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+}
+
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
 .earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
@@ -223,7 +257,9 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">What's new <span class="soft">in Lumen.</span></h1>
     <p class="lede">Every beta build, newest first. Here is what changed and what got fixed.</p>
     <nav class="jump" aria-label="Builds">
-      <a class="cur" href="#build-16">Build 16</a>
+      <a class="cur" href="#build-18">Build 18</a>
+      <a href="#build-17">17</a>
+      <a href="#build-16">16</a>
       <a href="#build-15">15</a>
       <a href="#build-12">12</a>
       <a href="#build-11">11</a>
@@ -233,6 +269,73 @@ footer a:hover { color: var(--fg); }
       <a href="#build-5">5</a>
       <a href="#build-1">First beta</a>
     </nav>
+  </div>
+</section>
+
+<section class="latest" id="build-18" style="padding-bottom:0">
+  <div class="wrap">
+    <article class="slim reveal">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8"/><circle cx="12" cy="9" r="1.9"/><path d="M8.6 14c.6-1.5 1.9-2.2 3.4-2.2s2.8.7 3.4 2.2"/></svg></span>
+      <div>
+        <span class="badge">Build 18 · Apple TV · December 24, 2026</span>
+        <h2 class="display">Your profile, your library.</h2>
+        <p>Lumen on Apple TV now opens the library of the profile in use. Before, it always showed the default user's, so anyone else on the TV saw an empty library or someone else's. What you added from another profile was saved to the default user's library, so add it again under your own.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="latest" id="build-17">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">NEW</span>Build 17 · iPhone and iPad · December 24, 2026</span>
+          <h2 class="display">Years of Trakt history, without the freeze.</h2>
+          <p class="sub">With a large Trakt history, Lumen could freeze while bringing it in, close, and begin again at the next launch. The import is rebuilt, and tested with 8,000 watches.</p>
+        </div>
+        <figure class="race">
+          <h3>Adding 8,000 watches to the library</h3>
+          <div class="run"><span class="who">Before</span><div class="track"><div class="bar reveal-bar" style="--w:100%"><span class="val">101 seconds <span>with the app frozen</span></span></div></div></div>
+          <div class="run now"><span class="who">Build 17</span><div class="track"><div class="bar reveal-bar" style="--w:1.7%"></div><span class="val">1.7 seconds</span></div></div>
+          <ul class="facts"><li><b>0.14 s</b>the longest the app was held up at a time</li><li><b>3.1 s</b>for 20,000 watches</li><li><b>200</b>watches saved at a time</li></ul>
+          <figcaption>Our own test on the iPhone simulator, with a made-up history. Downloading from Trakt comes on top, and times on your iPhone will differ.</figcaption>
+        </figure>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg></span>
+            <div><h3>Piece by piece</h3><p>Lumen used to look up every watch on its own and save only at the very end, so each one took longer than the last. Now it handles 200 together and saves them before the next.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 19v-5h5"/><path d="M12 8v4.3l2.8 1.7"/></svg></span>
+            <div><h3>Carries on where it stopped</h3><p>Leave the app halfway and everything that arrived stays. The next sync adds what is missing instead of starting over.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+            <div><h3>Switch accounts safely</h3><p>Connecting another Trakt account could remove your watchlist, favorites and ratings from Lumen. Now the first sync puts both sides together and removes nothing.</p></div>
+          </div>
+        </div>
+        <div class="also">
+          <h4>Also in build 17</h4>
+          <ul>
+            <li><b>After connecting Trakt again:</b> your watchlist, favorites and ratings are added to that account too. If both have a rating, the one in Lumen stays.</li>
+            <li><b>Removed something while disconnected?</b> It can come back with the first sync. Remove it once more and it stays away.</li>
+            <li><b>Crashes in the background:</b> your library moved to Lumen's own storage on the device, which removes the likely cause.</li>
+            <li><b>Update without deleting the app,</b> and please don't go back to an older build afterwards. Posters may load again on the first launch.</li>
+          </ul>
+        </div>
+        <div class="how">
+          <h4>If your Trakt import never finished</h4>
+          <ol>
+            <li>Update to build 17 and open Lumen.</li>
+            <li>Go to Settings › Trakt and tap Sync Now.</li>
+            <li>Keep Lumen open until Last Sync shows the time. If it doesn't, send us feedback in TestFlight.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -471,7 +574,7 @@ footer a:hover { color: var(--fg); }
     if (!e.isIntersecting) return;
     chips.forEach(c => c.classList.toggle('cur', c.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('#build-16, .build').forEach(el => so.observe(el));
+  document.querySelectorAll('#build-18, #build-17, #build-16, .build').forEach(el => so.observe(el));
 })();
 </script>
 </body>
