@@ -18,6 +18,8 @@
 .facts { display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14.5px; }
 .facts li { overflow-wrap: anywhere; }
 .facts b { color: var(--fg); font-weight: 600; }
+.mynote { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--ghost); font-size: 15px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.field textarea.short { min-height: 76px; }
 .hint { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
 .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .acts .pill { min-height: 44px; padding: 0 20px; font-size: 15px; }

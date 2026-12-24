@@ -7,14 +7,14 @@
   const other = lang === 'tr' ? 'en' : 'tr';
   const T = {
     en: {
-      todo: 'In production', todoNote: "What we're working on, and what's next.",
-      open: 'Waiting for light', openNote: 'Give your light to the ones you want too. Every vote makes them brighter.',
-      next: 'Up next', yourIdea: 'Your idea', yourName: 'Your name', pause: 'Pause the credits', play: 'Play the credits',
+      todo: 'Coming up', todoNote: "What we're working on, and what's next.",
+      open: 'Requests', openNote: 'Vote for the ones you want too.',
+      next: 'Up next', yourIdea: 'Your idea', yourName: 'Your name', pause: 'Pause the list', play: 'Play the list',
       planned: 'Planned', in_progress: 'In progress', build: n => `Build ${n}`,
-      want: 'Add light', wanted: 'Lit by you', by: n => `An idea by ${n}`, byUser: 'An idea by a Lumen user', more: 'Show more',
+      want: 'Vote', wanted: 'Voted', by: n => `Requested by ${n}`, byUser: 'Requested by a Lumen user', note: 'Note from Lumen', more: 'Show more',
       empty: 'No open requests right now. Yours can be the first.',
       down: "Requests can't be loaded right now.", retry: 'Try again',
-      sent: 'Thank you.', sentNote: "Your request will appear here once it's approved. When it's added, it joins the credits.", another: 'Send another',
+      sent: 'Thank you.', sentNote: "Your request will appear here once it's approved. When it's added, your name goes next to it.", another: 'Send another',
       sending: 'Sending…', send: 'Send', light: 'Switch to light appearance', dark: 'Switch to dark appearance',
       errors: {
         title_required: "Write what you'd like first.", email_invalid: 'Check the email address, or leave it empty.',
@@ -22,14 +22,14 @@
       },
     },
     tr: {
-      todo: 'Yapım aşamasında', todoNote: 'Üzerinde çalıştıklarımız ve sıradakiler.',
-      open: 'Işık bekleyenler', openNote: 'Senin de istediklerine ışık ver. Oy geldikçe daha çok parlıyorlar.',
-      next: 'Sıradaki', yourIdea: 'Senin fikrin', yourName: 'Senin adın', pause: 'Jeneriği duraklat', play: 'Jeneriği oynat',
+      todo: 'Yapılacaklar', todoNote: 'Üzerinde çalıştıklarımız ve sıradakiler.',
+      open: 'İstekler', openNote: 'Senin de istediklerine oy ver.',
+      next: 'Sıradaki', yourIdea: 'Senin fikrin', yourName: 'Senin adın', pause: 'Listeyi duraklat', play: 'Listeyi oynat',
       planned: 'Planlandı', in_progress: 'Yapılıyor', build: n => `Build ${n}`,
-      want: 'Işık ver', wanted: 'Işık verdin', by: n => `Bir ${n} fikri`, byUser: 'Bir Lumen kullanıcısının fikri', more: 'Devamını göster',
+      want: 'Oy ver', wanted: 'Oy verdin', by: n => `İsteyen: ${n}`, byUser: 'İsteyen: Lumen kullanıcısı', note: "Lumen'den not", more: 'Devamını göster',
       empty: 'Şu an açık istek yok. İlki seninki olabilir.',
       down: 'İstekler şu anda yüklenemiyor.', retry: 'Tekrar dene',
-      sent: 'Teşekkürler.', sentNote: 'İsteğin onaylandıktan sonra burada görünecek. Eklenince de jeneriğe girecek.', another: 'Bir istek daha gönder',
+      sent: 'Teşekkürler.', sentNote: 'İsteğin onaylandıktan sonra burada görünecek. Eklenince yanında adın da yazacak.', another: 'Bir istek daha gönder',
       sending: 'Gönderiliyor…', send: 'Gönder', light: 'Açık görünüme geç', dark: 'Koyu görünüme geç',
       errors: {
         title_required: 'Önce ne istediğini yaz.', email_invalid: 'E-posta adresini kontrol et ya da boş bırak.',
@@ -81,7 +81,7 @@
   // onChange lets the poster follow the count.
   const wantButton = (item, title, onChange) => {
     const count = el('span', { class: 'n' }), word = el('span');
-    const button = el('button', { class: 'want', type: 'button' }, icon('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4', 2.2), word, count);
+    const button = el('button', { class: 'want', type: 'button' }, icon('M12 19V5M5.5 11.5 12 5l6.5 6.5'), word, count);
     const show = () => {
       const on = mine.has(item.id);
       word.textContent = on ? T.wanted : T.want;
@@ -175,13 +175,15 @@
   const poster = item => {
     const [title, titleLang] = pick(item, 'title');
     const [body, bodyLang] = pick(item, 'body');
+    const [note, noteLang] = pick(item, 'note');
     const art = look(item);
     const by = item.name ? T.by(item.name) : item.from_owner ? null : T.byUser;
     const box = el('div', { class: `poster gel-${art.gel}` }, scene(art),
       item.status !== 'open' && el('span', { class: item.status === 'in_progress' ? 'chip on' : 'chip', text: T[item.status] }),
       el('div', { class: 'words' }, el('h3', { class: title.length > 38 ? 'long' : null, text: title, lang: titleLang }), by && el('p', { text: by })));
     lit.push({ box, item });
-    return el('article', { class: 'film' }, box, body && el('p', { class: 'body', text: body, lang: bodyLang }), wantButton(item, title, () => relight()));
+    return el('article', { class: 'film' }, box, body && el('p', { class: 'body', text: body, lang: bodyLang }),
+      note && el('div', { class: 'note' }, el('b', { text: T.note }), el('p', { text: note, lang: noteLang })), wantButton(item, title, () => relight()));
   };
   // What is being made is fully lit, what is planned nearly so. The rest shine by their votes, compared with the most wanted one.
   let lit = [];

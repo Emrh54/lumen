@@ -17,7 +17,7 @@
     ['Reddedilenler', ['rejected'], 'Reddedilen yok. Reddedilenler 30 gün sonra silinir.'],
   ];
   const ERRORS = {
-    title_required: 'En az bir dilde başlık yaz.', title_too_long: 'Başlık en fazla 120 karakter olabilir.', body_too_long: 'Ayrıntı en fazla 1500 karakter olabilir.',
+    title_required: 'En az bir dilde başlık yaz.', title_too_long: 'Başlık en fazla 120 karakter olabilir.', body_too_long: 'Ayrıntı en fazla 1500 karakter olabilir.', note_too_long: 'Not en fazla 300 karakter olabilir.',
     build_required: '"Eklendi" için build numarasını yaz.', build_invalid: 'Build numarası tam sayı olmalı.', email_invalid: 'E-posta adresi geçerli değil.',
     not_found: 'Bu kayıt artık yok.', unauthorized: 'Anahtar yanlış.', admin_not_set_up: 'Anahtar sunucuda henüz tanımlı değil.', other: 'Sunucuya ulaşılamadı. Tekrar dene.',
   };
@@ -90,11 +90,14 @@
     input.value = value ?? '';
     return el('div', { class: 'field' }, el('label', { for: id }, document.createTextNode(label + ' '), note && el('span', { text: note })), input);
   };
+  // The server sends the note's fields once it can keep them. Until then nothing typed here may get lost.
+  const takesNotes = () => !items.some(i => !('note_tr' in i));
   const editor = (item, status, done) => {
     const problem = el('p', { class: 'problem', role: 'alert' });
     const form = el('form', { class: item.id ? 'panel edit' : 'panel', novalidate: '' },
       el('div', { class: 'pair' }, field('Başlık', 'title_tr', item.title_tr, { note: 'Türkçe', maxlength: 120 }), field('Başlık', 'title_en', item.title_en, { note: 'İngilizce', maxlength: 120, lang: 'en' })),
       el('div', { class: 'pair' }, field('Ayrıntı', 'body_tr', item.body_tr, { tag: 'textarea', note: 'Türkçe', maxlength: 1500 }), field('Ayrıntı', 'body_en', item.body_en, { tag: 'textarea', note: 'İngilizce', maxlength: 1500, lang: 'en' })),
+      takesNotes() && el('div', { class: 'pair' }, field('Notun', 'note_tr', item.note_tr, { tag: 'textarea', class: 'short', note: 'Türkçe, herkes görür', maxlength: 300 }), field('Notun', 'note_en', item.note_en, { tag: 'textarea', class: 'short', note: 'İngilizce, herkes görür', maxlength: 300, lang: 'en' })),
       el('div', { class: 'pair' },
         field('Durum', 'status', status, { tag: 'select' }, ...Object.entries(STATUS).map(([value, text]) => el('option', { value, text }))),
         field('Build numarası', 'shipped_build', item.shipped_build, { note: 'eklenince', inputmode: 'numeric', autocomplete: 'off' })),
@@ -111,10 +114,10 @@
     });
     return form;
   };
-  const edit = (item, status = item.status) => {
+  const edit = (item, status = item.status, start = status === 'shipped' && !item.shipped_build ? 'shipped_build' : 'title_tr') => {
     editing = { id: item.id, status }; draw();
     const form = $('list').querySelector('form');
-    form?.elements[status === 'shipped' && !item.shipped_build ? 'shipped_build' : 'title_tr'].focus();
+    form?.elements[start].focus();
   };
 
   // ---- List
@@ -136,10 +139,11 @@
       el('span', { class: item.status === 'in_progress' ? 'chip on' : 'chip', text: item.status === 'shipped' ? `Build ${item.shipped_build}` : STATUS[item.status] }),
       el('h3', { text: item.title_tr || item.title_en }),
       (item.body_tr || item.body_en) && el('p', { class: 'body', text: item.body_tr || item.body_en }),
+      (item.note_tr || item.note_en) && el('p', { class: 'mynote' }, el('b', { text: 'Notun: ' }), document.createTextNode(item.note_tr || item.note_en)),
       el('ul', { class: 'facts' }, fact('İsteyen:', item.name || (item.from_owner ? 'Sen' : 'Adını yazmamış')), item.email && fact('E-posta:', mail(item)),
         item.votes > 0 && fact('Oy:', String(item.votes)), fact('Tarih:', new Date(item.created_at).toLocaleDateString('tr', { day: 'numeric', month: 'long' }))),
       missing && !['pending', 'rejected'].includes(item.status) && el('p', { class: 'hint', text: `${missing} başlık yok. O dildeki sayfada diğer dildeki metin görünüyor.` }),
-      el('div', { class: 'acts' }, ...actions(item), button('Düzenle', () => edit(item)), item.status === 'rejected' && removal(item)));
+      el('div', { class: 'acts' }, ...actions(item), takesNotes() && !['shipped', 'rejected'].includes(item.status) && button(item.note_tr || item.note_en ? 'Notu değiştir' : 'Not yaz', () => edit(item, item.status, item.note_en && !item.note_tr ? 'note_en' : 'note_tr')), button('Düzenle', () => edit(item)), item.status === 'rejected' && removal(item)));
   };
   const draw = () => {
     $('tabs').replaceChildren(...TABS.map(([name, statuses], i) => el('button', { type: 'button', 'aria-pressed': String(i === tab), onclick: () => { tab = i; editing = null; draw(); } },
