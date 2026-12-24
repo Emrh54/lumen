@@ -1,0 +1,27 @@
+/* The owner's page; everything else comes from ../requests.css. */
+[hidden] { display: none !important; }
+.desk { max-width: 860px; margin: 0 auto; padding: 116px 24px 80px; }
+.desk h1 { font-size: clamp(34px, 5vw, 46px); letter-spacing: -.035em; margin: 0; line-height: 1.05; }
+.door { max-width: 420px; margin: 8vh auto 0; }
+.door h1 { font-size: 30px; }
+.door .pill { justify-content: center; }
+.door .user { position: absolute; left: -9999px; width: 1px; }
+.nav .ghost { min-height: 42px; background: var(--glass); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.tabs button { all: unset; box-sizing: border-box; cursor: pointer; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; gap: 7px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+.tabs button[aria-pressed="true"] { background: var(--fg); color: var(--on-fg); border-color: transparent; }
+.tabs button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.tabs span { opacity: .65; font-variant-numeric: tabular-nums; }
+.rows { display: grid; gap: 14px; }
+.rows .idea .body { display: block; }
+.facts { display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14.5px; }
+.facts li { overflow-wrap: anywhere; }
+.facts b { color: var(--fg); font-weight: 600; }
+.hint { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.acts .pill { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.acts .bad { color: var(--bad); }
+.edit { width: 100%; margin: 0; padding: 0; border: 0; background: none; }
+#new .panel { margin: 0 0 22px; }
+@media (max-width: 600px) { .desk { padding: 96px 16px 60px; } .rows .idea { padding: 20px 18px; } }
