@@ -168,6 +168,18 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
   .slim { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
 }
 
+/* The chart with the phone beside it, peeking up from the edge below */
+.race-row { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 0 26px; align-items: end; max-width: 1000px; margin: 0 auto; padding: 0 34px 0 48px; }
+.race-row .race { max-width: none; margin: 0; padding: 0 0 44px; }
+.race-row .shot { height: 400px; overflow: hidden; }
+.race-row .shot img { display: block; width: 310px; height: auto; margin: 0 auto; }
+@media (max-width: 960px) {
+  .race-row { grid-template-columns: 1fr; padding: 0 32px; }
+  .race-row .race { padding-bottom: 28px; }
+  .race-row .shot { height: 350px; }
+}
+@media (max-width: 760px) { .race-row { padding: 0 20px; } }
+
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
 .earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
@@ -294,13 +306,16 @@ footer a:hover { color: var(--fg); }
           <h2 class="display">Years of Trakt history, without the freeze.</h2>
           <p class="sub">With a large Trakt history, Lumen could freeze while bringing it in, close, and begin again at the next launch. The import is rebuilt, and tested with 8,000 watches.</p>
         </div>
+        <div class="race-row">
         <figure class="race">
           <h3>Adding 8,000 watches to the library</h3>
           <div class="run"><span class="who">Before</span><div class="track"><div class="bar reveal-bar" style="--w:100%"><span class="val">101 seconds <span>with the app frozen</span></span></div></div></div>
           <div class="run now"><span class="who">Build 17</span><div class="track"><div class="bar reveal-bar" style="--w:1.7%"></div><span class="val">1.7 seconds</span></div></div>
           <ul class="facts"><li><b>0.14 s</b>the longest the app was held up at a time</li><li><b>3.1 s</b>for 20,000 watches</li><li><b>200</b>watches saved at a time</li></ul>
-          <figcaption>Our own test on the iPhone simulator, with a made-up history. Downloading from Trakt comes on top, and times on your iPhone will differ.</figcaption>
+          <figcaption>Measured on the iPhone simulator with a sample Trakt history. Download time isn't included, and results vary by device.</figcaption>
         </figure>
+        <div class="shot"><img src="../assets/m-trakt.webp?v=1" alt="Trakt in Lumen's settings" width="661" height="1291" loading="lazy"></div>
+        </div>
       </div>
       <div class="body">
         <div class="grid">

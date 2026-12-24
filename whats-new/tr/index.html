@@ -168,6 +168,18 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
   .slim { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
 }
 
+/* The chart with the phone beside it, peeking up from the edge below */
+.race-row { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 0 26px; align-items: end; max-width: 1000px; margin: 0 auto; padding: 0 34px 0 48px; }
+.race-row .race { max-width: none; margin: 0; padding: 0 0 44px; }
+.race-row .shot { height: 400px; overflow: hidden; }
+.race-row .shot img { display: block; width: 310px; height: auto; margin: 0 auto; }
+@media (max-width: 960px) {
+  .race-row { grid-template-columns: 1fr; padding: 0 32px; }
+  .race-row .race { padding-bottom: 28px; }
+  .race-row .shot { height: 350px; }
+}
+@media (max-width: 760px) { .race-row { padding: 0 20px; } }
+
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
 .earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
@@ -294,13 +306,16 @@ footer a:hover { color: var(--fg); }
           <h2 class="display">Yılların Trakt geçmişi, donmadan.</h2>
           <p class="sub">Trakt geçmişi büyük olanlarda Lumen aktarım sırasında donabiliyor, kapanıyor ve sonraki açılışta baştan başlıyordu. Aktarımı yeniden yazdık ve 8.000 izlemeyle denedik.</p>
         </div>
+        <div class="race-row">
         <figure class="race">
           <h3>8.000 izlemeyi kütüphaneye eklemek</h3>
           <div class="run"><span class="who">Önce</span><div class="track"><div class="bar reveal-bar" style="--w:100%"><span class="val">101 saniye <span>ve uygulama donuk</span></span></div></div></div>
           <div class="run now"><span class="who">Build 17</span><div class="track"><div class="bar reveal-bar" style="--w:1.7%"></div><span class="val">1,7 saniye</span></div></div>
           <ul class="facts"><li><b>0,14 sn</b>uygulamanın bir seferde en uzun bekleyişi</li><li><b>3,1 sn</b>20.000 izleme için</li><li><b>200</b>izleme tek seferde kaydediliyor</li></ul>
-          <figcaption>iPhone simülatöründe, uydurma bir geçmişle yaptığımız kendi denememiz. Trakt'tan indirme süresi buna dahil değil, iPhone'undaki süreler farklı olacaktır.</figcaption>
+          <figcaption>Örnek bir Trakt geçmişiyle iPhone simülatöründe ölçüldü. İndirme süresi dahil değildir, sonuçlar cihaza göre değişir.</figcaption>
         </figure>
+        <div class="shot"><img src="../../assets/m-trakt.webp?v=1" alt="Lumen ayarlarında Trakt" width="661" height="1291" loading="lazy"></div>
+        </div>
       </div>
       <div class="body">
         <div class="grid">
