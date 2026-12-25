@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Press Kit · Lumen</title>
+<meta name="description" content="Press kit for Lumen, a film and TV tracker for iPhone, iPad, iPhone Duo and Apple TV: fact sheet, descriptions, story angles, screenshots and press contact.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="https://emrh54.github.io/lumen/assets/icon.png">
+<link rel="apple-touch-icon" href="https://emrh54.github.io/lumen/assets/icon.png">
+<link rel="canonical" href="https://emrh54.github.io/lumen/press/">
+<meta property="og:title" content="Press Kit · Lumen">
+<meta property="og:description" content="Fact sheet, descriptions, screenshots and press contact for Lumen.">
+<meta property="og:image" content="https://emrh54.github.io/lumen/assets/og.jpg">
+<script>
+(() => {
+  const store = { get: () => { try { return localStorage.getItem('lumen-theme'); } catch { return null; } },
+                  set: v => { try { localStorage.setItem('lumen-theme', v); } catch {} } };
+  const sys = matchMedia('(prefers-color-scheme: light)');
+  const apply = t => {
+    document.documentElement.dataset.theme = t;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === 'light' ? '#fbfbfd' : '#000000';
+  };
+  apply(store.get() || (sys.matches ? 'light' : 'dark'));
+  sys.addEventListener('change', e => { if (!store.get()) apply(e.matches ? 'light' : 'dark'); });
+  window.lumenTheme = apply; window.lumenThemeStore = store;
+})();
+</script>
+<style>
+:root {
+  --glass: rgba(22,22,24,.58); --glass-edge: inset 0 1px 0 rgba(255,255,255,.1), 0 12px 32px -14px rgba(0,0,0,.7);
+  --bg: #000; --fg: #f5f5f7; --muted: #a1a1a6; --dim: #6e6e73; --line: rgba(255,255,255,.12);
+  --card: rgba(255,255,255,.055); --gold: #e9b45c;
+  --on-fg: #000; --nav: rgba(0,0,0,.62); --ghost: rgba(255,255,255,.1); --soft-a: #fff; --soft-b: #8d8d93;
+  --glow-k: 1; --tile-a: rgba(255,255,255,.07); --tile-b: rgba(255,255,255,.02); --tile-shadow: none;
+  --icon-bg: rgba(255,255,255,.08);
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+:root[data-theme="light"] {
+  --glass: rgba(255,255,255,.66); --glass-edge: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 32px -16px rgba(0,0,0,.28);
+  --bg: #fbfbfd; --fg: #1d1d1f; --muted: #6e6e73; --dim: #86868b; --line: rgba(0,0,0,.1);
+  --card: rgba(0,0,0,.035); --gold: #b47a1c;
+  --on-fg: #fff; --nav: rgba(251,251,253,.72); --ghost: rgba(0,0,0,.05); --soft-a: #1d1d1f; --soft-b: #86868b;
+  --glow-k: .45; --tile-a: #fff; --tile-b: #fff; --tile-shadow: 0 24px 60px -36px rgba(0,0,0,.28);
+  --icon-bg: rgba(0,0,0,.05);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
+body { margin: 0; color: var(--fg); background: var(--bg); overflow-x: hidden;
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif; }
+
+/* Nav (same as What's New) */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; }
+.nav::before { content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; pointer-events: none; background: linear-gradient(var(--bg), transparent); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); opacity: .92; }
+.nav .wrap { display: flex; align-items: center; gap: 10px; height: 72px; }
+.nav .wrap > * { pointer-events: auto; }
+.nav :is(.brand, .lang, .theme-btn) { background: var(--glass); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border: 1px solid var(--line); box-shadow: var(--glass-edge); }
+.nav .theme-btn { width: 42px; height: 42px; box-sizing: border-box; }
+.nav .lang { height: 42px; box-sizing: border-box; display: grid; place-items: center; padding: 0 15px; }
+.nav .pill.small { height: 42px; padding: 0 18px; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -.01em; margin-right: auto; padding: 5px 15px 5px 6px; border-radius: 999px; }
+.brand img { width: 30px; height: 30px; border-radius: 50%; }
+.theme-btn { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); border: 1px solid var(--line); background: var(--ghost); flex: none; }
+.theme-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .moon { display: none; }
+:root[data-theme="light"] .theme-btn .sun { display: none; }
+:root[data-theme="light"] .theme-btn .moon { display: block; }
+.lang { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--muted); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--ghost); }
+.lang:hover { color: var(--fg); }
+.nav .lang { white-space: nowrap; }
+@media (max-width: 420px) { .nav .wrap { gap: 6px; } .nav .lang { padding: 0 11px; } }
+.brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; text-decoration: none; font-weight: 600; background: var(--fg); color: var(--on-fg); padding: 12px 22px; font-size: 16px; border: 0; cursor: pointer; transition: transform .25s var(--ease); }
+.pill:hover { transform: translateY(-1px) scale(1.02); }
+.pill.small { padding: 8px 16px; font-size: 14px; }
+.pill.ghost { background: var(--glass); color: var(--fg); border: 1px solid var(--line); box-shadow: var(--glass-edge); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); }
+
+/* Hero */
+.hero { position: relative; padding: 140px 0 40px; text-align: center; isolation: isolate; overflow: hidden; }
+.hero .glow { position: absolute; inset: -20% -10% 0; z-index: -2; background: url(https://emrh54.github.io/lumen/assets/tv-home.webp?v=1) center 20% / cover; filter: blur(100px) saturate(1.5); opacity: calc(.4 * var(--glow-k)); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 70% at 50% 20%, transparent, var(--bg) 75%); }
+:root[data-theme="light"] .hero .glow { display: none; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.eyebrow img { width: 24px; height: 24px; border-radius: 6px; }
+h1 { font-size: clamp(44px, 7.4vw, 88px); line-height: 1; letter-spacing: -.045em; margin: 22px 0 18px; font-weight: 700; }
+h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 30px; line-height: 1.45; }
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+.jump { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.jump a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); transition: color .2s, background .2s; }
+.jump a:hover { color: var(--fg); }
+
+/* Sections */
+section.block { padding: 56px 0 10px; scroll-margin-top: 70px; }
+.sec-head { text-align: center; margin-bottom: 30px; }
+.sec-head .kicker { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sec-head h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.04; letter-spacing: -.04em; margin: 10px 0 10px; }
+.sec-head p { color: var(--muted); margin: 0 auto; font-size: 18px; max-width: 600px; }
+.panel { border-radius: 34px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); }
+
+/* Fact sheet: bento grid */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.bc { position: relative; grid-column: span 3; display: flex; flex-direction: column; padding: 26px 28px 26px; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); overflow: hidden; isolation: isolate; }
+.bc .lbl { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+.bc p { margin: 0; }
+.bc .muted { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip2 { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--ghost); color: var(--fg); white-space: nowrap; }
+
+/* Identity */
+.bc.identity { flex-direction: row; align-items: center; gap: 22px; padding-top: 52px; }
+.bc.identity .lbl { position: absolute; top: 26px; left: 28px; }
+.bc.identity img { width: 84px; height: 84px; border-radius: 20px; flex: none; box-shadow: 0 18px 40px -18px rgba(233,180,92,.55); }
+.bc.identity h3 { margin: 0; font-size: 40px; line-height: 1; letter-spacing: -.04em; font-weight: 700; }
+.bc.identity .tag { margin-top: 8px; font-size: 18px; color: var(--muted); letter-spacing: -.01em; }
+.bc.identity .chips { margin-top: 14px; }
+
+/* Status */
+.live { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--gold); padding: 6px 13px 6px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent); }
+.builds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.build-pill { padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+.build-pill b { display: block; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; }
+.build-pill span { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+.build-pill span + span { margin-top: 0; }
+.bc.status .soon { margin-top: 14px; font-size: 15px; color: var(--muted); }
+
+/* Platforms */
+.bc.platforms { justify-content: center; padding-top: 52px; }
+.bc.platforms .lbl { position: absolute; top: 26px; left: 28px; }
+.bc.platforms .chips { margin-bottom: 14px; }
+.chip2.plat { font-size: 15px; padding: 8px 15px; }
+.chip2.plat small { font-weight: 500; color: var(--muted); font-size: 13px; }
+
+/* Pricing */
+.price-free { display: flex; align-items: baseline; gap: 10px; }
+.price-free b { font-size: 30px; letter-spacing: -.03em; line-height: 1; }
+.price-free span { color: var(--muted); font-size: 15px; }
+.pro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.pro div { padding: 12px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); text-align: center; }
+.pro b { display: block; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; }
+.pro span { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+.bc.pricing .note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.pro-label { margin-top: 18px !important; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+
+/* Languages */
+.bc.langs { grid-column: span 2; }
+.lang-stat { display: flex; align-items: baseline; gap: 12px; }
+.lang-stat b { font-size: 72px; line-height: .9; letter-spacing: -.05em; font-weight: 700; background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lang-stat span { font-size: 16px; color: var(--muted); line-height: 1.3; }
+.lang-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.lang-list span { font-size: 13px; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
+
+/* Privacy */
+.bc.privacy { grid-column: span 4; justify-content: center; padding-top: 52px; }
+.bc.privacy .lbl { position: absolute; top: 26px; left: 28px; }
+.bc.privacy .chips { margin-bottom: 16px; }
+.chip2.ok::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.bc.privacy a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); color: var(--fg); font-weight: 600; }
+
+/* Links + contact */
+.link-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.link-pills a { display: inline-flex; flex-direction: column; gap: 1px; text-decoration: none; padding: 10px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); transition: background .2s, transform .25s var(--ease); }
+.link-pills a:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); transform: translateY(-1px); }
+.link-pills a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.link-pills b { font-size: 15px; font-weight: 600; }
+.link-pills span { font-size: 12.5px; color: var(--muted); word-break: break-all; }
+.bc.contact-card .mail-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bc.contact-card .mail-row a.mail { font-size: 22px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
+.bc.contact-card .mail-row a.mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bc.contact-card .muted { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .bento { grid-template-columns: 1fr; gap: 14px; }
+  .bc, .bc.langs, .bc.privacy { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  .bc { padding: 22px 20px; border-radius: 24px; }
+  .bc .lbl, .bc.platforms .lbl, .bc.privacy .lbl, .bc.identity .lbl { left: 20px; top: 22px; }
+  .bc.platforms, .bc.privacy, .bc.identity { padding-top: 48px; }
+  .build-pill span { white-space: nowrap; }
+  .bc.identity { gap: 16px; }
+  .bc.identity img { width: 64px; height: 64px; border-radius: 16px; }
+  .bc.identity h3 { font-size: 32px; }
+  .bc.identity .tag { font-size: 16px; }
+  .builds, .pro { gap: 8px; }
+  .pro b, .build-pill b { font-size: 19px; }
+  .lang-stat b { font-size: 60px; }
+  .bc.contact-card .mail-row a.mail { font-size: 19px; }
+}
+
+/* Boilerplate */
+.copy-list { display: grid; gap: 18px; }
+.copy-card { padding: 26px 28px; }
+.copy-card header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.copy-card h3 { margin: 0; font-size: 20px; letter-spacing: -.015em; }
+.copy-card .meta { color: var(--dim); font-size: 13px; font-weight: 500; margin-left: 8px; }
+.copy-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--ghost); color: var(--fg); flex: none; transition: background .2s; }
+.copy-btn:hover { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+.copy-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.copy-btn svg { width: 15px; height: 15px; }
+.copy-btn.done { color: var(--gold); }
+.copy-text { color: var(--muted); margin: 0; white-space: pre-line; }
+.copy-text + .copy-text { margin-top: 1em; }
+
+/* Descriptions: editorial split with one device visual */
+.desc-split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.desc-stack { display: grid; gap: 16px; align-content: stretch; grid-template-rows: auto 1fr; }
+.desc-visual { position: relative; margin: 0; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); overflow: hidden; min-height: 420px; isolation: isolate; }
+.desc-visual .glow2 { position: absolute; inset: 0; z-index: -1; background: url(https://emrh54.github.io/lumen/assets/m-johnwick.webp?v=2) center 30% / cover; filter: blur(60px) saturate(1.4); opacity: calc(.28 * var(--glow-k)); }
+:root[data-theme="light"] .desc-visual .glow2 { opacity: .14; }
+.desc-visual img { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: min(70%, 250px); height: auto; border-radius: 34px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+:root[data-theme="light"] .desc-visual img { box-shadow: 0 30px 60px -26px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); }
+.desc-visual figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; text-align: center; font-size: 13px; color: var(--muted); background: linear-gradient(transparent, var(--bg) 70%); }
+#descriptions .copy-card { border-radius: 28px; }
+#descriptions .copy-list { gap: 16px; margin-top: 16px; }
+@media (max-width: 860px) {
+  .desc-split { grid-template-columns: 1fr; }
+  .desc-visual { min-height: 0; aspect-ratio: 4 / 5; max-width: 420px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .desc-visual { border-radius: 24px; }
+  #descriptions .copy-card { border-radius: 24px; }
+  .desc-visual img { top: 28px; width: min(66%, 230px); border-radius: 28px; }
+}
+
+/* Highlights */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.hl-card { padding: 24px 24px 22px; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); }
+.hl-card .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); margin-bottom: 14px; }
+.hl-card .tag.new { background: var(--fg); color: var(--on-fg); border-color: transparent; }
+.hl-card h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.02em; line-height: 1.2; }
+.hl-card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* Media */
+.media-group { margin-top: 34px; }
+.media-group h3 { font-size: 24px; letter-spacing: -.025em; margin: 0 0 4px; }
+.media-group .note { color: var(--dim); font-size: 14px; margin: 0 0 16px; }
+.shots { display: grid; gap: 18px; }
+.shots.phone { grid-template-columns: repeat(4, 1fr); }
+.shots.tv { grid-template-columns: repeat(2, 1fr); }
+.shots.duo { grid-template-columns: repeat(3, 1fr); }
+.shots.brand { grid-template-columns: repeat(3, 1fr); }
+figure.shot { margin: 0; border-radius: 22px; border: 1px solid var(--line); background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
+figure.shot .thumb { display: grid; place-items: center; background: #000; overflow: hidden; }
+:root[data-theme="light"] figure.shot .thumb { background: #f0f0f2; }
+figure.shot .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shots.phone .thumb { aspect-ratio: 954 / 1500; }
+.shots.tv .thumb, .shots.duo .thumb { aspect-ratio: 16 / 9; }
+.shots.duo .thumb { aspect-ratio: 1200 / 912; }
+.shots.brand .thumb { aspect-ratio: 16 / 10; padding: 22px; }
+.shots.brand .thumb img { width: auto; height: 100%; object-fit: contain; border-radius: 22%; }
+.shots.brand .thumb img.og { width: 100%; height: auto; border-radius: 10px; }
+figure.shot figcaption { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 2px; }
+figure.shot figcaption b { font-size: 15px; font-weight: 600; }
+figure.shot figcaption span { font-size: 13px; color: var(--dim); }
+figure.shot figcaption .dl { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; font-size: 13px; font-weight: 600; }
+figure.shot figcaption .dl a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+figure.shot figcaption .dl a:hover { color: var(--fg); }
+.placeholder { margin-top: 18px; padding: 22px 26px; border-radius: 22px; border: 1px dashed var(--line); color: var(--muted); font-size: 15px; }
+.placeholder b { color: var(--fg); }
+.placeholder code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--ghost); padding: 2px 6px; border-radius: 6px; }
+
+/* Rights & contact */
+.rights { padding: 40px 36px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; }
+.rights h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 14px; line-height: 1.08; }
+.rights ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.rights li + li { margin-top: 8px; }
+.contact { padding: 24px; border-radius: 24px; border: 1px solid var(--line); background: var(--card); }
+.contact img { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 14px; }
+.contact h3 { margin: 0 0 4px; font-size: 20px; }
+.contact p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.contact a.mail { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Closing + footer */
+.final { text-align: center; padding: 80px 0 100px; }
+.final img { width: 72px; height: 72px; border-radius: 18px; margin: 0 auto 22px; box-shadow: 0 20px 50px -20px rgba(233,180,92,.5); }
+.final h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.035em; margin: 0 0 10px; }
+.final p { color: var(--muted); margin: 0 0 26px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--dim); font-size: 13px; }
+footer .wrap { display: flex; gap: 22px; flex-wrap: wrap; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--fg); }
+footer .legal { flex-basis: 100%; line-height: 1.5; }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .shots.phone { grid-template-columns: repeat(3, 1fr); }
+  .rights { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .shots.duo, .shots.brand { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .nav .pill { display: none; }
+  .hero { padding-top: 116px; }
+  .grid, .shots.tv { grid-template-columns: 1fr; }
+  .shots.phone { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .copy-card, .rights { padding: 22px 20px; }
+  .panel { border-radius: 26px; }
+}
+@media print {
+  .nav, .actions, .jump, .copy-btn, .final { display: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .hero { padding-top: 20px; }
+}
+</style>
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="https://emrh54.github.io/lumen/"><img src="https://emrh54.github.io/lumen/assets/icon.png" alt="">Lumen</a>
+    <a class="lang" href="https://emrh54.github.io/lumen/whats-new/">What's New</a>
+    <a class="lang" href="https://emrh54.github.io/lumen/requests/">Requests</a>
+    <button class="theme-btn" id="themebtn" type="button" aria-label="Switch to light appearance">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="pill small" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join the beta</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow"><img src="https://emrh54.github.io/lumen/assets/icon.png" alt="">Press kit · Public beta on TestFlight</span>
+    <h1 class="display">Lumen, <span class="soft">for the press.</span></h1>
+    <p class="lede">A film and TV tracker for iPhone, iPad, iPhone Duo and Apple TV, with cinematic artwork and Liquid Glass. Everything an editor needs is on this page.</p>
+    <div class="actions">
+      <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join TestFlight</a>
+      <a class="pill ghost" href="https://emrh54.github.io/lumen/">Visit Site</a>
+      <a class="pill ghost" href="mailto:emrahbastan7@gmail.com?subject=Lumen%20press">Email Press</a>
+    </div>
+    <nav class="jump" aria-label="Sections">
+      <a href="#fact-sheet">Fact Sheet</a>
+      <a href="#descriptions">Descriptions</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#media">Screenshots &amp; Media</a>
+      <a href="#contact">Usage &amp; Contact</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ Fact sheet ============ -->
+<section class="block" id="fact-sheet">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">At a glance</span>
+      <h2 class="display">Fact sheet</h2>
+    </div>
+    <div class="bento">
+      <article class="bc identity reveal">
+        <div class="lbl">App name</div>
+        <img src="https://emrh54.github.io/lumen/assets/icon.png" alt="Lumen app icon" width="84" height="84">
+        <div>
+          <h3 class="display">Lumen</h3>
+          <p class="tag">Films and shows, in their best light.</p>
+          <div class="chips"><span class="chip2">Film and TV tracking</span></div>
+        </div>
+      </article>
+
+      <article class="bc status reveal">
+        <div class="lbl">Status</div>
+        <span class="live"><i aria-hidden="true"></i>Public TestFlight beta</span>
+        <div class="builds">
+          <div class="build-pill"><b class="display">Build 19</b><span>iPhone and iPad</span><span>December 25, 2026</span></div>
+          <div class="build-pill"><b class="display">Build 18</b><span>Apple TV</span><span>December 24, 2026</span></div>
+        </div>
+        <p class="soon">Coming soon to the App Store.</p>
+      </article>
+
+      <article class="bc platforms reveal">
+        <div class="lbl">Platforms</div>
+        <div class="chips">
+          <span class="chip2 plat">iPhone</span>
+          <span class="chip2 plat">iPad</span>
+          <span class="chip2 plat">iPhone Duo</span>
+          <span class="chip2 plat">Apple TV</span>
+        </div>
+        <p class="muted">iPhone, iPad and iPhone Duo: iOS 18 or later. Apple TV: tvOS 18 or later.</p>
+      </article>
+
+      <article class="bc pricing reveal">
+        <div class="lbl">Pricing</div>
+        <div class="price-free"><b class="display">Free</b><span>core features, no ads</span></div>
+        <p class="pro-label">Lumen Pro</p>
+        <div class="pro">
+          <div><b class="display">$4.99</b><span>per month</span></div>
+          <div><b class="display">$49.99</b><span>per year</span></div>
+          <div><b class="display">$149.99</b><span>lifetime</span></div>
+        </div>
+        <p class="note">US prices. Pro is open to every tester during the beta.</p>
+      </article>
+
+      <article class="bc langs reveal">
+        <div class="lbl">Languages</div>
+        <div class="lang-stat"><b class="display">16</b><span>languages, including right-to-left Arabic</span></div>
+        <div class="lang-list"><span>English</span><span>Türkçe</span><span>Deutsch</span><span>Français</span><span>Español</span><span>Italiano</span><span>Português (Brasil)</span><span>Português (Portugal)</span><span>Русский</span><span>日本語</span><span>한국어</span><span>简体中文</span><span>繁體中文</span><span>العربية</span><span>हिन्दी</span><span>Bahasa Indonesia</span></div>
+      </article>
+
+      <article class="bc privacy reveal">
+        <div class="lbl">Privacy</div>
+        <div class="chips"><span class="chip2 ok">No ads</span><span class="chip2 ok">No analytics</span><span class="chip2 ok">No tracking</span><span class="chip2 ok">Private iCloud</span></div>
+        <p class="muted">No ads, no analytics, no tracking. Library kept on the device and in the user's private iCloud. Account optional (Sign in with Apple, only for alerts while the app is closed). <a href="https://emrh54.github.io/lumen/privacy/">Privacy policy</a></p>
+      </article>
+
+      <article class="bc links reveal">
+        <div class="lbl">Links</div>
+        <div class="link-pills">
+          <a href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener"><b>TestFlight beta</b><span>testflight.apple.com/join/e8Nz8Z3D</span></a>
+          <a href="https://emrh54.github.io/lumen/"><b>Website</b><span>emrh54.github.io/lumen</span></a>
+          <a href="https://emrh54.github.io/lumen/whats-new/"><b>Release notes</b><span>What's New</span></a>
+          <a href="https://emrh54.github.io/lumen/requests/"><b>Requests</b><span>Ideas and votes</span></a>
+        </div>
+      </article>
+
+      <article class="bc contact-card reveal">
+        <div class="lbl">Press contact</div>
+        <div class="mail-row">
+          <a class="mail" href="mailto:emrahbastan7@gmail.com?subject=Lumen%20press">emrahbastan7@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
+        </div>
+        <p class="muted" id="email" hidden>emrahbastan7@gmail.com</p>
+        <p class="muted">Questions, review access or interview requests. Every message is read.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Boilerplate ============ -->
+<section class="block" id="descriptions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Copy-ready</span>
+      <h2 class="display">Descriptions</h2>
+      <p>Ready to paste into an article, a listing or a newsletter.</p>
+    </div>
+    <div class="desc-split">
+      <div class="desc-stack">
+        <article class="copy-card panel reveal">
+          <header>
+            <h3>One-liner</h3>
+            <button class="copy-btn" type="button" data-copy="one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
+          </header>
+          <p class="copy-text" id="one">Lumen is a film and TV tracker for iPhone, iPad and Apple TV, with cinematic artwork, Up Next, a calendar of new episodes and where to watch.</p>
+        </article>
+
+        <article class="copy-card panel reveal">
+          <header>
+            <h3>Short blurb <span class="meta">about 60 words</span></h3>
+            <button class="copy-btn" type="button" data-copy="short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
+          </header>
+          <div id="short"><p class="copy-text">Lumen keeps track of every film and episode you watch, tells you when the next one airs and where to stream it, all in cinematic artwork and Liquid Glass. It runs on iPhone, iPad, iPhone Duo and, since build 16, Apple TV. Import your history from Netflix, Letterboxd, Showline or AniList for free. No ads, no analytics, and your library stays in your private iCloud. Lumen is in public beta on TestFlight and coming soon to the App Store.</p></div>
+        </article>
+      </div>
+      <figure class="desc-visual reveal">
+        <div class="glow2" aria-hidden="true"></div>
+        <img src="https://emrh54.github.io/lumen/assets/m-johnwick.webp?v=2" alt="Lumen on iPhone: a title page tinted by its poster" width="1280" height="2500">
+        <figcaption>Title pages take on the colors of their poster.</figcaption>
+      </figure>
+    </div>
+    <div class="copy-list">
+      <article class="copy-card panel reveal">
+        <header>
+          <h3>Full description</h3>
+          <button class="copy-btn" type="button" data-copy="full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
+        </header>
+        <div id="full">
+          <p class="copy-text">Lumen is a film and TV tracker for iPhone, iPad and Apple TV. It keeps track of every film and episode you watch, tells you when the next one airs and where to stream it, all in cinematic artwork and Liquid Glass.</p>
+          <p class="copy-text">Up Next lines up the next episode of every show you are watching; one tap marks it watched. A calendar shows every upcoming episode from the shows you follow, in your time zone, and alerts arrive when the episode actually airs, not just on the day. Title pages take on the colors of their poster, play trailers in your language, and, with Lumen Pro, give posters depth with Cinematic 3D Artwork that moves as you tilt your phone. Completed films and shows stand spine out on a shelf, like a video store.</p>
+          <p class="copy-text">Build 16 brought Lumen to Apple TV, where artwork in up to 4K fills the screen, and your library, watchlist and progress sync through iCloud between iPhone, iPad and Apple TV. On iPhone Duo, pages spread out across the big inner display.</p>
+          <p class="copy-text">For people who love the movies, Lumen includes every Academy Awards ceremony since 1929, World Cinema across 195 countries, the great lists of cinema such as the Criterion Collection and the Palme d'Or, statistics and a yearly Wrapped, and spoiler protection. Viewing history can be imported for free from Netflix, Letterboxd, Showline and AniList, and Trakt syncs both ways with Lumen Pro.</p>
+          <p class="copy-text">Lumen has no ads, no analytics and no tracking. Your history, ratings and lists live on your own devices and in your private iCloud, and an account is optional. The app speaks 16 languages, including right-to-left Arabic. Tracking is free; Lumen Pro adds stats, widgets, the Apple TV app, Trakt sync and more. Lumen is in public beta on TestFlight and coming soon to the App Store.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Highlights ============ -->
+<section class="block" id="highlights">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Highlights &amp; story angles</span>
+      <h2 class="display">What makes Lumen worth a look</h2>
+    </div>
+    <div class="grid">
+      <article class="hl-card reveal">
+        <span class="tag new">Build 16 · Apple TV</span>
+        <h3>Lumen comes to the biggest screen</h3>
+        <p>A new app made for Apple TV (tvOS 18 or later): artwork in up to 4K, Up Next from the sofa, and one press to open a title where it streams. Library, watchlist and progress sync through iCloud with iPhone and iPad. Part of Lumen Pro, open to every tester during the beta.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">iPhone Duo</span>
+        <h3>Unfold it. Lumen unfolds too.</h3>
+        <p>On the big inner display, pages spread out: a month grid next to the week's episodes, statistics side by side, and wider artwork everywhere.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">Design</span>
+        <h3>Liquid Glass and poster-tinted pages</h3>
+        <p>Title pages are built like a premiere, with tall artwork, the official title logo and one big button, like the Apple TV app. Each page takes on the colors of its poster, and pages fill with artwork edge to edge.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">Lumen Pro</span>
+        <h3>Cinematic 3D Artwork</h3>
+        <p>The poster gains depth and moves as you tilt your phone.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">Library</span>
+        <h3>A video-store shelf for what you finished</h3>
+        <p>Completed films and shows stand spine out, like a video store shelf, grouped by year. Tap one to pull it off the shelf and see when you watched it.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">Calendar</span>
+        <h3>Alerts to the minute</h3>
+        <p>A calendar of every upcoming episode from the shows you follow, in your time zone. Alerts arrive when the episode actually airs, not just on the day.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">Import &amp; sync</span>
+        <h3>Bring your history for free</h3>
+        <p>Import viewing history from Netflix, or from Letterboxd, Showline and AniList, for free. With Lumen Pro, Trakt syncs both ways; build 17 rebuilt the Trakt import for large histories.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">For cinephiles</span>
+        <h3>Academy Awards, 1929 to today</h3>
+        <p>Every ceremony, every category and nominee, Best Picture winners and all-time records, with your progress everywhere.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">For cinephiles</span>
+        <h3>World Cinema, 195 countries</h3>
+        <p>A map of where your films come from, films by continent, and a first film to try from every country you have not visited yet.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">Privacy</span>
+        <h3>Your watching is your business</h3>
+        <p>No ads, no analytics, no tracking. History, ratings and lists stay on your devices and in your private iCloud. An account is optional and only adds alerts while the app is closed.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">All over iOS</span>
+        <h3>Widgets, Live Activities, Siri</h3>
+        <p>Home Screen widgets, a Live Activity countdown, marking episodes watched from the Up Next widget, Siri and Shortcuts, and Spotlight.</p>
+      </article>
+      <article class="hl-card reveal">
+        <span class="tag">Languages</span>
+        <h3>16 languages, right-to-left included</h3>
+        <p>The whole app, right-to-left Arabic included. Descriptions and episode summaries arrive in your language, and the app and content languages can be set apart.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Screenshots & media ============ -->
+<section class="block" id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Screenshots &amp; media assets</span>
+      <h2 class="display">Images and clips</h2>
+      <p>Click an image to open it at full size, or use the download links.</p>
+    </div>
+
+    <div class="media-group">
+      <h3>App icon and share image</h3>
+      <p class="note">PNG and JPEG, as hosted on this site.</p>
+      <div class="shots brand">
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/icon.png"><img src="https://emrh54.github.io/lumen/assets/icon.png" alt="Lumen app icon" width="256" height="256"></a><figcaption><b>App icon</b><span>PNG · 256 × 256</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/icon.png" download="lumen-icon.png">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/logo.png"><img src="https://emrh54.github.io/lumen/assets/logo.png" alt="Lumen logo mark" width="192" height="192"></a><figcaption><b>Logo mark</b><span>PNG · 192 × 192 · transparent</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/logo.png" download="lumen-logo.png">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/og.jpg"><img class="og" src="https://emrh54.github.io/lumen/assets/og.jpg" alt="Lumen share image: Films and shows, in their best light" width="1200" height="630"></a><figcaption><b>Share image</b><span>JPEG · 1200 × 630</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/og.jpg" download="lumen-og.jpg">Download</a></div></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="media-group">
+      <h3>Apple TV</h3>
+      <p class="note">WebP · 1920 × 1080</p>
+      <div class="shots tv">
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/tv-home.webp"><img src="https://emrh54.github.io/lumen/assets/tv-home.webp?v=1" alt="Lumen on Apple TV: Home with Dune: Part Two"></a><figcaption><b>Home</b><span>Up Next and fresh picks</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/tv-home.webp" download="lumen-tv-home.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/tv-title.webp"><img src="https://emrh54.github.io/lumen/assets/tv-title.webp?v=1" alt="Lumen on Apple TV: Severance title page"></a><figcaption><b>Title page</b><span>Severance, tinted by its artwork</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/tv-title.webp" download="lumen-tv-title.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/tv-episodes.webp"><img src="https://emrh54.github.io/lumen/assets/tv-episodes.webp?v=1" alt="Lumen on Apple TV: Severance episodes"></a><figcaption><b>Episodes</b><span>Severance, season and episode list</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/tv-episodes.webp" download="lumen-tv-episodes.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/tv-shelves.webp"><img src="https://emrh54.github.io/lumen/assets/tv-shelves.webp?v=1" alt="Lumen on Apple TV: shelves of wide cards"></a><figcaption><b>Shelves</b><span>Wide cards below the artwork</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/tv-shelves.webp" download="lumen-tv-shelves.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/tv-all.webp"><img src="https://emrh54.github.io/lumen/assets/tv-all.webp?v=1" alt="Lumen on Apple TV: Show All, trending this week"></a><figcaption><b>Show All</b><span>A full list, genre by genre</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/tv-all.webp" download="lumen-tv-all.webp">Download</a></div></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="media-group">
+      <h3>iPhone</h3>
+      <p class="note">WebP · portrait screenshots</p>
+      <div class="shots phone">
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-home.webp"><img src="https://emrh54.github.io/lumen/assets/m-home.webp?v=2" alt="Lumen on iPhone: Home"></a><figcaption><b>Home</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-home.webp" download="lumen-iphone-home.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-johnwick.webp"><img src="https://emrh54.github.io/lumen/assets/m-johnwick.webp?v=2" alt="Lumen on iPhone: John Wick title page"></a><figcaption><b>Title page</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-johnwick.webp" download="lumen-iphone-title.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-completed.webp"><img src="https://emrh54.github.io/lumen/assets/m-completed.webp?v=2" alt="Lumen on iPhone: Completed shelf, spine out like a video store"></a><figcaption><b>Completed shelf</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-completed.webp" download="lumen-iphone-completed.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-calendar.webp"><img src="https://emrh54.github.io/lumen/assets/m-calendar.webp?v=2" alt="Lumen on iPhone: Calendar"></a><figcaption><b>Calendar</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-calendar.webp" download="lumen-iphone-calendar.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-library.webp"><img src="https://emrh54.github.io/lumen/assets/m-library.webp?v=2" alt="Lumen on iPhone: Library"></a><figcaption><b>Library</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-library.webp" download="lumen-iphone-library.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-discover.webp"><img src="https://emrh54.github.io/lumen/assets/m-discover.webp?v=2" alt="Lumen on iPhone: Discover"></a><figcaption><b>Discover</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-discover.webp" download="lumen-iphone-discover.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-oscars.webp"><img src="https://emrh54.github.io/lumen/assets/m-oscars.webp?v=2" alt="Lumen on iPhone: Academy Awards"></a><figcaption><b>Academy Awards</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-oscars.webp" download="lumen-iphone-oscars.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-world.webp"><img src="https://emrh54.github.io/lumen/assets/m-world.webp?v=1" alt="Lumen on iPhone: World Cinema"></a><figcaption><b>World Cinema</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-world.webp" download="lumen-iphone-world-cinema.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-stats.webp"><img src="https://emrh54.github.io/lumen/assets/m-stats.webp?v=2" alt="Lumen on iPhone: Statistics"></a><figcaption><b>Statistics</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-stats.webp" download="lumen-iphone-stats.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-netflix.webp"><img src="https://emrh54.github.io/lumen/assets/m-netflix.webp?v=1" alt="Lumen on iPhone: Netflix import"></a><figcaption><b>Netflix import</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-netflix.webp" download="lumen-iphone-netflix-import.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-trakt.webp"><img src="https://emrh54.github.io/lumen/assets/m-trakt.webp?v=1" alt="Lumen on iPhone: Trakt in settings"></a><figcaption><b>Trakt sync</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-trakt.webp" download="lumen-iphone-trakt.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/cinephile.webp"><img src="https://emrh54.github.io/lumen/assets/cinephile.webp" alt="Lumen on iPhone: Collections"></a><figcaption><b>Collections</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/cinephile.webp" download="lumen-iphone-collections.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-tonight.webp"><img src="https://emrh54.github.io/lumen/assets/m-tonight.webp?v=1" alt="Lumen on iPhone: What should I watch"></a><figcaption><b>What should I watch?</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-tonight.webp" download="lumen-iphone-tonight.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-person.webp"><img src="https://emrh54.github.io/lumen/assets/m-person.webp?v=1" alt="Lumen on iPhone: cast and crew page"></a><figcaption><b>Cast and crew</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-person.webp" download="lumen-iphone-person.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-seeall.webp"><img src="https://emrh54.github.io/lumen/assets/m-seeall.webp?v=1" alt="Lumen on iPhone: See All, popular movies"></a><figcaption><b>See All</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-seeall.webp" download="lumen-iphone-see-all.webp">Download</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/m-oscarnight.webp"><img src="https://emrh54.github.io/lumen/assets/m-oscarnight.webp?v=1" alt="Lumen on iPhone: 98th Academy Awards"></a><figcaption><b>Oscar night</b><div class="dl"><a href="https://emrh54.github.io/lumen/assets/m-oscarnight.webp" download="lumen-iphone-oscar-night.webp">Download</a></div></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="media-group">
+      <h3>iPhone Duo and motion</h3>
+      <p class="note">Stills from the site's short clips, plus the clips themselves (MOV, with WebM alternative).</p>
+      <div class="shots duo">
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/video/duo.webp"><img src="https://emrh54.github.io/lumen/assets/video/duo.webp?v=4" alt="Lumen on the iPhone Duo inner display: title page"></a><figcaption><b>iPhone Duo · Title page</b><span>Still · 1200 × 912</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/video/duo.webp" download="lumen-duo-title.webp">Still</a><a href="https://emrh54.github.io/lumen/assets/video/duo.mov" download="lumen-duo-title.mov">Clip (MOV, 4 s)</a><a href="https://emrh54.github.io/lumen/assets/video/duo.webm" download="lumen-duo-title.webm">WebM</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/video/duocalendar.webp"><img src="https://emrh54.github.io/lumen/assets/video/duocalendar.webp" alt="Lumen on the iPhone Duo inner display: Calendar"></a><figcaption><b>iPhone Duo · Calendar</b><span>Still · 1200 × 912</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/video/duocalendar.webp" download="lumen-duo-calendar.webp">Still</a><a href="https://emrh54.github.io/lumen/assets/video/duocalendar.mov" download="lumen-duo-calendar.mov">Clip (MOV)</a><a href="https://emrh54.github.io/lumen/assets/video/duocalendar.webm" download="lumen-duo-calendar.webm">WebM</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/video/oscarduo.webp"><img src="https://emrh54.github.io/lumen/assets/video/oscarduo.webp" alt="Lumen on the iPhone Duo inner display: Academy Awards"></a><figcaption><b>iPhone Duo · Academy Awards</b><span>Still · 1200 × 912</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/video/oscarduo.webp" download="lumen-duo-oscars.webp">Still</a><a href="https://emrh54.github.io/lumen/assets/video/oscarduo.mov" download="lumen-duo-oscars.mov">Clip (MOV)</a><a href="https://emrh54.github.io/lumen/assets/video/oscarduo.webm" download="lumen-duo-oscars.webm">WebM</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/video/3d.webp"><img src="https://emrh54.github.io/lumen/assets/video/3d.webp?v=4" alt="Cinematic 3D Artwork on The Odyssey"></a><figcaption><b>Cinematic 3D Artwork</b><span>Still · 954 × 1864</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/video/3d.webp" download="lumen-3d-artwork.webp">Still</a><a href="https://emrh54.github.io/lumen/assets/video/3d.mov" download="lumen-3d-artwork.mov">Clip (MOV, 6 s)</a><a href="https://emrh54.github.io/lumen/assets/video/3d.webm" download="lumen-3d-artwork.webm">WebM</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/video/shelf.mov"><img src="https://emrh54.github.io/lumen/assets/m-completed.webp?v=2" alt="The Completed shelf, spine out like a video store"></a><figcaption><b>Video-store shelf (motion)</b><span>Clip · iPhone</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/video/shelf.mov" download="lumen-shelf.mov">Clip (MOV, 8 s)</a><a href="https://emrh54.github.io/lumen/assets/video/shelf.webm" download="lumen-shelf.webm">WebM</a></div></figcaption></figure>
+        <figure class="shot"><a class="thumb" href="https://emrh54.github.io/lumen/assets/video/duodiscovery.webp"><img src="https://emrh54.github.io/lumen/assets/video/duodiscovery.webp" alt="Lumen on the iPhone Duo inner display: Discover"></a><figcaption><b>iPhone Duo · Discover</b><span>Still · 1200 × 912</span><div class="dl"><a href="https://emrh54.github.io/lumen/assets/video/duodiscovery.webp" download="lumen-duo-discover.webp">Still</a><a href="https://emrh54.github.io/lumen/assets/video/duodiscovery.mov" download="lumen-duo-discover.mov">Clip (MOV)</a><a href="https://emrh54.github.io/lumen/assets/video/duodiscovery.webm" download="lumen-duo-discover.webm">WebM</a></div></figcaption></figure>
+      </div>
+
+      <!--
+        OPTIONAL ASSETS: not hosted on the site yet.
+        To add them, put the files in lumen/press/ and uncomment the block below.
+
+      <div class="shots brand" style="margin-top:18px">
+        <figure class="shot">
+          <video class="thumb" src="demo.mp4" controls muted playsinline preload="metadata" poster="https://emrh54.github.io/lumen/assets/og.jpg" style="width:100%;aspect-ratio:16/9"></video>
+          <figcaption><b>Demo video</b><span>MP4 · 15–20 s</span><div class="dl"><a href="demo.mp4" download="lumen-demo.mp4">Download</a></div></figcaption>
+        </figure>
+        <figure class="shot"><a class="thumb" href="app-icon.png"><img src="app-icon.png" alt="Lumen app icon, 1024 × 1024"></a><figcaption><b>App icon, full size</b><span>PNG · 1024 × 1024</span><div class="dl"><a href="app-icon.png" download="lumen-app-icon-1024.png">Download</a></div></figcaption></figure>
+      </div>
+      -->
+      <p class="placeholder"><b>Coming soon:</b> a 15–20 second demo video and a full-size 1024 × 1024 app icon will be added here. Until then, the short clips above and the 256 × 256 icon are available.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Usage rights & contact ============ -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="rights panel reveal">
+      <div>
+        <h2 class="display">Editorial usage</h2>
+        <ul>
+          <li>Editors and reviewers may use the screenshots, clips, icon and text on this page for editorial coverage and reviews of Lumen, including cropping and resizing for layout.</li>
+          <li>Please don't alter the app icon or present Lumen's interface in a misleading way.</li>
+          <li>Film and show artwork in the screenshots comes from TMDB and belongs to its owners. This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability is powered by JustWatch.</li>
+          <li>Apple, iPhone, iPad, Apple TV and iCloud are trademarks of Apple Inc. Lumen is not affiliated with or endorsed by Apple or any streaming service.</li>
+          <li>For anything else, or for higher-resolution assets, please get in touch.</li>
+        </ul>
+      </div>
+      <div class="contact">
+        <img src="https://emrh54.github.io/lumen/assets/icon.png" alt="">
+        <h3>Press contact</h3>
+        <p>Questions, review access or interview requests. Every message is read.</p>
+        <a class="mail" href="mailto:emrahbastan7@gmail.com?subject=Lumen%20press">emrahbastan7@gmail.com</a>
+        <div style="margin-top:18px"><a class="pill small" href="mailto:emrahbastan7@gmail.com?subject=Lumen%20press">Email Press</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final reveal">
+  <div class="wrap">
+    <img src="https://emrh54.github.io/lumen/assets/icon.png" alt="">
+    <h2 class="display">Try Lumen yourself.</h2>
+    <p>Free on TestFlight. Your feedback shapes the next one.</p>
+    <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">Join the beta on TestFlight</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://emrh54.github.io/lumen/">Lumen</a>
+    <a href="https://emrh54.github.io/lumen/whats-new/">What's New</a>
+    <a href="https://emrh54.github.io/lumen/requests/">Requests</a>
+    <a href="https://emrh54.github.io/lumen/privacy/">Privacy Policy</a>
+    <a href="https://emrh54.github.io/lumen/#support">Support</a>
+    <a href="mailto:emrahbastan7@gmail.com?subject=Lumen%20press">Press: emrahbastan7@gmail.com</a>
+    <span>© 2026 Lumen</span>
+    <span class="legal">This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability is powered by JustWatch. Film and show artwork in the screenshots comes from TMDB and belongs to its owners. Apple, iPhone, iPad, Apple TV and iCloud are trademarks of Apple Inc.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Opened straight from disk, folder links need their index.html.
+  if (location.protocol === 'file:') document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (!/^[a-z]+:|^#/i.test(h) && /\/(#.*)?$/.test(h)) a.setAttribute('href', h.replace(/\/(#.*)?$/, '/index.html$1'));
+  });
+  const tbtn = document.getElementById('themebtn');
+  const label = () => tbtn.setAttribute('aria-label', document.documentElement.dataset.theme === 'light' ? 'Switch to dark appearance' : 'Switch to light appearance');
+  label();
+  tbtn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    window.lumenThemeStore.set(next); window.lumenTheme(next); label();
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  const reveals = [...document.querySelectorAll('.reveal')];
+  if (reduce || !('IntersectionObserver' in window)) reveals.forEach(el => el.classList.add('in'));
+  else reveals.forEach(el => io.observe(el));
+  // Safety net: nothing stays invisible if the observer never fires (e.g. full-page capture, print).
+  const revealAll = () => reveals.forEach(el => el.classList.add('in'));
+  window.addEventListener('load', () => setTimeout(revealAll, 2500));
+  window.addEventListener('beforeprint', revealAll);
+
+  // Copy buttons
+  const textOf = id => {
+    const el = document.getElementById(id);
+    return [...el.querySelectorAll('.copy-text')].map(p => p.textContent.trim()).join('\n\n') || el.textContent.trim();
+  };
+  const fallback = text => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    ta.remove(); return ok;
+  };
+  document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+    const text = textOf(btn.dataset.copy);
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = fallback(text); }
+    const span = btn.querySelector('span');
+    span.textContent = ok ? 'Copied' : 'Select and copy';
+    btn.classList.toggle('done', ok);
+    clearTimeout(btn._t); btn._t = setTimeout(() => { span.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+  }));
+})();
+</script>
+</body>
+</html>
