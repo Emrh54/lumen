@@ -26,7 +26,9 @@
     not_found: 'Bu kayıt artık yok.', unauthorized: 'Anahtar yanlış.', admin_not_set_up: 'Anahtar sunucuda henüz tanımlı değil.', other: 'Sunucuya ulaşılamadı. Tekrar dene.',
   };
   let key = stored(() => sessionStorage, 'lumen-requests-key') || '';
-  let items = [], tab = 0, editing = null;
+  // The notice on the owner's phone opens the page at the reports.
+  const atReports = () => location.hash === '#bildirimler';
+  let items = [], tab = atReports() ? TABS.length : 0, editing = null;
   // Null while the server can't be asked about them: the tab isn't there then.
   let reports = null;
   const $ = id => document.getElementById(id);
@@ -216,6 +218,7 @@
     });
     // Coming back to the tab brings the new requests, unless something is being typed.
     document.addEventListener('visibilitychange', () => { if (!document.hidden && key && !editing && !$('new').firstChild) refresh().catch(() => {}); });
+    addEventListener('hashchange', () => { if (atReports() && !editing) { tab = TABS.length; if (key) refresh().catch(() => {}); } });
     if (key) enter(); else leave();
   });
 })();
