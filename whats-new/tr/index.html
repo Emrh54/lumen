@@ -180,6 +180,11 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 }
 @media (max-width: 760px) { .race-row { padding: 0 20px; } }
 
+/* Two phones side by side */
+.pair { display: flex; justify-content: center; gap: 30px; padding: 0 32px 34px; }
+.pair img { display: block; width: 292px; max-width: 46%; height: auto; }
+@media (max-width: 760px) { .pair { gap: 8px; padding: 0 14px 22px; } }
+
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
 .earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
@@ -271,7 +276,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">Lumen'de <span class="soft">neler yeni.</span></h1>
     <p class="lede">Her beta sürümü, en yenisi en üstte. Nelerin değiştiğini ve nelerin düzeltildiğini burada bulabilirsin.</p>
     <nav class="jump" aria-label="Sürümler">
-      <a class="cur" href="#build-19">Build 19</a>
+      <a class="cur" href="#build-20">Build 20</a>
+      <a href="#build-19">19</a>
       <a href="#build-18">18</a>
       <a href="#build-17">17</a>
       <a href="#build-16">16</a>
@@ -284,6 +290,63 @@ footer a:hover { color: var(--fg); }
       <a href="#build-5">5</a>
       <a href="#build-1">İlk beta</a>
     </nav>
+  </div>
+</section>
+
+<section class="latest" id="build-20">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">YENİ</span>Build 20 · iPhone ve iPad · 26 Aralık 2026</span>
+          <h2 class="display">Kapak için çok daha fazla afiş.</h2>
+          <p class="sub">Kapak seçerken artık uygun bütün yazısız afişler karşına geliyor. Yalnızca Star Wars: Son Jedi için 60'tan fazla afiş var.</p>
+        </div>
+        <div class="pair">
+          <img src="../../assets/m-covers.webp?v=1" alt="Lumen'de Star Wars: Son Jedi için seçilebilecek afişler" width="954" height="1864">
+          <img src="../../assets/m-lastjedi.webp?v=1" alt="Star Wars: Son Jedi sayfası, seçilen kapakla" width="954" height="1864">
+        </div>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L21 17"/></svg></span>
+            <div><h3>Beğendiğini seç <span class="pro">PRO</span></h3><p>Film ya da dizi sayfasının üstündeki görsele dokun, afişler arasında kaydır ve Kapak Yap'a bas.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></span>
+            <div><h3>iPhone Duo'da iki kapak</h3><p>Biri kapalı, biri açık ekran için. İkisini de aynı yerden, telefonu katlamadan ya da açmadan seçebilirsin.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19L8.5 5 14 19M5 14.5h7"/><path d="M15.5 19l2.8-7 2.7 7M16.4 17h3.8"/></svg></span>
+            <div><h3>Büyük yazıya yer açıldı</h3><p>iPhone'unda yazı boyutunu büyüttüysen adlar alt satıra geçiyor, düğmeler yer açmak için kayıyor. Yazılar artık üst üste binmiyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.400 5.600 12 3z"/></svg></span>
+            <div><h3>Lumen'in daha fazlası senin dilinde</h3><p>Adlar, açıklamalar ve bölüm adları artık İspanyolca, Portekizce, Korece, Endonezce ve Geleneksel Çincede de geliyor. Türler ve sayılar 16 dilin hepsinde çevrildi.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M9 4v16M13 4.500l5.500 15"/><path d="M3 20h18"/></svg></span>
+            <div><h3>Kütüphanen dilini izliyor</h3><p>Başka bir dilde eklediğin diziler ve filmler, TMDB'de çevirisi varsa artık kullandığın dilde görünüyor. Büyük bir kütüphanede bu birkaç açılış sürebilir.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4.700" height="14" rx="1.300"/><rect x="9.650" y="5" width="4.700" height="14" rx="1.300"/><rect x="16.300" y="5" width="4.700" height="14" rx="1.300"/></svg></span>
+            <div><h3>Yan yana üç afiş</h3><p>iPhone mini ve iPhone SE'de afiş listeleri artık iki yerine üç sütun.</p></div>
+          </div>
+        </div>
+        <div class="also">
+          <h4>Build 20'de ayrıca</h4>
+          <ul>
+            <li><b>Oyuncu sayfaları:</b> Her afişin altında yıl hep görünüyor, uzun adlar ikinci satıra geçiyor.</li>
+            <li><b>Tamamlananlar rafı:</b> Açılan kartta izlediğin tarih tam yazıyor.</li>
+            <li><b>Açık iPhone Duo'da takvim:</b> Saat artık dizinin adını kapatmıyor.</li>
+            <li><b>Arapça:</b> Tarihler, virgüller ve oklar okuma yönünü izliyor.</li>
+            <li><b>Etiketler:</b> Çevir düğmesi artık satırın başında.</li>
+            <li><b>Türe göre sıralama:</b> "Diğer" her dilde en sonda.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -318,7 +381,7 @@ footer a:hover { color: var(--fg); }
     <article class="feature reveal">
       <div class="head">
         <div class="txt">
-          <span class="badge"><span class="tag">YENİ</span>Build 17 · iPhone ve iPad · 24 Aralık 2026</span>
+          <span class="badge">Build 17 · iPhone ve iPad · 24 Aralık 2026</span>
           <h2 class="display">Yılların Trakt geçmişi, donmadan.</h2>
           <p class="sub">Trakt geçmişi büyük olanlarda Lumen aktarım sırasında donabiliyor, kapanıyor ve sonraki açılışta baştan başlıyordu. Aktarımı yeniden yazdık ve 8.000 izlemeyle denedik.</p>
         </div>

@@ -180,6 +180,11 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 }
 @media (max-width: 760px) { .race-row { padding: 0 20px; } }
 
+/* Two phones side by side */
+.pair { display: flex; justify-content: center; gap: 30px; padding: 0 32px 34px; }
+.pair img { display: block; width: 292px; max-width: 46%; height: auto; }
+@media (max-width: 760px) { .pair { gap: 8px; padding: 0 14px 22px; } }
+
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
 .earlier > .wrap > h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.035em; margin: 0 0 8px; }
@@ -271,7 +276,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">What's new <span class="soft">in Lumen.</span></h1>
     <p class="lede">Every beta build, newest first. Here is what changed and what got fixed.</p>
     <nav class="jump" aria-label="Builds">
-      <a class="cur" href="#build-19">Build 19</a>
+      <a class="cur" href="#build-20">Build 20</a>
+      <a href="#build-19">19</a>
       <a href="#build-18">18</a>
       <a href="#build-17">17</a>
       <a href="#build-16">16</a>
@@ -284,6 +290,63 @@ footer a:hover { color: var(--fg); }
       <a href="#build-5">5</a>
       <a href="#build-1">First beta</a>
     </nav>
+  </div>
+</section>
+
+<section class="latest" id="build-20">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">NEW</span>Build 20 · iPhone and iPad · December 26, 2026</span>
+          <h2 class="display">More covers to choose from.</h2>
+          <p class="sub">Choosing a cover now shows every textless poster that fits. Star Wars: The Last Jedi alone has more than 60.</p>
+        </div>
+        <div class="pair">
+          <img src="../assets/m-covers.webp?v=1" alt="Posters to choose from for Star Wars: The Last Jedi in Lumen" width="954" height="1864">
+          <img src="../assets/m-lastjedi.webp?v=1" alt="The page of Star Wars: The Last Jedi with the chosen cover" width="954" height="1864">
+        </div>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L21 17"/></svg></span>
+            <div><h3>Pick your favorite <span class="pro">PRO</span></h3><p>Tap the artwork at the top of a film or show, swipe through the posters and tap Use as Cover.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></span>
+            <div><h3>Two covers on iPhone Duo</h3><p>One for the closed screen and one for the open screen. Choose both in the same place, without folding or unfolding.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19L8.5 5 14 19M5 14.5h7"/><path d="M15.5 19l2.8-7 2.7 7M16.4 17h3.8"/></svg></span>
+            <div><h3>Room for larger text</h3><p>With a larger text size on your iPhone, titles wrap onto new lines and buttons move to make room. Text no longer overlaps.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.400 5.600 12 3z"/></svg></span>
+            <div><h3>More of Lumen in your language</h3><p>Titles, descriptions and episode names now also come in Spanish, Portuguese, Korean, Indonesian and Traditional Chinese. Genres and counts are translated in all 16 languages.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M9 4v16M13 4.500l5.500 15"/><path d="M3 20h18"/></svg></span>
+            <div><h3>Your library follows your language</h3><p>Shows and films you added in another language now appear in the one you use, when TMDB has the translation. A big library can take a few launches.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4.700" height="14" rx="1.300"/><rect x="9.650" y="5" width="4.700" height="14" rx="1.300"/><rect x="16.300" y="5" width="4.700" height="14" rx="1.300"/></svg></span>
+            <div><h3>Three posters in a row</h3><p>Poster lists on iPhone mini and iPhone SE now show three across instead of two.</p></div>
+          </div>
+        </div>
+        <div class="also">
+          <h4>Also in build 20</h4>
+          <ul>
+            <li><b>Actor pages:</b> the year is always visible under each poster, and long names get a second line.</li>
+            <li><b>Completed shelf:</b> the opened card shows the full date you watched it.</li>
+            <li><b>Calendar on an open iPhone Duo:</b> the time no longer covers the show's name.</li>
+            <li><b>Arabic:</b> dates, commas and arrows follow the reading direction.</li>
+            <li><b>Tags:</b> the Translate button now comes first in the row.</li>
+            <li><b>Sorted by genre?</b> "Other" comes last in every language.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -318,7 +381,7 @@ footer a:hover { color: var(--fg); }
     <article class="feature reveal">
       <div class="head">
         <div class="txt">
-          <span class="badge"><span class="tag">NEW</span>Build 17 · iPhone and iPad · December 24, 2026</span>
+          <span class="badge">Build 17 · iPhone and iPad · December 24, 2026</span>
           <h2 class="display">Years of Trakt history, without the freeze.</h2>
           <p class="sub">With a large Trakt history, Lumen could freeze while bringing it in, close, and begin again at the next launch. The import is rebuilt, and tested with 8,000 watches.</p>
         </div>
