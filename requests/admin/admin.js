@@ -18,7 +18,7 @@
     ['Eklenenler', ['shipped'], 'Henüz eklenen yok.'],
     ['Reddedilenler', ['rejected'], 'Reddedilen yok. Reddedilenler 30 gün sonra silinir.'],
   ];
-  const KIND = { space: 'Space', member: 'Kişi', review: 'Yorum', reply: 'Yanıt', collection: 'Koleksiyon' };
+  const KIND = { space: 'Space', member: 'Kişi', review: 'Yorum', reply: 'Yanıt', collection: 'Koleksiyon', poll: 'Oylama', night: 'İzleme gecesi', challenge: 'Meydan okuma' };
   const REASON = { harassment: 'Taciz veya zorbalık', hate: 'Nefret veya tehdit', sexual: 'Çıplaklık veya cinsel içerik', spam: 'Spam veya dolandırıcılık', other: 'Başka bir şey' };
   const ERRORS = {
     title_required: 'En az bir dilde başlık yaz.', title_too_long: 'Başlık en fazla 120 karakter olabilir.', body_too_long: 'Ayrıntı en fazla 1500 karakter olabilir.', note_too_long: 'Not en fazla 300 karakter olabilir.',
