@@ -12,8 +12,8 @@ body { margin: 0; background: var(--bg); color: var(--fg);
   font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   -webkit-text-size-adjust: 100%; }
 main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
-h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
-h2 { font-size: 21px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+h1 { font-size: 2em; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
+h2 { font-size: 1.24em; margin: 36px 0 8px; letter-spacing: -0.01em; }
 p, li { margin: 0 0 12px; }
 ul { padding-inline-start: 22px; margin: 0 0 12px; }
 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
@@ -28,12 +28,13 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>隐私政策</h1>
-<p class="date">生效日期：2026年12月27日</p>
+<p class="date">生效日期：2026年12月28日</p>
 <p>Lumen 是一款记录电影和剧集的应用。本政策说明 Lumen 处理哪些数据、数据存放在哪里，以及你可以做什么。"我们"指 Lumen 的开发者 Emrah BAŞTAN。</p>
 <h2>简要说明</h2>
 <ul>
 <li>你的观看记录、评分、列表和设置存储在你的设备和你自己的 iCloud 账户中。我们看不到它们。</li>
 <li>账户是可选的。如果你为接收剧集提醒而登录，我们的服务器只保存提醒所需的内容：你关注的作品和人物、你选择的流媒体服务、你的语言、地区和时区，以及设备的通知令牌。</li>
+<li>你在 Space 中的操作会显示给其中的人，并保存在其所有者的 iCloud 账户中。我们无法看到其中的内容。如果 Space 中的内容被举报，我们会收到被举报内容的副本。</li>
 <li>Lumen 没有广告、没有分析工具、也没有追踪，我们绝不出售或分享你的数据。</li>
 </ul>
 <h2>1. 设备和 iCloud 中的数据</h2>
@@ -52,7 +53,21 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 </ul>
 <p>我们仅将这些数据用于发送你要求的提醒。数据会保存到你删除账户为止；删除账户（设置 › 你的名字 › 删除账户）会立即从我们的服务器上清除全部数据。</p>
 <p>我们的服务器运行在 <a href="https://supabase.com/privacy">Supabase</a> 上。与任何在线服务一样，托管服务商可能会为运行和保护服务而保留短期技术日志，例如 IP 地址和所发出的请求。我们自己的记录中不保存 IP 地址。</p>
-<h2>3. Lumen 连接的服务</h2>
+<h2>3. Spaces（可选）</h2>
+<p>Space 是一个私密空间，你可以和受邀的人一起收藏电影和剧集。只有受邀的人才能打开。</p>
+<ul>
+<li><strong>其他人能看到什么。</strong> Space 中的所有人都能看到你为 Spaces 选择的名字和照片、你的加入时间，以及你在其中的操作：你添加的作品和合集、你标记为已看的内容、你的评论、评分、回复和爱心、你的投票、你计划或回应的观影之夜，以及你的挑战进度。投票可以隐藏谁投给了什么：此时应用只显示总数，但各人的投票仍保存在 Space 中。</li>
+<li><strong>你自己的资料库仍属于你。</strong> 你的观看记录、评分、笔记和列表不属于 Space。你以前看过的内容，只有在你选择分享时才会出现在那里。如果你愿意，Lumen 可以把你在 Space 中标记为已看的内容添加到你自己的记录中。</li>
+<li><strong>保存在哪里。</strong> Space 保存在创建者的 iCloud 账户中，并通过 Apple 的 iCloud 共享。每位成员的设备上都有一份副本。我们无法访问。你的照片在共享前会缩小为小图，不含拍摄地点等信息。</li>
+<li><strong>邀请。</strong> 邀请由 iCloud 处理。如果你通过电子邮件地址或电话号码邀请某人，Lumen 会将其传给 iCloud 以找到对方。在邀请有效期间，Space 的所有者和管理员可以看到它，但它绝不会到达我们的服务器。邀请会显示 Space 的名称和封面，iOS 可能会显示其所有者 Apple 账户上的名字。iCloud 还会将加入者的 Apple 账户地址提供给所有者的设备；Lumen 不会显示或保存它。</li>
+<li><strong>退出与删除。</strong> 当你退出 Space 时，你的名字和照片会从中移除。你可以选择删除你的评论、回复、爱心、投票和已看标记，或以“前成员”的名义保留。你添加的作品和合集会保留，已结束投票的结果也会保留。所有者删除 Space 后，所有人的该 Space 都会被删除。所有者和管理员还可以删除评论和回复，以及移除成员。</li>
+<li><strong>通知与日历。</strong> 有关 Space 的通知由你的设备根据 iCloud 传来的内容生成，不经过我们的服务器。当你将观影之夜添加到日历时，由 Apple 自己的窗口完成，Lumen 无法看到你的日历。</li>
+<li><strong>在你设备上进行的检查。</strong> Lumen 会检查你在 Spaces 中写下的内容是否含有仇恨言论、严重侮辱和最粗俗的脏话。如果在 iOS 中开启了“敏感内容警告”或“通信安全”，Apple 的技术还会检查个人资料照片是否含有裸露等敏感内容。两项检查都在你的设备上进行，不会向任何地方发送任何内容。</li>
+<li><strong>屏蔽。</strong> 你屏蔽的人和你举报过的内容保存在你自己的 iCloud 中。不会通知任何人。</li>
+</ul>
+<p><strong>举报。</strong> 我们无法看到 Space 里面的内容。因此，当你在其中举报某项内容时，Lumen 会将一份副本发送到我们的服务器：被举报的文字（如果举报的是人，则为其名字和照片）、你选择的原因、作者、Space 和该项内容的 Spaces 标识符，以及应用版本。举报中不会说明是谁发送的，也不会通知 Space 中的任何人。</p>
+<p>我们仅将举报用于维护 Spaces 的安全，例如停止某人使用 Spaces。举报会在我们处理完毕后 30 天内删除。如果我们停止某人使用，会保存其 Spaces 标识符和名字，直到重新允许其使用为止。其他人的应用只会收到由标识符生成的代码，绝不会收到名字。为防止滥用，我们会将由发送者 IP 地址生成的不可逆代码与举报分开保存，最多两天。如果某项举报与你有关，你可以就此写信给我们。</p>
+<h2>4. Lumen 连接的服务</h2>
 <ul>
 <li><strong>Lumen 服务器。</strong> 电影和剧集信息、搜索、播出时间和奥斯卡数据都通过我们的服务器获取，这样服务密钥就不会内置在应用中。这些请求包含你的搜索内容或打开的作品，以及你的语言和地区；不包含你的观看记录。为了下次更快地响应相同的搜索，我们的服务器会将搜索词和结果保留约两周，但不保留任何有关搜索者的信息。</li>
 <li><strong>TMDB。</strong> 海报和其他图片直接从 TMDB 的图片服务加载，它会像任何网站一样看到你的 IP 地址。参见 <a href="https://www.themoviedb.org/privacy-policy">TMDB 隐私政策</a>。</li>
@@ -64,28 +79,30 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li><strong>流媒体服务。</strong> 指向流媒体服务的链接会打开该服务的应用或网站，在那里适用其自身的政策。</li>
 </ul>
 <p>读取文字或文件的功能都在你的设备上运行：扫描光盘封面、识别其标题（在支持的设备上使用 Apple 智能），以及读取 Letterboxd、Showline 或 Netflix 的导出文件。只有找到的简短标题或 ID 会像搜索一样被查询。</p>
-<h2>4. 我们不做的事</h2>
+<h2>5. 我们不做的事</h2>
 <ul>
 <li>没有广告，也没有第三方分析或追踪工具。</li>
 <li>不跨其他应用或网站追踪你。</li>
 <li>不出售、出租或为营销目的分享你的数据。</li>
 </ul>
-<h2>5. 你的选择和权利</h2>
+<h2>6. 你的选择和权利</h2>
 <ul>
-<li><strong>导出数据：</strong> 设置 › 数据与 iCloud › 导出我的数据。</li>
-<li><strong>删除数据：</strong> 设置 › 数据与 iCloud › 全部删除，会从此设备和 iCloud 中清除你的记录。</li>
-<li><strong>删除账户：</strong> 设置 › 你的名字 › 删除账户，会从我们的服务器上清除与你账户关联的所有数据。</li>
+<li><strong>导出数据：</strong> 设置 › 数据与 iCloud › 导出我的数据，包含你自己的资料库。</li>
+<li><strong>删除数据：</strong> 设置 › 数据与 iCloud › 删除我的所有数据，会从此设备和 iCloud 中清除你自己的资料库。你的 Space 会保留。</li>
+<li><strong>退出或删除 Space：</strong> 在其“成员”页面底部。</li>
+<li><strong>举报或屏蔽：</strong> 在评论或回复的菜单中，以及成员的页面上。合集、投票、观影之夜和挑战可在各自的菜单中举报，Space 可在其“成员”页面举报。</li>
+<li><strong>删除账户：</strong> 设置 › 你的名字 › 删除账户，会从我们的服务器上清除与你账户关联的所有数据。你的 Space 位于 iCloud 中，会保留。</li>
 <li><strong>停止提醒：</strong> 取消关注作品，或在 iOS"设置"应用中关闭通知。</li>
 <li><strong>断开 Trakt：</strong> 设置 › Trakt。</li>
 </ul>
 <p>视你所在地区而定（例如欧盟和英国的 GDPR、土耳其的 KVKK、中国的《个人信息保护法》），你有权访问、更正、删除或转移你的数据，反对其使用，并撤回同意。大部分操作你都可以在应用内自行完成；其他事项请联系我们。你也可以向当地的数据保护机构投诉。</p>
-<p>我们处理账户数据是为了提供你订阅的提醒，并且只在获得你许可后发送通知。</p>
-<h2>6. 儿童</h2>
+<p>我们处理账户数据是为了提供你订阅的提醒，并且只在获得你许可后发送通知。我们处理来自 Spaces 的举报，是基于为其中的人维护 Spaces 安全的正当利益。</p>
+<h2>7. 儿童</h2>
 <p>Lumen 并非面向 13 岁以下的儿童。如果你认为有儿童创建了账户，请联系我们，我们会将其删除。</p>
 <p>在法律要求的地区（例如得克萨斯州），你的 Apple 账户可能会通过 Apple 的“声明年龄段”功能与 Lumen 共享你的年龄段。Lumen 只会收到一个年龄段（例如 13–15 岁或 18 岁以上），绝不会收到你的出生日期。该信息仅在你的设备上用于阻止 13 岁以下用户使用 Lumen，不会被存储或发送到任何地方。</p>
-<h2>7. 安全</h2>
+<h2>8. 安全</h2>
 <p>所有连接均使用 HTTPS。登录令牌保存在设备的钥匙串中。我们服务器的数据库不对外公开，与账户有关的请求都与发出请求的已登录账户关联。</p>
-<h2>8. 我们网站上的功能建议</h2>
+<h2>9. 我们网站上的功能建议</h2>
 <p>在我们的网站上，你无需账户即可为 Lumen 提出功能建议，并为其他建议投票。如果你提交建议，我们的服务器会保存你在表单中填写的内容：建议本身，以及你填写的名字和电子邮件地址（如有）。</p>
 <ul>
 <li><strong>你的建议和名字</strong>会在我们批准后显示在页面上。如果建议被加入 Lumen，我们会在该页面以这个名字注明你的贡献，也可能在版本说明中注明。未采纳的建议会在 30 天内删除。</li>
@@ -94,9 +111,9 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li><strong>为防止垃圾信息</strong>，我们会将由你的 IP 地址生成的不可逆代码保留最多两天。IP 地址本身不会保存。</li>
 </ul>
 <p>如需删除你的建议、名字或电子邮件地址，请写信给我们。</p>
-<h2>9. 变更</h2>
+<h2>10. 变更</h2>
 <p>如果本政策发生变更，我们会更新上方的日期；如有重大变更，会在应用内告知你。</p>
-<h2>10. 联系我们</h2>
+<h2>11. 联系我们</h2>
 <p>问题或请求：Emrah BAŞTAN · <a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
 <nav class="langs"><a href="../" lang="en">English</a><a href="../ar/" lang="ar">العربية</a><a href="../de/" lang="de">Deutsch</a><a href="../es/" lang="es">Español</a><a href="../fr/" lang="fr">Français</a><a href="../hi/" lang="hi">हिन्दी</a><a href="../id/" lang="id">Bahasa Indonesia</a><a href="../it/" lang="it">Italiano</a><a href="../ja/" lang="ja">日本語</a><a href="../ko/" lang="ko">한국어</a><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="../pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="../ru/" lang="ru">Русский</a><a href="../tr/" lang="tr">Türkçe</a><a href="../zh-Hans/" lang="zh-Hans" aria-current="page">简体中文</a><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
 </main>

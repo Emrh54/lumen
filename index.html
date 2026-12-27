@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumen · Films and shows, in their best light</title>
-<meta name="description" content="Lumen is a film and TV tracker for iPhone, iPad and Apple TV. Up Next, a calendar of new episodes, where to watch, Academy Awards, stats and spoiler protection, in cinematic artwork and Liquid Glass.">
+<meta name="description" content="Lumen is a film and TV tracker for iPhone, iPad and Apple TV. Up Next, a calendar of new episodes, where to watch, stats, and Spaces to pick films and plan movie nights with friends, in cinematic artwork and Liquid Glass.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://emrh54.github.io/lumen/">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lumen · Films and shows, in their best light">
-<meta property="og:description" content="A film and TV tracker for iPhone, iPad and Apple TV, with cinematic artwork, Up Next, a calendar of new episodes and where to watch.">
+<meta property="og:description" content="A film and TV tracker for iPhone, iPad and Apple TV, with cinematic artwork, Up Next, a calendar of new episodes, where to watch and Spaces to share with friends.">
 <meta property="og:image" content="https://emrh54.github.io/lumen/assets/og.jpg">
 <meta property="og:url" content="https://emrh54.github.io/lumen/">
 <meta name="twitter:card" content="summary_large_image">
@@ -138,8 +138,9 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .stage .phone:nth-child(2) { --n: 1; z-index: 2; }
 .stage .phone:nth-child(3) { --f: 1; z-index: 1; }
 .stage .phone:nth-child(4) { --h: 1; z-index: 0; }
-.stage .phone:nth-child(5) { --f: 1; --dir: -1; z-index: 1; }
-.stage .phone:nth-child(6) { --n: 1; --dir: -1; z-index: 2; }
+.stage .phone:nth-child(5) { --h: 1; --dir: -1; z-index: 0; }
+.stage .phone:nth-child(6) { --f: 1; --dir: -1; z-index: 1; }
+.stage .phone:nth-child(7) { --n: 1; --dir: -1; z-index: 2; }
 .stage img { -webkit-user-drag: none; }
 .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--bg) 85%); z-index: 4; pointer-events: none; }
 .stage .phone { cursor: zoom-in; }
@@ -236,6 +237,11 @@ h3 { font-size: 22px; letter-spacing: -.02em; margin: 0 0 8px; }
 .pair { display: flex; gap: clamp(16px, 2vw, 28px); justify-content: center; align-items: flex-start; }
 .pair .phone { --w: clamp(170px, 16vw, 230px); }
 .pair .phone:nth-child(2) { margin-top: 70px; }
+
+/* Spaces */
+.spaces { text-align: center; }
+.spaces .body { margin: 0 auto; max-width: 640px; text-wrap: balance; }
+.spaces .switcher { text-align: left; }
 
 /* Showcase switcher */
 .showcase { text-align: center; }
@@ -392,6 +398,7 @@ section[id], #support { scroll-margin-top: 84px; }
 .prices b { display: block; font-size: 22px; letter-spacing: -.02em; }
 .prices small { color: var(--muted); font-size: 13px; }
 .fine { color: var(--dim); font-size: 13px; margin-top: 18px; }
+.split h2, .captions p { text-wrap: balance; }
 
 /* FAQ */
 .ideas { text-align: center; }
@@ -472,12 +479,13 @@ section[id], #support { scroll-margin-top: 84px; }
   .pair { gap: 14px; }
   .tile { padding: 26px; border-radius: 28px; }
   .tabs { flex-wrap: nowrap; }
-  .duo .tabs { flex-wrap: wrap; }
+  :is(.duo, .spaces) .tabs { flex-wrap: wrap; border-radius: 26px; }
+  .spaces h2 br { display: none; }
   .appletv .tabs { gap: 0; }
   .appletv .tabs button { padding: 8px 5.5px; font-size: 12px; white-space: nowrap; letter-spacing: -.01em; }
   .appletv h2 { text-wrap: balance; }
   .appletv h2 br { display: none; }
-  .showcase .wrap { padding: 0 12px; }
+  :is(.showcase, .spaces) .wrap { padding: 0 12px; }
   .tabs button { padding: 8px 9px; font-size: 13px; }
   .plan { padding: 26px 22px; }
   .prices { gap: 8px; }
@@ -502,6 +510,7 @@ section[id], #support { scroll-margin-top: 84px; }
     <a class="brand" href="./"><img src="assets/icon.png" alt="">Lumen</a>
     <nav aria-label="Sections">
       <span class="hl"></span>
+      <a href="#spaces">Spaces</a>
       <a href="#tour">Tour</a>
       <a href="#apple-tv">Apple TV</a>
       <a href="#duo">iPhone Duo</a>
@@ -536,7 +545,7 @@ section[id], #support { scroll-margin-top: 84px; }
     </div>
     <p class="note reveal d3">Free public beta for iPhone, iPad, iPhone Duo and Apple TV. Coming soon to the App Store. No ads, and your library stays in your iCloud.</p>
     <div class="badges reveal d3">
-      <a class="newbadge" href="whats-new/"><span class="nb-tag">NEW</span><span>Build 18<span class="nb-more"> · Lumen for Apple TV</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="newbadge" href="whats-new/"><span class="nb-tag">NEW</span><span>Build 21<span class="nb-more"> · Lumen Spaces</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       <a class="newbadge idea" href="requests/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.2 1 1.9h6c0-.7.3-1.3 1-1.9a6.5 6.5 0 0 0-4-11.6z"/></svg>Requests<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -544,6 +553,7 @@ section[id], #support { scroll-margin-top: 84px; }
   <div id="slider" role="group" aria-roledescription="carousel" aria-label="Screens from Lumen">
   <div class="stage" id="stage">
     <div class="phone" role="button" aria-haspopup="dialog" tabindex="0"><div class="screen"><img src="assets/m-home.webp?v=2" alt="Lumen's Home, with Lucy filling the top of the screen" draggable="false"></div></div>
+    <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-space-home.webp?v=1" alt="A Space called Movie Night, with four friends and their next Watch Night" draggable="false"></div></div>
     <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-johnwick.webp?v=2" alt="The John Wick page, in teal" draggable="false"></div></div>
     <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-oscars.webp?v=2" alt="The Academy Awards page" draggable="false" loading="lazy"></div></div>
     <div class="phone" role="button" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><div class="screen"><img src="assets/m-netflix.webp?v=1" alt="The Netflix page, split by genre" draggable="false" loading="lazy"></div></div>
@@ -553,6 +563,7 @@ section[id], #support { scroll-margin-top: 84px; }
   <div class="stage-bar">
     <div class="stage-lines" id="stagelines">
       <p data-more="What is popular fills the top of the screen, and every show you are in the middle of waits right below it. One tap marks an episode watched." class="on"><b>Home.</b> Up Next and fresh picks, every time you open it.</p>
+      <p data-more="Create a Space with your friends or family, collect films and shows together, vote on what comes next and plan the evening."><b>Spaces.</b> One place for everything you watch together.</p>
       <p data-more="Tall artwork with the official title logo, the trailer, the cast and where to watch it in your country, in the colors of its own poster."><b>Title pages.</b> Each one takes on the colors of its poster.</p>
       <p data-more="Every category and nominee, Best Picture winners and all-time records, with your own progress through them."><b>Academy Awards.</b> Every ceremony, winner and record since 1929.</p>
       <p data-more="Each streaming service gets its own page. When it can, Lumen opens a title right in the app that streams it."><b>Your platforms.</b> Every service you use, split by genre.</p>
@@ -561,6 +572,7 @@ section[id], #support { scroll-margin-top: 84px; }
     </div>
     <div class="stage-dots" id="stagedots">
       <button type="button" aria-label="Home" aria-current="true"><i></i></button>
+      <button type="button" aria-label="Spaces"><i></i></button>
       <button type="button" aria-label="Title pages"><i></i></button>
       <button type="button" aria-label="Academy Awards"><i></i></button>
       <button type="button" aria-label="Your platforms"><i></i></button>
@@ -583,8 +595,123 @@ section[id], #support { scroll-margin-top: 84px; }
   </dialog>
 </section>
 
+<!-- ============ SPACES ============ -->
+<section class="block spaces" id="spaces">
+  <div class="wrap">
+    <p class="kicker reveal" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.9a3.4 3.4 0 0 1 0 6.2M17.8 13.7a6.5 6.5 0 0 1 3.7 5.8"/></svg>New: Lumen Spaces</p>
+    <h2 class="display reveal d1">One place for everything <br>you watch together.</h2>
+    <p class="body reveal d2">Create a Space with your friends or family. Collect films and shows, vote on what comes next, plan the evening and talk about it afterwards.</p>
+    <div class="tabs reveal d2" role="tablist" aria-label="Spaces screens" id="spacetabs">
+      <button role="tab" aria-selected="true" data-i="0">Space</button>
+      <button role="tab" aria-selected="false" data-i="1">Collections</button>
+      <button role="tab" aria-selected="false" data-i="2">Polls</button>
+      <button role="tab" aria-selected="false" data-i="3">Watch Nights</button>
+      <button role="tab" aria-selected="false" data-i="4">Challenges</button>
+    </div>
+    <div class="switcher reveal d3" id="spaceswitcher">
+      <div class="captions left">
+        <div class="on"><div class="stat display">Your Space</div><p>A name, a cover and its own color. Who is in it, what's on and what's new, all on one page.</p></div>
+        <div><div class="stat display">Collections</div><p>Build lists together and see who added what. Everyone can edit a list, or only the people you choose.</p></div>
+        <div><div class="stat display">Polls</div><p>Put a few titles up for a vote and set when it ends. The one with the most votes wins.</p></div>
+        <div><div class="stat display">Watch Nights</div><p>Pick a film, a day and a place, and see who is coming. Or let a poll choose the film.</p></div>
+        <div><div class="stat display">Challenges</div><p>A few films in a week, a whole season, a list to finish or a goal for everyone together.</p></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <img class="on" src="assets/m-space-home.webp?v=1" alt="A Space called Movie Night, with its four members and what is coming up" loading="lazy">
+        <img src="assets/m-space-collections.webp?v=1" alt="Four collections in a Space, each with a pile of posters" loading="lazy">
+        <img src="assets/m-space-poll.webp?v=1" alt="A poll: What are we watching on Friday?" loading="lazy">
+        <img src="assets/m-space-night.webp?v=1" alt="A Watch Night for Dune: Part Two with four people going" loading="lazy">
+        <img src="assets/m-space-challenge.webp?v=1" alt="A challenge called Animation Week, two of four films watched" loading="lazy">
+      </div></div>
+      <div class="captions right">
+        <div class="on"><p>The next evening, the newest films and the latest reviews are waiting every time you open it.</p></div>
+        <div><p>Under each poster stands the rating your Space gave it.</p></div>
+        <div><p>One vote each or several, with names or without.</p></div>
+        <div><p>Add the evening to your calendar and get a reminder before it starts.</p></div>
+        <div><p>Everyone sees how far each person has come.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap split">
+    <div class="text reveal">
+      <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>Reviews and replies</p>
+      <h2 class="display">Talk about it, film by film.</h2>
+      <p class="body">Every title in a Space has its own page, with the Space's rating, who has watched it and <b>what everyone thought</b>.</p>
+      <ul class="points">
+        <li>Give stars, write a review, reply to others and leave a heart.</li>
+        <li>Mark a spoiler, and it stays hidden until someone chooses to see it.</li>
+        <li>For shows, follow the season together, episode by episode.</li>
+        <li>What you mark as watched can go into your own Lumen history too.</li>
+      </ul>
+    </div>
+    <div class="media pair reveal d1">
+      <div class="halo" style="background-image:url(assets/m-space-title.webp?v=1)"></div>
+      <div class="phone"><div class="screen"><img src="assets/m-space-title.webp?v=1" alt="La La Land in a Space, rated 4.7 and watched by all four members" loading="lazy"></div></div>
+      <div class="phone"><div class="screen"><img src="assets/m-space-talk.webp?v=1" alt="Friends replying to a review of La La Land" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="text reveal">
+      <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg>Collections</p>
+      <h2 class="display">Lists everyone adds to.</h2>
+      <p class="body">Friday favorites, films with the finest posters or the next show for the family. <b>Each poster shows who added it</b>, and a check marks what you have already seen.</p>
+      <ul class="points">
+        <li>Add a title from its page in Lumen, or search right in the Space.</li>
+        <li>Sort a list in the order you want to watch it.</li>
+        <li>Choose the cover of your Space from any film or show.</li>
+      </ul>
+    </div>
+    <div class="media pair reveal d1">
+      <div class="halo" style="background-image:url(assets/m-space-posters.webp?v=1)"></div>
+      <div class="phone"><div class="screen"><img src="assets/m-space-posters.webp?v=1" alt="A collection called Posters Worth Framing" loading="lazy"></div></div>
+      <div class="phone"><div class="screen"><img src="assets/m-space-cover.webp?v=1" alt="Choosing the cover of a Space" loading="lazy"></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="trio">
+      <article class="tile reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg>
+        <h3>Invite your way</h3>
+        <p>Send a link that works once, from any app you like, or invite one person by email or phone number.</p>
+      </article>
+      <article class="tile reveal d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20.5a2.3 2.3 0 0 0 4 0"/></svg>
+        <h3>Hear what matters</h3>
+        <p>Choose for each Space: polls and Watch Nights, reminders, replies, new titles, new members, likes. Or mute it.</p>
+      </article>
+      <article class="tile reveal d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.7c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V5.8z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>
+        <h3>You decide who stays</h3>
+        <p>Make someone an admin to help look after the reviews. Remove, block or report whenever you need to.</p>
+      </article>
+      <article class="tile reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+        <h3>Only for the people you invite</h3>
+        <p>A Space is kept in the iCloud account of the person who created it. We have no access to it.</p>
+      </article>
+      <article class="tile reveal d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M9 19V5M14 19l3-14 4 1-3 14"/></svg>
+        <h3>Your library stays yours</h3>
+        <p>Your own history, ratings and lists are not part of a Space. You choose what you share there.</p>
+      </article>
+      <article class="tile reveal d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2.5 7.5h19V12h-19zM12 7.5V20M12 7.5S10.8 3 8 3.5 7.5 7.5 12 7.5zM12 7.5S13.2 3 16 3.5s.5 4-4 4z"/></svg>
+        <h3>Free to join</h3>
+        <p>Creating a Space is part of Lumen Pro. Joining one is free, and so is everything you do inside it.</p>
+      </article>
+    </div>
+    <p class="fine reveal">Spaces needs iOS 26 or iPadOS 26 and iCloud. During the beta, every tester can create Spaces. Names and films in the pictures are examples.</p>
+  </div>
+</section>
+
 <!-- ============ UP NEXT ============ -->
-<section class="block" id="tour">
+<section class="block" id="tour" style="padding-top:0">
   <div class="wrap split">
     <div class="text reveal">
       <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Up Next</p>
@@ -702,7 +829,7 @@ section[id], #support { scroll-margin-top: 84px; }
 <!-- ============ APPLE TV ============ -->
 <section class="block appletv" id="apple-tv" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker reveal" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8"/></svg>New: Apple TV</p>
+    <p class="kicker reveal" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8"/></svg>Apple TV</p>
     <h2 class="display reveal d1">Now on the biggest screen <br>in the house.</h2>
     <p class="body reveal d2">Your library, your progress and your next episode, on Apple TV. Decide what to watch from the sofa and open it right where it streams.</p>
     <div class="tabs reveal d2" role="tablist" aria-label="Apple TV screens" id="tvtabs">
@@ -876,7 +1003,7 @@ section[id], #support { scroll-margin-top: 84px; }
   <div class="wrap">
     <p class="kicker reveal" style="justify-content:center">Pricing</p>
     <h2 class="display reveal d1">Free to track. Pro when you want more.</h2>
-    <p class="body reveal d2">Everything you need to follow what you watch costs nothing. Lumen Pro adds stats, widgets and the extras.</p>
+    <p class="body reveal d2">Everything you need to follow what you watch costs nothing. Lumen Pro adds Spaces of your own, stats, widgets and the extras.</p>
     <div class="plans">
       <article class="tile plan reveal">
         <h3>Free</h3>
@@ -887,6 +1014,7 @@ section[id], #support { scroll-margin-top: 84px; }
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Calendar and new-episode alerts</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Where to watch in your country</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Discover, Academy Awards and the canon lists</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Join the Spaces you are invited to, with everything in them</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spoiler protection and iCloud sync</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Import from Netflix, Letterboxd, Showline and AniList</span></li>
         </ul>
@@ -901,6 +1029,7 @@ section[id], #support { scroll-margin-top: 84px; }
         </div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cinematic 3D Artwork and your own covers</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Create Spaces with friends and family</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lumen for Apple TV</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Stats and your yearly Wrapped</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited custom lists</span></li>
@@ -962,7 +1091,19 @@ section[id], #support { scroll-margin-top: 84px; }
     <h2 class="display reveal">Questions.</h2>
     <details class="reveal">
       <summary>Is Lumen free?</summary>
-      <p>Yes. Tracking, watchlists, the calendar, episode alerts and where to watch are free, with no ads. Lumen Pro is optional and adds stats, widgets, Trakt sync and more.</p>
+      <p>Yes. Tracking, watchlists, the calendar, episode alerts and where to watch are free, with no ads. Lumen Pro is optional and adds Spaces of your own, stats, widgets, Trakt sync and more.</p>
+    </details>
+    <details class="reveal">
+      <summary>What is a Space?</summary>
+      <p>A private place in Lumen that you share with the people you invite. You add films and shows, make lists, vote, plan Watch Nights, start challenges and write reviews together. A Space has room for up to 100 people.</p>
+    </details>
+    <details class="reveal">
+      <summary>Do my friends need Lumen Pro to join?</summary>
+      <p>No. They need Lumen, iOS 26 or later and iCloud. Joining a Space and everything inside it is free. Only the person who creates it needs Lumen Pro, and during the beta every tester has it.</p>
+    </details>
+    <details class="reveal">
+      <summary>Who can see what is in a Space?</summary>
+      <p>Only the people in it. A Space is kept in the iCloud account of the person who created it, and we have no access to it. If someone reports something, a copy of just that item reaches us. The <a href="privacy/">privacy policy</a> explains the details.</p>
     </details>
     <details class="reveal">
       <summary>When will it be on the App Store?</summary>
@@ -982,7 +1123,7 @@ section[id], #support { scroll-margin-top: 84px; }
     </details>
     <details class="reveal">
       <summary>Which devices does it run on?</summary>
-      <p>iPhone and iPad with iOS 18 or later, with a layout made for iPhone Duo, and Apple TV with tvOS 18 or later. There is no Android version.</p>
+      <p>iPhone and iPad with iOS 18 or later, with a layout made for iPhone Duo, and Apple TV with tvOS 18 or later. Spaces needs iOS 26 or later. There is no Android version.</p>
     </details>
     <details class="reveal">
       <summary>How do I get Lumen on my Apple TV?</summary>
@@ -1003,7 +1144,7 @@ section[id], #support { scroll-margin-top: 84px; }
   <div class="wrap">
     <img class="icon reveal" src="assets/icon.png" alt="Lumen app icon">
     <h2 class="display reveal d1">Your next favorite<br>is waiting.</h2>
-    <p class="body reveal d2" style="margin:0 auto 36px">Free to track, with watchlists, alerts and where to watch. Lumen Pro adds stats, Wrapped, widgets, Trakt sync and more.</p>
+    <p class="body reveal d2" style="margin:0 auto 36px">Free to track, with watchlists, alerts and where to watch. Lumen Pro adds Spaces of your own, stats, Wrapped, widgets, Trakt sync and more.</p>
     <div class="ctas reveal d3">
       <a class="pill" href="https://testflight.apple.com/join/e8Nz8Z3D" rel="noopener">
         Join the beta on TestFlight
@@ -1017,9 +1158,9 @@ section[id], #support { scroll-margin-top: 84px; }
 <nav class="tabbar" id="tabbar" aria-label="Sections">
   <div class="row">
     <span class="hl"></span>
+    <a href="#spaces"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="7.6" r="3.9"/><path d="M1.4 19.2a7.2 7.2 0 0 1 14.4 0 1.3 1.3 0 0 1-1.3 1.3H2.7a1.3 1.3 0 0 1-1.3-1.3z"/><path d="M15.1 11.3a3.7 3.7 0 0 0 0-7.3 6 6 0 0 1 0 7.3zM17.9 20.5h3.4a1.3 1.3 0 0 0 1.3-1.3 6.7 6.7 0 0 0-6-6.6 9.2 9.2 0 0 1 1.3 7.9z"/></svg><span>Spaces</span></a>
     <a href="#tour"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.9 5.1-3.2 6.6-6.6 3.2 3.2-6.6zM12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg><span>Tour</span></a>
     <a href="#apple-tv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.8" y="3.8" width="20.4" height="13.7" rx="3"/><rect x="7.5" y="19.2" width="9" height="1.9" rx=".95"/></svg><span>Apple TV</span></a>
-    <a href="#duo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3h5.9v18H5.2A2.7 2.7 0 0 1 2.5 18.3V5.7A2.7 2.7 0 0 1 5.2 3zM12.9 3h5.9a2.7 2.7 0 0 1 2.7 2.7v12.6a2.7 2.7 0 0 1-2.7 2.7h-5.9z"/></svg><span>Duo</span></a>
     <a href="#cinephiles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 3.8h14a2.7 2.7 0 0 1 2.7 2.7v11a2.7 2.7 0 0 1-2.7 2.7H5a2.7 2.7 0 0 1-2.7-2.7v-11A2.7 2.7 0 0 1 5 3.8zM4.7 6.5v2.2h2.2V6.5zm0 4.4v2.2h2.2v-2.2zm0 4.4v2.2h2.2v-2.2zM17.1 6.5v2.2h2.2V6.5zm0 4.4v2.2h2.2v-2.2zm0 4.4v2.2h2.2v-2.2zM8.9 11.2v1.6h6.2v-1.6z"/></svg><span>Films</span></a>
     <a href="#pricing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M13.2 2.5h6a2.3 2.3 0 0 1 2.3 2.3v6a2.5 2.5 0 0 1-.7 1.7l-8.2 8.2a2.4 2.4 0 0 1-3.4 0l-5.9-5.9a2.4 2.4 0 0 1 0-3.4l8.2-8.2a2.5 2.5 0 0 1 1.7-.7zm3.9 2.8a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg><span>Pricing</span></a>
   </div>
@@ -1419,7 +1560,7 @@ section[id], #support { scroll-margin-top: 84px; }
   })();
 
   // The two tab bars (top capsule, bottom bar on phones) follow the section on screen.
-  const ids = ['tour', 'apple-tv', 'duo', 'cinephiles', 'pricing', 'faq'];
+  const ids = ['spaces', 'tour', 'apple-tv', 'duo', 'cinephiles', 'pricing', 'faq'];
   const marks = ids.map(id => document.getElementById(id));
   const tabbar = document.getElementById('tabbar'), row = tabbar.querySelector('.row');
   const bars = [nav.querySelector('nav'), row].map(el => ({ el, hl: el.querySelector('.hl'), links: [...el.querySelectorAll('a[href^="#"]')] }));
@@ -1471,7 +1612,6 @@ section[id], #support { scroll-margin-top: 84px; }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // Screen switcher
   // Apple TV: the picture, the light behind it and the line under it change together.
   const tvTabs = [...document.querySelectorAll('#tvtabs button')];
   const tvShots = [...document.querySelectorAll('#tvstage .panel img')];
@@ -1482,27 +1622,31 @@ section[id], #support { scroll-margin-top: 84px; }
     document.getElementById('tvcaption').textContent = b.dataset.caption;
   }));
 
-  const tabs = [...document.querySelectorAll('#tourtabs button')];
-  const shots = [...document.querySelectorAll('#switcher .screen img')];
-  const left = [...document.querySelectorAll('.captions.left > div')];
-  const right = [...document.querySelectorAll('.captions.right > div')];
-  let current = 0, timer;
-  const show = i => {
-    current = i;
-    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
-    [shots, left, right].forEach(list => list.forEach((el, j) => el.classList.toggle('on', j === i)));
-  };
-  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((current + 1) % tabs.length), 4200); };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { show(i); auto(); });
-    t.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-      show(n); tabs[n].focus(); auto();
+  // Tabs with a phone in the middle and a caption on each side.
+  const switcher = (tabsID, id) => {
+    const box = document.getElementById(id);
+    const tabs = [...document.querySelectorAll(`#${tabsID} button`)];
+    const lists = ['.screen img', '.captions.left > div', '.captions.right > div'].map(q => [...box.querySelectorAll(q)]);
+    let current = 0, timer;
+    const show = i => {
+      current = i;
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+      lists.forEach(list => list.forEach((el, j) => el.classList.toggle('on', j === i)));
+    };
+    const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((current + 1) % tabs.length), 4200); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { show(i); auto(); });
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        show(n); tabs[n].focus(); auto();
+      });
     });
-  });
-  // Only cycle while the switcher is on screen
-  new IntersectionObserver(([e]) => e.isIntersecting ? auto() : clearInterval(timer)).observe(document.getElementById('switcher'));
+    // Only cycle while it is on screen
+    new IntersectionObserver(([e]) => e.isIntersecting ? auto() : clearInterval(timer)).observe(box);
+  };
+  switcher('spacetabs', 'spaceswitcher');
+  switcher('tourtabs', 'switcher');
 })();
 </script>
 </body>

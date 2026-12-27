@@ -184,6 +184,8 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .pair { display: flex; justify-content: center; gap: 30px; padding: 0 32px 34px; }
 .pair img { display: block; width: 292px; max-width: 46%; height: auto; }
 @media (max-width: 760px) { .pair { gap: 8px; padding: 0 14px 22px; } }
+.pair.more { padding: 44px 0 10px; }
+.also .need { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
 
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
@@ -276,7 +278,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">What's new <span class="soft">in Lumen.</span></h1>
     <p class="lede">Every beta build, newest first. Here is what changed and what got fixed.</p>
     <nav class="jump" aria-label="Builds">
-      <a class="cur" href="#build-20">Build 20</a>
+      <a class="cur" href="#build-21">Build 21</a>
+      <a href="#build-20">20</a>
       <a href="#build-19">19</a>
       <a href="#build-18">18</a>
       <a href="#build-17">17</a>
@@ -293,12 +296,81 @@ footer a:hover { color: var(--fg); }
   </div>
 </section>
 
+<section class="latest" id="build-21">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">BIG UPDATE</span>Build 21 · iPhone and iPad · December 28, 2026</span>
+          <h2 class="display">Meet Lumen Spaces.</h2>
+          <p class="sub">Create a Space with your friends or family. Collect films and shows, vote on what comes next, plan the evening and talk about it afterwards.</p>
+        </div>
+        <div class="pair">
+          <img src="../assets/m-space-home.webp?v=1" alt="A Space called Movie Night with four members" width="954" height="1864">
+          <img src="../assets/m-space-posters.webp?v=1" alt="A collection called Posters Worth Framing" width="954" height="1864">
+        </div>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg></span>
+            <div><h3>Create and invite <span class="pro">PRO</span></h3><p>Give it a name and a cover from any film or show. Then send a link that works once, or invite one person by email or phone number. Joining is free.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></span>
+            <div><h3>Collections</h3><p>Build lists together. Each poster shows who added it, and you choose who can edit a list.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg></span>
+            <div><h3>Reviews and replies</h3><p>Give stars, write a review, reply and leave a heart. Spoilers stay hidden until someone chooses to see them.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span>
+            <div><h3>Polls</h3><p>Put a few titles up for a vote and set when it ends. One vote each or several, with names or without.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <div><h3>Watch Nights</h3><p>Pick a film, a day and a place, and see who is coming. Add the evening to your calendar, or let a poll choose the film.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20.5h7"/></svg></span>
+            <div><h3>Challenges</h3><p>A few films in a week, a whole season or a goal for everyone together. The page shows how far each person has come.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20.5a2.3 2.3 0 0 0 4 0"/></svg></span>
+            <div><h3>Notifications for each Space</h3><p>Choose what you hear about: polls and plans, reminders, replies, new titles, new members, likes. Or mute the Space.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            <div><h3>Only for the people in it</h3><p>A Space is kept in the iCloud account of the person who created it. We have no access to it.</p></div>
+          </div>
+        </div>
+        <div class="pair more">
+          <img src="../assets/m-space-poll.webp?v=1" alt="A poll: What are we watching on Friday?" width="954" height="1864">
+          <img src="../assets/m-space-night.webp?v=1" alt="A Watch Night for Dune: Part Two" width="954" height="1864">
+        </div>
+        <div class="also">
+          <h4>Also in build 21</h4>
+          <ul>
+            <li><b>Watched together:</b> mark a title as watched in the Space, and Lumen can add it to your own history too.</li>
+            <li><b>Admins:</b> the owner can ask others to help look after the Space, and take the role back at any time.</li>
+            <li><b>Block and report:</b> on every review, reply and member.</li>
+            <li><b>Privacy policy:</b> a new section explains Spaces, and the pages follow the text size of your iPhone.</li>
+            <li><b>Lumen Pro:</b> Settings now lists everything it includes.</li>
+          </ul>
+          <p class="need">Spaces needs iOS 26 or iPadOS 26 and iCloud. You find it at the top of your Library. During the beta, every tester can create Spaces.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="latest" id="build-20">
   <div class="wrap">
     <article class="feature reveal">
       <div class="head">
         <div class="txt">
-          <span class="badge"><span class="tag">NEW</span>Build 20 · iPhone and iPad · December 26, 2026</span>
+          <span class="badge">Build 20 · iPhone and iPad · December 26, 2026</span>
           <h2 class="display">More covers to choose from.</h2>
           <p class="sub">Choosing a cover now shows every textless poster that fits. Star Wars: The Last Jedi alone has more than 60.</p>
         </div>

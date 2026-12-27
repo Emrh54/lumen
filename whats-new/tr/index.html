@@ -184,6 +184,8 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .pair { display: flex; justify-content: center; gap: 30px; padding: 0 32px 34px; }
 .pair img { display: block; width: 292px; max-width: 46%; height: auto; }
 @media (max-width: 760px) { .pair { gap: 8px; padding: 0 14px 22px; } }
+.pair.more { padding: 44px 0 10px; }
+.also .need { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
 
 /* Timeline */
 .earlier { padding: 70px 0 40px; }
@@ -276,7 +278,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">Lumen'de <span class="soft">neler yeni.</span></h1>
     <p class="lede">Her beta sürümü, en yenisi en üstte. Nelerin değiştiğini ve nelerin düzeltildiğini burada bulabilirsin.</p>
     <nav class="jump" aria-label="Sürümler">
-      <a class="cur" href="#build-20">Build 20</a>
+      <a class="cur" href="#build-21">Build 21</a>
+      <a href="#build-20">20</a>
       <a href="#build-19">19</a>
       <a href="#build-18">18</a>
       <a href="#build-17">17</a>
@@ -293,12 +296,81 @@ footer a:hover { color: var(--fg); }
   </div>
 </section>
 
+<section class="latest" id="build-21">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">BÜYÜK GÜNCELLEME</span>Build 21 · iPhone ve iPad · 28 Aralık 2026</span>
+          <h2 class="display">Karşında Lumen Spaces.</h2>
+          <p class="sub">Arkadaşlarınla ya da ailenle bir Space kur. Film ve dizileri birlikte toplayın, sıradakini oylayın, geceyi planlayın, sonra da üzerine konuşun.</p>
+        </div>
+        <div class="pair">
+          <img src="../../assets/m-space-home.webp?v=1" alt="Movie Night adlı, dört üyeli bir Space" width="954" height="1864">
+          <img src="../../assets/m-space-posters.webp?v=1" alt="Posters Worth Framing adlı koleksiyon" width="954" height="1864">
+        </div>
+      </div>
+      <div class="body">
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg></span>
+            <div><h3>Kur ve davet et <span class="pro">PRO</span></h3><p>Bir ad ver, kapağını istediğin film ya da diziden seç. Sonra tek kullanımlık bir bağlantı gönder veya bir kişiyi e-postayla ya da telefon numarasıyla davet et. Katılmak ücretsiz.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></span>
+            <div><h3>Koleksiyonlar</h3><p>Listeleri birlikte hazırlayın. Her afişte ekleyen kişi görünür, bir listeyi kimlerin düzenleyeceğini sen seçersin.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg></span>
+            <div><h3>Yorumlar ve yanıtlar</h3><p>Yıldız ver, yorum yaz, yanıtla, kalp bırak. Spoiler içeren yorumlar, açılana kadar gizli kalır.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span>
+            <div><h3>Oylamalar</h3><p>Birkaç film ya da diziyi oylamaya sun, bitiş zamanını seç. Tek oy ya da birden fazla, adlar açık ya da gizli.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <div><h3>İzleme Geceleri</h3><p>Film, gün ve yer seç, kimlerin geleceğini gör. Geceyi takvimine ekle ya da filmi bir oylama belirlesin.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20.5h7"/></svg></span>
+            <div><h3>Meydan Okumalar</h3><p>Bir haftada birkaç film, bütün bir sezon ya da herkesin ortak hedefi. Sayfasında herkesin nereye geldiği görünür.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20.5a2.3 2.3 0 0 0 4 0"/></svg></span>
+            <div><h3>Her Space için ayrı bildirimler</h3><p>Nelerden haberin olsun, sen seç: oylamalar ve planlar, hatırlatmalar, yanıtlar, yeni yapımlar, yeni üyeler, beğeniler. İstersen Space'i sessize al.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            <div><h3>Yalnızca üyeleri için</h3><p>Space, onu kuran kişinin iCloud hesabında saklanır. Bizim erişimimiz yoktur.</p></div>
+          </div>
+        </div>
+        <div class="pair more">
+          <img src="../../assets/m-space-poll.webp?v=1" alt="Bir oylama: Cuma günü ne izliyoruz?" width="954" height="1864">
+          <img src="../../assets/m-space-night.webp?v=1" alt="Dune: Çöl Gezegeni Bölüm İki için bir izleme gecesi" width="954" height="1864">
+        </div>
+        <div class="also">
+          <h4><span lang="en">Build</span> 21'de ayrıca</h4>
+          <ul>
+            <li><b>Birlikte izlenenler:</b> Space'te izlendi olarak işaretlediğini Lumen kendi geçmişine de ekleyebilir.</li>
+            <li><b>Yöneticiler:</b> Space'in sahibi başkalarından yardım alabilir, verdiği görevi istediği zaman geri alabilir.</li>
+            <li><b>Engelle ve bildir:</b> Her yorumda, yanıtta ve üyede.</li>
+            <li><b>Gizlilik politikası:</b> Spaces'i anlatan yeni bir bölüm var, sayfalar iPhone'undaki yazı boyutuna uyuyor.</li>
+            <li><b>Lumen Pro:</b> Ayarlar artık içindeki her şeyi listeliyor.</li>
+          </ul>
+          <p class="need">Spaces için iOS 26 veya iPadOS 26 ve iCloud gerekir. Kütüphane'nin en üstünde bulursun. Beta süresince her testçi Space kurabilir.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="latest" id="build-20">
   <div class="wrap">
     <article class="feature reveal">
       <div class="head">
         <div class="txt">
-          <span class="badge"><span class="tag">YENİ</span>Build 20 · iPhone ve iPad · 26 Aralık 2026</span>
+          <span class="badge">Build 20 · iPhone ve iPad · 26 Aralık 2026</span>
           <h2 class="display">Kapak için çok daha fazla afiş.</h2>
           <p class="sub">Kapak seçerken artık uygun bütün yazısız afişler karşına geliyor. Yalnızca Star Wars: Son Jedi için 60'tan fazla afiş var.</p>
         </div>
@@ -335,7 +407,7 @@ footer a:hover { color: var(--fg); }
           </div>
         </div>
         <div class="also">
-          <h4>Build 20'de ayrıca</h4>
+          <h4><span lang="en">Build</span> 20'de ayrıca</h4>
           <ul>
             <li><b>Oyuncu sayfaları:</b> Her afişin altında yıl hep görünüyor, uzun adlar ikinci satıra geçiyor.</li>
             <li><b>Tamamlananlar rafı:</b> Açılan kartta izlediğin tarih tam yazıyor.</li>

@@ -12,8 +12,8 @@ body { margin: 0; background: var(--bg); color: var(--fg);
   font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   -webkit-text-size-adjust: 100%; }
 main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
-h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
-h2 { font-size: 21px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+h1 { font-size: 2em; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
+h2 { font-size: 1.24em; margin: 36px 0 8px; letter-spacing: -0.01em; }
 p, li { margin: 0 0 12px; }
 ul { padding-inline-start: 22px; margin: 0 0 12px; }
 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
@@ -28,12 +28,13 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Datenschutzerklärung</h1>
-<p class="date">Gültig ab: 27. Dezember 2026</p>
+<p class="date">Gültig ab: 28. Dezember 2026</p>
 <p>Lumen ist eine App, mit der du Filme und Serien verfolgst. Diese Erklärung beschreibt, welche Daten Lumen verarbeitet, wo sie gespeichert werden und was du tun kannst. „Wir“ bezeichnet Emrah BAŞTAN, den Entwickler von Lumen.</p>
 <h2>Kurz gesagt</h2>
 <ul>
 <li>Dein Verlauf, deine Bewertungen, Listen und Einstellungen werden auf deinem Gerät und in deinem eigenen iCloud-Account gespeichert. Wir können sie nicht sehen.</li>
 <li>Ein Account ist freiwillig. Wenn du dich für Folgen-Benachrichtigungen anmeldest, speichert unser Server nur, was dafür nötig ist: die Titel und Personen, denen du folgst, die Streamingdienste, die du ausgewählt hast, deine Sprache, Region und Zeitzone sowie das Benachrichtigungs-Token deines Geräts.</li>
+<li>Was du in einem Space tust, sehen die Personen darin; gespeichert wird es im iCloud-Account des Eigentümers. Wir können nicht hineinsehen. Wird etwas in einem Space gemeldet, erhalten wir eine Kopie davon.</li>
 <li>Lumen hat keine Werbung, keine Analyse-Tools und kein Tracking, und wir verkaufen oder teilen deine Daten niemals.</li>
 </ul>
 <h2>1. Daten auf deinem Gerät und in iCloud</h2>
@@ -52,7 +53,21 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 </ul>
 <p>Wir nutzen diese Daten nur, um dir die gewünschten Benachrichtigungen zu senden. Sie bleiben gespeichert, bis du deinen Account löschst; das Löschen (Einstellungen › dein Name › Account löschen) entfernt sofort alles von unserem Server.</p>
 <p>Unser Server läuft bei <a href="https://supabase.com/privacy">Supabase</a>. Wie bei jedem Onlinedienst kann der Hosting-Anbieter kurzlebige technische Protokolle, etwa IP-Adressen und die gestellten Anfragen, führen, um den Dienst zu betreiben und zu schützen. In unseren eigenen Daten speichern wir keine IP-Adressen.</p>
-<h2>3. Dienste, mit denen Lumen sich verbindet</h2>
+<h2>3. Spaces (freiwillig)</h2>
+<p>Ein Space ist ein privater Ort, an dem du mit eingeladenen Personen Filme und Serien sammelst. Nur eingeladene Personen können ihn öffnen.</p>
+<ul>
+<li><strong>Was die anderen sehen.</strong> Alle in einem Space sehen den Namen und das Foto, die du für Spaces gewählt hast, wann du beigetreten bist und was du dort tust: die Titel und Sammlungen, die du hinzufügst, was du als gesehen markierst, deine Rezensionen, Bewertungen, Antworten und Herzen, deine Stimmen, die Filmabende, die du planst oder beantwortest, und deinen Fortschritt bei Challenges. Eine Umfrage kann verbergen, wer wofür gestimmt hat: Die App zeigt dann nur die Summen, die Stimmen selbst bleiben im Space gespeichert.</li>
+<li><strong>Deine eigene Mediathek bleibt deine.</strong> Dein Verlauf, deine Bewertungen, Notizen und Listen gehören nicht zu einem Space. Was du bereits gesehen hast, wird dort nur geteilt, wenn du es möchtest. Auf Wunsch kann Lumen das, was du in einem Space als gesehen markierst, deinem eigenen Verlauf hinzufügen.</li>
+<li><strong>Wo er gespeichert ist.</strong> Ein Space liegt im iCloud-Account der Person, die ihn erstellt hat, und wird über Apples iCloud geteilt. Auf dem Gerät jedes Mitglieds liegt eine Kopie. Wir haben keinen Zugriff darauf. Dein Foto wird vor dem Teilen stark verkleinert und enthält keine Angaben wie den Aufnahmeort.</li>
+<li><strong>Einladungen.</strong> Einladungen laufen über iCloud. Wenn du jemanden per E-Mail-Adresse oder Telefonnummer einlädst, gibt Lumen sie an iCloud weiter, um die Person zu finden. Der Eigentümer und die Admins des Space sehen sie, solange die Einladung offen ist; unseren Server erreicht sie nie. Eine Einladung zeigt Namen und Titelbild des Space, und iOS kann den Namen aus dem Apple Account des Eigentümers anzeigen. iCloud übermittelt dem Gerät des Eigentümers außerdem die Apple-Account-Adresse der Personen, die beitreten; Lumen zeigt und speichert sie nicht.</li>
+<li><strong>Verlassen und löschen.</strong> Wenn du einen Space verlässt, werden dein Name und dein Foto daraus entfernt. Du entscheidest, ob deine Rezensionen, Antworten, Herzen, Stimmen und Gesehen-Markierungen gelöscht werden oder unter „Früheres Mitglied“ bleiben. Titel und Sammlungen, die du hinzugefügt hast, bleiben, ebenso das Ergebnis einer beendeten Umfrage. Löscht der Eigentümer einen Space, ist er für alle gelöscht. Der Eigentümer und die Admins können auch Rezensionen und Antworten löschen und Personen entfernen.</li>
+<li><strong>Benachrichtigungen und Kalender.</strong> Benachrichtigungen zu einem Space erstellt dein Gerät aus dem, was iCloud liefert, ohne unseren Server. Wenn du einen Filmabend in deinen Kalender einträgst, geschieht das in Apples eigenem Fenster; Lumen kann deinen Kalender nicht sehen.</li>
+<li><strong>Prüfungen auf deinem Gerät.</strong> Lumen prüft, was du in Spaces schreibst, auf Hassbegriffe, schwere Beleidigungen und die stärksten Schimpfwörter. Ist in iOS „Warnung vor sensiblen Inhalten“ oder „Kommunikationssicherheit“ aktiviert, prüft Apples Technologie auch Profilfotos auf sensible Inhalte wie Nacktheit. Beide Prüfungen laufen auf deinem Gerät, und nichts daraus wird irgendwohin gesendet.</li>
+<li><strong>Blockieren.</strong> Wen du blockierst und was du gemeldet hast, wird in deiner eigenen iCloud gespeichert. Niemand erfährt davon.</li>
+</ul>
+<p><strong>Meldungen.</strong> Wir können nicht in einen Space hineinsehen. Wenn du dort etwas meldest, sendet Lumen deshalb eine Kopie an unseren Server: den gemeldeten Text (bei einer Person Name und Foto), den gewählten Grund, die Spaces-Kennungen des Verfassers, des Space und des Inhalts sowie die App-Version. Die Meldung sagt nicht, wer sie gesendet hat, und niemand im Space erfährt davon.</p>
+<p>Wir nutzen Meldungen nur, um Spaces sicher zu halten, zum Beispiel um jemandem den Zugang zu Spaces zu sperren. Eine Meldung wird innerhalb von 30 Tagen gelöscht, nachdem wir sie abgeschlossen haben. Sperren wir jemandem den Zugang, bewahren wir die Spaces-Kennung und den Namen auf, bis er wieder geöffnet wird. Andere Kopien der App erhalten nur einen aus der Kennung gebildeten Code, nie den Namen. Gegen Missbrauch bewahren wir einen Einweg-Code aus der IP-Adresse des Absenders bis zu zwei Tage lang getrennt von der Meldung auf. Betrifft dich eine Meldung, kannst du uns dazu schreiben.</p>
+<h2>4. Dienste, mit denen Lumen sich verbindet</h2>
 <ul>
 <li><strong>Lumens Server.</strong> Film- und Seriendaten, Suche, Sendezeiten und Oscar-Daten werden über unseren Server abgerufen, damit keine Dienstschlüssel in der App stecken. Diese Anfragen enthalten deinen Suchbegriff oder den geöffneten Titel sowie Sprache und Region, nicht deinen Verlauf. Damit dieselbe Suche beim nächsten Mal schneller beantwortet wird, bewahrt unser Server die Suchbegriffe und die Ergebnisse etwa zwei Wochen lang auf, ohne Angaben dazu, wer gesucht hat.</li>
 <li><strong>TMDB.</strong> Poster und andere Bilder werden direkt vom Bilddienst von TMDB geladen, der wie jede Website deine IP-Adresse sieht. Siehe <a href="https://www.themoviedb.org/privacy-policy">Datenschutzerklärung von TMDB</a>.</li>
@@ -64,28 +79,30 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li><strong>Streamingdienste.</strong> Ein Link zu einem Streamingdienst öffnet dessen App oder Website; dort gilt dessen eigene Richtlinie.</li>
 </ul>
 <p>Funktionen, die Text oder Dateien lesen, laufen auf deinem Gerät: das Scannen einer Disc-Hülle, das Erkennen ihres Titels (wo verfügbar mit Apple Intelligence) und das Lesen eines Letterboxd-, Showline- oder Netflix-Exports. Nur die gefundenen kurzen Titel oder IDs werden wie bei einer Suche abgefragt.</p>
-<h2>4. Was wir nicht tun</h2>
+<h2>5. Was wir nicht tun</h2>
 <ul>
 <li>Keine Werbung und keine Analyse- oder Tracking-Tools von Drittanbietern.</li>
 <li>Kein Tracking über andere Apps oder Websites hinweg.</li>
 <li>Kein Verkauf, keine Vermietung und keine Weitergabe deiner Daten für Marketing.</li>
 </ul>
-<h2>5. Deine Möglichkeiten und Rechte</h2>
+<h2>6. Deine Möglichkeiten und Rechte</h2>
 <ul>
-<li><strong>Daten exportieren:</strong> Einstellungen › Daten &amp; iCloud › Meine Daten exportieren.</li>
-<li><strong>Daten löschen:</strong> Einstellungen › Daten &amp; iCloud › Alles löschen entfernt deinen Verlauf von diesem Gerät und aus iCloud.</li>
-<li><strong>Account löschen:</strong> Einstellungen › dein Name › Account löschen entfernt alles, was zu deinem Account gehört, von unserem Server.</li>
+<li><strong>Daten exportieren:</strong> Einstellungen › Daten &amp; iCloud › Meine Daten exportieren umfasst deine eigene Mediathek.</li>
+<li><strong>Daten löschen:</strong> Einstellungen › Daten &amp; iCloud › Alle meine Daten löschen entfernt deine eigene Mediathek von diesem Gerät und aus iCloud. Deine Spaces bleiben.</li>
+<li><strong>Einen Space verlassen oder löschen:</strong> am Ende seiner Seite „Mitglieder“.</li>
+<li><strong>Melden oder blockieren:</strong> im Menü einer Rezension oder Antwort und auf der Seite eines Mitglieds. Sammlungen, Umfragen, Filmabende und Challenges lassen sich über ihr eigenes Menü melden, ein Space auf seiner Seite „Mitglieder“.</li>
+<li><strong>Account löschen:</strong> Einstellungen › dein Name › Account löschen entfernt alles, was zu deinem Account gehört, von unserem Server. Deine Spaces liegen in iCloud und bleiben.</li>
 <li><strong>Benachrichtigungen beenden:</strong> Titeln entfolgen oder Benachrichtigungen in der iOS-App „Einstellungen“ ausschalten.</li>
 <li><strong>Trakt trennen:</strong> Einstellungen › Trakt.</li>
 </ul>
 <p>Je nach Wohnort (etwa nach der DSGVO in der EU und im Vereinigten Königreich oder dem KVKK in der Türkei) hast du das Recht auf Auskunft, Berichtigung, Löschung und Übertragung deiner Daten, auf Widerspruch gegen ihre Nutzung und auf Widerruf deiner Einwilligung. Das meiste kannst du selbst in der App erledigen; für alles andere schreib uns. Du kannst dich außerdem bei deiner Datenschutzaufsichtsbehörde beschweren.</p>
-<p>Accountdaten verarbeiten wir, um die Benachrichtigungen bereitzustellen, für die du dich anmeldest; Benachrichtigungen senden wir nur mit deiner Erlaubnis.</p>
-<h2>6. Kinder</h2>
+<p>Accountdaten verarbeiten wir, um die Benachrichtigungen bereitzustellen, für die du dich anmeldest; Benachrichtigungen senden wir nur mit deiner Erlaubnis. Meldungen aus Spaces verarbeiten wir aufgrund unseres berechtigten Interesses, Spaces für die Personen darin sicher zu halten.</p>
+<h2>7. Kinder</h2>
 <p>Lumen richtet sich nicht an Kinder unter 13 Jahren. Wenn du glaubst, dass ein Kind einen Account erstellt hat, schreib uns, und wir löschen ihn.</p>
 <p>Wo das Gesetz es verlangt (zum Beispiel in Texas), kann dein Apple Account über Apples Funktion „Angegebene Altersgruppe“ deine Altersgruppe mit Lumen teilen. Lumen erhält nur eine Altersgruppe (etwa 13–15 oder 18+), nie dein Geburtsdatum. Sie wird auf deinem Gerät verwendet, um Lumen für Personen unter 13 gesperrt zu halten, und weder gespeichert noch irgendwohin gesendet.</p>
-<h2>7. Sicherheit</h2>
+<h2>8. Sicherheit</h2>
 <p>Alle Verbindungen nutzen HTTPS. Anmelde-Tokens liegen im Schlüsselbund des Geräts. Die Datenbank unseres Servers ist nicht öffentlich zugänglich, und Anfragen zu einem Account sind dem angemeldeten Account zugeordnet, von dem sie stammen.</p>
-<h2>8. Wünsche auf unserer Website</h2>
+<h2>9. Wünsche auf unserer Website</h2>
 <p>Auf unserer Website kannst du ohne Account eine Funktion für Lumen vorschlagen und für andere Vorschläge stimmen. Wenn du einen Wunsch sendest, speichert unser Server, was du in das Formular schreibst: den Wunsch und, falls angegeben, deinen Namen und deine E-Mail-Adresse.</p>
 <ul>
 <li><strong>Dein Wunsch und dein Name</strong> erscheinen auf der Seite, sobald wir den Wunsch freigeben. Wird er Teil von Lumen, nennen wir dich dort mit diesem Namen und eventuell auch in unseren Versionshinweisen. Abgelehnte Wünsche werden innerhalb von 30 Tagen gelöscht.</li>
@@ -94,9 +111,9 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li><strong>Gegen Spam</strong> speichern wir bis zu zwei Tage lang einen nicht umkehrbaren Code, der aus deiner IP-Adresse gebildet wird. Die IP-Adresse selbst wird nicht gespeichert.</li>
 </ul>
 <p>Wenn dein Wunsch, dein Name oder deine E-Mail-Adresse entfernt werden soll, schreib uns.</p>
-<h2>9. Änderungen</h2>
+<h2>10. Änderungen</h2>
 <p>Ändert sich diese Erklärung, aktualisieren wir das Datum oben und informieren dich bei wesentlichen Änderungen in der App.</p>
-<h2>10. Kontakt</h2>
+<h2>11. Kontakt</h2>
 <p>Fragen oder Anliegen: Emrah BAŞTAN · <a href="mailto:emrahbastan7@gmail.com">emrahbastan7@gmail.com</a></p>
 <nav class="langs"><a href="../" lang="en">English</a><a href="../ar/" lang="ar">العربية</a><a href="../de/" lang="de" aria-current="page">Deutsch</a><a href="../es/" lang="es">Español</a><a href="../fr/" lang="fr">Français</a><a href="../hi/" lang="hi">हिन्दी</a><a href="../id/" lang="id">Bahasa Indonesia</a><a href="../it/" lang="it">Italiano</a><a href="../ja/" lang="ja">日本語</a><a href="../ko/" lang="ko">한국어</a><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a><a href="../pt-PT/" lang="pt-PT">Português (Portugal)</a><a href="../ru/" lang="ru">Русский</a><a href="../tr/" lang="tr">Türkçe</a><a href="../zh-Hans/" lang="zh-Hans">简体中文</a><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
 </main>
