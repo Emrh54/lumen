@@ -28,12 +28,12 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>隐私政策</h1>
-<p class="date">生效日期：2026年12月24日</p>
+<p class="date">生效日期：2026年12月27日</p>
 <p>Lumen 是一款记录电影和剧集的应用。本政策说明 Lumen 处理哪些数据、数据存放在哪里，以及你可以做什么。"我们"指 Lumen 的开发者 Emrah BAŞTAN。</p>
 <h2>简要说明</h2>
 <ul>
 <li>你的观看记录、评分、列表和设置存储在你的设备和你自己的 iCloud 账户中。我们看不到它们。</li>
-<li>账户是可选的。如果你为接收剧集提醒而登录，我们的服务器只保存提醒所需的内容：你关注的作品和人物、你的语言、地区和时区，以及设备的通知令牌。</li>
+<li>账户是可选的。如果你为接收剧集提醒而登录，我们的服务器只保存提醒所需的内容：你关注的作品和人物、你选择的流媒体服务、你的语言、地区和时区，以及设备的通知令牌。</li>
 <li>Lumen 没有广告、没有分析工具、也没有追踪，我们绝不出售或分享你的数据。</li>
 </ul>
 <h2>1. 设备和 iCloud 中的数据</h2>
@@ -47,16 +47,17 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li>你的 Apple 标识符、应用语言、地区和时区，以便提醒以你的语言在正确的当地时间送达；</li>
 <li>你设备的通知令牌（使用实时活动时还有其令牌）、应用版本以及是否为测试版；</li>
 <li>你关注的作品（以 TMDB ID 形式）及其提醒设置，以及你关注的人物（TMDB ID 和名字）；</li>
+<li>你在“我的平台”中选择的流媒体服务，使流媒体上线提醒与你使用的服务相符；</li>
 <li>哪些提醒在何时发送过的记录，以免你重复收到同一条提醒。</li>
 </ul>
 <p>我们仅将这些数据用于发送你要求的提醒。数据会保存到你删除账户为止；删除账户（设置 › 你的名字 › 删除账户）会立即从我们的服务器上清除全部数据。</p>
-<p>我们的服务器运行在 <a href="https://supabase.com/privacy">Supabase</a> 上。与任何在线服务一样，托管服务商可能会为运行和保护服务而保留短期技术日志，例如 IP 地址。我们自己的记录中不保存 IP 地址。</p>
+<p>我们的服务器运行在 <a href="https://supabase.com/privacy">Supabase</a> 上。与任何在线服务一样，托管服务商可能会为运行和保护服务而保留短期技术日志，例如 IP 地址和所发出的请求。我们自己的记录中不保存 IP 地址。</p>
 <h2>3. Lumen 连接的服务</h2>
 <ul>
-<li><strong>Lumen 服务器。</strong> 电影和剧集信息、搜索、播出时间和奥斯卡数据都通过我们的服务器获取，这样服务密钥就不会内置在应用中。这些请求包含你的搜索内容或打开的作品，以及你的语言和地区；不包含你的观看记录。</li>
+<li><strong>Lumen 服务器。</strong> 电影和剧集信息、搜索、播出时间和奥斯卡数据都通过我们的服务器获取，这样服务密钥就不会内置在应用中。这些请求包含你的搜索内容或打开的作品，以及你的语言和地区；不包含你的观看记录。为了下次更快地响应相同的搜索，我们的服务器会将搜索词和结果保留约两周，但不保留任何有关搜索者的信息。</li>
 <li><strong>TMDB。</strong> 海报和其他图片直接从 TMDB 的图片服务加载，它会像任何网站一样看到你的 IP 地址。参见 <a href="https://www.themoviedb.org/privacy-policy">TMDB 隐私政策</a>。</li>
 <li><strong>Wikidata。</strong> 为了找到流媒体服务的直达链接，Lumen 会用作品的 ID 在 Wikidata 上查询。不会发送任何个人数据。</li>
-<li><strong>YouTube。</strong> 只有在你开始播放时，预告片才会从 YouTube（隐私增强模式）播放。适用 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a>。</li>
+<li><strong>YouTube。</strong> 只有在你开始播放时，预告片才会从 YouTube 播放。此时 YouTube 会收到你的 IP 地址等技术数据，并可能显示其自己的广告。适用 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a>。</li>
 <li><strong>Trakt（可选）。</strong> 如果你连接 Trakt，你的观看记录、评分、待看清单和收藏会在 Lumen 和你的 Trakt 账户之间双向同步。你的 Trakt 登录信息保存在设备的钥匙串中；我们的服务器只帮助交换登录代码，不保存任何内容。你可以随时断开连接。适用 <a href="https://trakt.tv/privacy">Trakt 隐私政策</a>。</li>
 <li><strong>AniList（可选）。</strong> 如果你从 AniList 导入，你输入的用户名会发送给 AniList，以读取你公开的动画列表。Lumen 只读取该列表：不会向你的 AniList 账户写入任何内容，也不会保存用户名。适用 <a href="https://anilist.co/terms">AniList 的隐私政策</a>。</li>
 <li><strong>Apple。</strong> 购买和订阅由 App Store 处理；我们永远看不到你的付款信息。通知通过 Apple 推送通知服务送达。</li>

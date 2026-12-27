@@ -28,12 +28,12 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Kebijakan Privasi</h1>
-<p class="date">Berlaku sejak: 24 Desember 2026</p>
+<p class="date">Berlaku sejak: 27 Desember 2026</p>
 <p>Lumen adalah aplikasi untuk mencatat film dan serial. Kebijakan ini menjelaskan data apa yang ditangani Lumen, di mana data itu disimpan, dan apa yang bisa Anda lakukan. "Kami" berarti Emrah BAŞTAN, pengembang Lumen.</p>
 <h2>Ringkasnya</h2>
 <ul>
 <li>Riwayat tontonan, rating, daftar, dan pengaturan Anda disimpan di perangkat Anda dan di akun iCloud Anda sendiri. Kami tidak dapat melihatnya.</li>
-<li>Akun bersifat opsional. Jika Anda masuk untuk mendapatkan peringatan episode, server kami hanya menyimpan yang dibutuhkan peringatan: judul dan orang yang Anda ikuti, bahasa, wilayah, dan zona waktu Anda, serta token notifikasi perangkat Anda.</li>
+<li>Akun bersifat opsional. Jika Anda masuk untuk mendapatkan peringatan episode, server kami hanya menyimpan yang dibutuhkan peringatan: judul dan orang yang Anda ikuti, layanan streaming yang Anda pilih, bahasa, wilayah, dan zona waktu Anda, serta token notifikasi perangkat Anda.</li>
 <li>Lumen tidak memiliki iklan, alat analitik, maupun pelacakan, dan kami tidak pernah menjual atau membagikan data Anda.</li>
 </ul>
 <h2>1. Data di perangkat dan di iCloud</h2>
@@ -47,16 +47,17 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li>pengenal Apple Anda, bahasa aplikasi, wilayah, dan zona waktu, agar peringatan datang dalam bahasa Anda dan pada waktu setempat yang tepat;</li>
 <li>token notifikasi perangkat Anda (dan token Aktivitas Langsung bila Anda memakainya), versi aplikasi, dan apakah itu versi uji;</li>
 <li>judul yang Anda ikuti (sebagai ID TMDB) dan pilihan peringatannya, serta orang yang Anda ikuti (ID TMDB dan nama);</li>
+<li>layanan streaming yang Anda pilih di Platform saya, agar peringatan judul yang hadir di layanan streaming sesuai dengan layanan yang Anda gunakan;</li>
 <li>catatan peringatan mana yang dikirim dan kapan, agar Anda tidak pernah menerima peringatan yang sama dua kali.</li>
 </ul>
 <p>Kami hanya memakai data ini untuk mengirim peringatan yang Anda minta. Data disimpan sampai Anda menghapus akun; menghapus akun (Pengaturan › nama Anda › Hapus akun) langsung menghapus semuanya dari server kami.</p>
-<p>Server kami berjalan di <a href="https://supabase.com/privacy">Supabase</a>. Seperti layanan daring lainnya, penyedia hosting dapat menyimpan log teknis berumur pendek, seperti alamat IP, untuk menjalankan dan melindungi layanan. Kami tidak menyimpan alamat IP dalam catatan kami sendiri.</p>
+<p>Server kami berjalan di <a href="https://supabase.com/privacy">Supabase</a>. Seperti layanan daring lainnya, penyedia hosting dapat menyimpan log teknis berumur pendek, seperti alamat IP dan permintaan yang dikirim, untuk menjalankan dan melindungi layanan. Kami tidak menyimpan alamat IP dalam catatan kami sendiri.</p>
 <h2>3. Layanan yang terhubung dengan Lumen</h2>
 <ul>
-<li><strong>Server Lumen.</strong> Info film dan serial, pencarian, jadwal tayang, dan data Academy Awards diambil melalui server kami, agar kunci layanan tidak ikut di dalam aplikasi. Permintaan ini memuat apa yang Anda cari atau judul yang dibuka, serta bahasa dan wilayah Anda; tidak memuat riwayat tontonan Anda.</li>
+<li><strong>Server Lumen.</strong> Info film dan serial, pencarian, jadwal tayang, dan data Academy Awards diambil melalui server kami, agar kunci layanan tidak ikut di dalam aplikasi. Permintaan ini memuat apa yang Anda cari atau judul yang dibuka, serta bahasa dan wilayah Anda; tidak memuat riwayat tontonan Anda. Agar pencarian yang sama dijawab lebih cepat lain kali, server kami menyimpan kata yang dicari dan hasilnya selama sekitar dua minggu, tanpa apa pun tentang siapa yang mencari.</li>
 <li><strong>TMDB.</strong> Poster dan gambar lain dimuat langsung dari layanan gambar TMDB, yang melihat alamat IP Anda seperti situs web mana pun. Lihat <a href="https://www.themoviedb.org/privacy-policy">Kebijakan Privasi TMDB</a>.</li>
 <li><strong>Wikidata.</strong> Untuk menemukan tautan langsung ke layanan streaming, Lumen mencari ID judul di Wikidata. Tidak ada data pribadi yang dikirim.</li>
-<li><strong>YouTube.</strong> Trailer diputar dari YouTube (dalam mode privasi yang ditingkatkan) hanya saat Anda memulainya. <a href="https://policies.google.com/privacy?hl=id">Kebijakan Privasi Google</a> berlaku.</li>
+<li><strong>YouTube.</strong> Trailer diputar dari YouTube hanya saat Anda memulainya. YouTube kemudian menerima data teknis seperti alamat IP Anda dan dapat menampilkan iklannya sendiri. <a href="https://policies.google.com/privacy?hl=id">Kebijakan Privasi Google</a> berlaku.</li>
 <li><strong>Trakt (opsional).</strong> Jika Anda menghubungkan Trakt, riwayat tontonan, rating, daftar tontonan, dan favorit Anda disinkronkan dua arah antara Lumen dan akun Trakt Anda. Info masuk Trakt disimpan di Rantai Kunci perangkat Anda; server kami hanya membantu menukar kode masuk dan tidak menyimpan apa pun. Anda dapat memutuskan hubungan kapan saja. <a href="https://trakt.tv/privacy">Kebijakan Privasi Trakt</a> berlaku.</li>
 <li><strong>AniList (opsional).</strong> Jika kamu mengimpor dari AniList, nama pengguna yang kamu masukkan dikirim ke AniList untuk membaca daftar anime publikmu. Lumen hanya membaca daftar itu: tidak ada yang ditulis ke akun AniList-mu dan nama pengguna tidak disimpan. <a href="https://anilist.co/terms">Kebijakan Privasi AniList</a> berlaku.</li>
 <li><strong>Apple.</strong> Pembelian dan langganan ditangani oleh App Store; kami tidak pernah melihat detail pembayaran Anda. Notifikasi dikirim melalui layanan notifikasi push Apple.</li>

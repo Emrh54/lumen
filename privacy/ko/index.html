@@ -28,12 +28,12 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>개인정보 처리방침</h1>
-<p class="date">시행일: 2026년 12월 24일</p>
+<p class="date">시행일: 2026년 12월 27일</p>
 <p>Lumen은 영화와 TV 프로그램을 기록하는 앱입니다. 이 방침은 Lumen이 어떤 데이터를 처리하는지, 어디에 보관하는지, 그리고 사용자가 무엇을 할 수 있는지 설명합니다. '저희'는 Lumen의 개발자인 Emrah BAŞTAN을(를) 뜻합니다.</p>
 <h2>요약</h2>
 <ul>
 <li>시청 기록, 평점, 목록, 설정은 사용자의 기기와 사용자 본인의 iCloud 계정에 저장됩니다. 저희는 이를 볼 수 없습니다.</li>
-<li>계정은 선택 사항입니다. 에피소드 알림을 받으려고 로그인하면 저희 서버는 알림에 필요한 것만 보관합니다: 팔로우하는 작품과 인물, 언어, 지역, 시간대, 기기의 알림 토큰.</li>
+<li>계정은 선택 사항입니다. 에피소드 알림을 받으려고 로그인하면 저희 서버는 알림에 필요한 것만 보관합니다: 팔로우하는 작품과 인물, 선택한 스트리밍 서비스, 언어, 지역, 시간대, 기기의 알림 토큰.</li>
 <li>Lumen에는 광고, 분석 도구, 추적이 없으며, 저희는 사용자의 데이터를 절대 판매하거나 공유하지 않습니다.</li>
 </ul>
 <h2>1. 기기와 iCloud에 있는 데이터</h2>
@@ -47,16 +47,17 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li>알림이 사용자의 언어로 올바른 현지 시간에 도착하도록 하기 위한 Apple 식별자, 앱 언어, 지역, 시간대</li>
 <li>기기의 알림 토큰(실시간 현황을 사용할 때는 그 토큰), 앱 버전, 테스트 빌드 여부</li>
 <li>팔로우하는 작품(TMDB ID 형태)과 그 알림 설정, 팔로우하는 인물(TMDB ID와 이름)</li>
+<li>스트리밍 공개 알림이 이용 중인 서비스에 맞도록 ‘내 플랫폼’에서 선택한 스트리밍 서비스</li>
 <li>같은 알림을 두 번 받지 않도록 어떤 알림을 언제 보냈는지에 대한 기록</li>
 </ul>
 <p>저희는 이 데이터를 사용자가 요청한 알림을 보내는 데만 사용합니다. 계정을 삭제할 때까지 보관되며, 계정을 삭제하면(설정 › 내 이름 › 계정 삭제) 저희 서버에서 즉시 모두 지워집니다.</p>
-<p>저희 서버는 <a href="https://supabase.com/privacy">Supabase</a>에서 운영됩니다. 다른 온라인 서비스와 마찬가지로 호스팅 업체는 서비스 운영과 보호를 위해 IP 주소 같은 단기 기술 로그를 보관할 수 있습니다. 저희 자체 기록에는 IP 주소를 저장하지 않습니다.</p>
+<p>저희 서버는 <a href="https://supabase.com/privacy">Supabase</a>에서 운영됩니다. 다른 온라인 서비스와 마찬가지로 호스팅 업체는 서비스 운영과 보호를 위해 IP 주소와 요청 내용 같은 단기 기술 로그를 보관할 수 있습니다. 저희 자체 기록에는 IP 주소를 저장하지 않습니다.</p>
 <h2>3. Lumen이 연결하는 서비스</h2>
 <ul>
-<li><strong>Lumen 서버.</strong> 영화와 TV 정보, 검색, 방영 시간, 아카데미상 데이터는 서비스 키가 앱에 들어가지 않도록 저희 서버를 거쳐 가져옵니다. 이 요청에는 검색어나 연 작품, 언어와 지역이 포함되며 시청 기록은 포함되지 않습니다.</li>
+<li><strong>Lumen 서버.</strong> 영화와 TV 정보, 검색, 방영 시간, 아카데미상 데이터는 서비스 키가 앱에 들어가지 않도록 저희 서버를 거쳐 가져옵니다. 이 요청에는 검색어나 연 작품, 언어와 지역이 포함되며 시청 기록은 포함되지 않습니다. 다음에 같은 검색에 더 빨리 응답할 수 있도록 저희 서버는 검색어와 결과를 약 2주간 보관하며, 누가 검색했는지에 대한 정보는 보관하지 않습니다.</li>
 <li><strong>TMDB.</strong> 포스터와 기타 이미지는 TMDB 이미지 서비스에서 직접 불러오며, 다른 웹사이트처럼 사용자의 IP 주소가 보입니다. <a href="https://www.themoviedb.org/privacy-policy">TMDB 개인정보 처리방침</a>을 참고하세요.</li>
 <li><strong>Wikidata.</strong> 스트리밍 서비스로 바로 가는 링크를 찾기 위해 Lumen은 작품 ID로 Wikidata를 조회합니다. 개인 데이터는 전송되지 않습니다.</li>
-<li><strong>YouTube.</strong> 예고편은 사용자가 재생할 때만 YouTube(개인정보 보호 강화 모드)에서 재생됩니다. <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>이 적용됩니다.</li>
+<li><strong>YouTube.</strong> 예고편은 사용자가 재생할 때만 YouTube에서 재생됩니다. 이때 YouTube는 IP 주소 같은 기술 데이터를 받으며 자체 광고를 표시할 수 있습니다. <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>이 적용됩니다.</li>
 <li><strong>Trakt(선택).</strong> Trakt를 연결하면 시청 기록, 평점, 볼 목록, 즐겨찾기가 Lumen과 Trakt 계정 사이에서 양방향으로 동기화됩니다. Trakt 로그인 정보는 기기의 키체인에 저장되며, 저희 서버는 로그인 코드 교환만 돕고 아무것도 보관하지 않습니다. 언제든 연결을 해제할 수 있습니다. <a href="https://trakt.tv/privacy">Trakt 개인정보 처리방침</a>이 적용됩니다.</li>
 <li><strong>AniList(선택 사항).</strong> AniList에서 가져오면, 공개된 애니 목록을 읽기 위해 입력한 사용자 이름이 AniList로 전송됩니다. Lumen은 그 목록을 읽기만 합니다. AniList 계정에는 아무것도 기록되지 않으며 사용자 이름도 저장되지 않습니다. <a href="https://anilist.co/terms">AniList 개인정보 처리방침</a>이 적용됩니다.</li>
 <li><strong>Apple.</strong> 구입과 구독은 App Store가 처리하며, 저희는 결제 정보를 절대 보지 않습니다. 알림은 Apple 푸시 알림 서비스로 전달됩니다.</li>

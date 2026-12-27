@@ -28,12 +28,12 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Politique de confidentialité</h1>
-<p class="date">En vigueur au : 24 décembre 2026</p>
+<p class="date">En vigueur au : 27 décembre 2026</p>
 <p>Lumen est une app de suivi de films et de séries. Cette politique explique quelles données Lumen traite, où elles sont conservées et ce que vous pouvez faire. « Nous » désigne Emrah BAŞTAN, le développeur de Lumen.</p>
 <h2>En bref</h2>
 <ul>
 <li>Votre historique, vos notes, vos listes et vos réglages sont stockés sur votre appareil et dans votre propre compte iCloud. Nous ne pouvons pas les voir.</li>
-<li>Un compte est facultatif. Si vous vous connectez pour recevoir des alertes d'épisodes, notre serveur ne conserve que ce dont les alertes ont besoin : les titres et les personnes que vous suivez, votre langue, votre région et votre fuseau horaire, et le jeton de notification de votre appareil.</li>
+<li>Un compte est facultatif. Si vous vous connectez pour recevoir des alertes d'épisodes, notre serveur ne conserve que ce dont les alertes ont besoin : les titres et les personnes que vous suivez, les services de streaming que vous avez choisis, votre langue, votre région et votre fuseau horaire, et le jeton de notification de votre appareil.</li>
 <li>Lumen n'a ni publicité, ni outil d'analyse, ni pistage, et nous ne vendons ni ne partageons jamais vos données.</li>
 </ul>
 <h2>1. Données sur votre appareil et dans iCloud</h2>
@@ -47,16 +47,17 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li>votre identifiant Apple, la langue de l'app, votre région et votre fuseau horaire, pour que les alertes arrivent dans votre langue et à la bonne heure locale ;</li>
 <li>les jetons de notification de vos appareils (et les jetons d'activité en direct lorsque vous les utilisez), la version de l'app et s'il s'agit d'une version de test ;</li>
 <li>les titres que vous suivez (sous forme d'identifiants TMDB) et vos choix d'alertes, ainsi que les personnes que vous suivez (identifiant TMDB et nom) ;</li>
+<li>les services de streaming choisis dans Mes plateformes, pour que les alertes d'arrivée en streaming correspondent aux services que vous utilisez ;</li>
 <li>la liste des alertes envoyées et leur date, pour ne jamais vous envoyer deux fois la même.</li>
 </ul>
 <p>Nous utilisons ces données uniquement pour vous envoyer les alertes demandées. Elles sont conservées jusqu'à la suppression de votre compte ; supprimer votre compte (Réglages › votre nom › Supprimer le compte) les efface immédiatement de notre serveur.</p>
-<p>Notre serveur fonctionne sur <a href="https://supabase.com/privacy">Supabase</a>. Comme pour tout service en ligne, l'hébergeur peut conserver des journaux techniques de courte durée, comme les adresses IP, pour faire fonctionner et protéger le service. Nous ne conservons pas d'adresses IP dans nos propres données.</p>
+<p>Notre serveur fonctionne sur <a href="https://supabase.com/privacy">Supabase</a>. Comme pour tout service en ligne, l'hébergeur peut conserver des journaux techniques de courte durée, comme les adresses IP et les requêtes effectuées, pour faire fonctionner et protéger le service. Nous ne conservons pas d'adresses IP dans nos propres données.</p>
 <h2>3. Services auxquels Lumen se connecte</h2>
 <ul>
-<li><strong>Le serveur de Lumen.</strong> Les fiches de films et de séries, la recherche, les horaires de diffusion et les données des Oscars passent par notre serveur, afin qu'aucune clé de service ne soit intégrée à l'app. Ces requêtes contiennent votre recherche ou le titre ouvert, ainsi que votre langue et votre région ; elles ne contiennent pas votre historique.</li>
+<li><strong>Le serveur de Lumen.</strong> Les fiches de films et de séries, la recherche, les horaires de diffusion et les données des Oscars passent par notre serveur, afin qu'aucune clé de service ne soit intégrée à l'app. Ces requêtes contiennent votre recherche ou le titre ouvert, ainsi que votre langue et votre région ; elles ne contiennent pas votre historique. Pour répondre plus vite à une recherche identique, notre serveur conserve les mots recherchés et les résultats pendant environ deux semaines, sans rien qui indique qui a fait la recherche.</li>
 <li><strong>TMDB.</strong> Les affiches et autres images sont chargées directement depuis le service d'images de TMDB, qui voit votre adresse IP comme tout site web. Voir la <a href="https://www.themoviedb.org/privacy-policy">politique de confidentialité de TMDB</a>.</li>
 <li><strong>Wikidata.</strong> Pour trouver des liens directs vers les services de streaming, Lumen recherche l'identifiant du titre sur Wikidata. Aucune donnée personnelle n'est envoyée.</li>
-<li><strong>YouTube.</strong> Les bandes-annonces sont lues depuis YouTube (en mode confidentialité renforcée) uniquement quand vous en lancez une. La <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a> s'applique.</li>
+<li><strong>YouTube.</strong> Les bandes-annonces sont lues depuis YouTube uniquement quand vous en lancez une. YouTube reçoit alors des données techniques, comme votre adresse IP, et peut afficher ses propres publicités. La <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a> s'applique.</li>
 <li><strong>Trakt (facultatif).</strong> Si vous connectez Trakt, votre historique, vos notes, votre liste à regarder et vos favoris sont synchronisés dans les deux sens entre Lumen et votre compte Trakt. Votre connexion Trakt est stockée dans le trousseau de votre appareil ; notre serveur aide seulement à échanger le code de connexion et ne conserve rien. Vous pouvez vous déconnecter à tout moment. La <a href="https://trakt.tv/privacy">politique de confidentialité de Trakt</a> s'applique.</li>
 <li><strong>AniList (facultatif).</strong> Si vous importez depuis AniList, le nom d’utilisateur saisi est envoyé à AniList pour lire votre liste d’animes publique. Lumen se contente de lire cette liste : rien n’est écrit sur votre compte AniList et le nom d’utilisateur n’est pas conservé. La <a href="https://anilist.co/terms">politique de confidentialité d’AniList</a> s’applique.</li>
 <li><strong>Apple.</strong> Les achats et abonnements sont gérés par l'App Store ; nous ne voyons jamais vos informations de paiement. Les notifications sont distribuées par le service de notifications push d'Apple.</li>

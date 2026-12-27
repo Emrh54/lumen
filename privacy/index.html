@@ -28,12 +28,12 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Privacy Policy</h1>
-<p class="date">Effective: December 24, 2026</p>
+<p class="date">Effective: December 27, 2026</p>
 <p>Lumen is a film and TV tracking app. This policy explains what data Lumen handles, where it is kept and what you can do about it. "We" means Emrah BAŞTAN, the developer of Lumen.</p>
 <h2>The short version</h2>
 <ul>
 <li>Your watch history, ratings, lists and settings are stored on your device and in your own iCloud account. We cannot see them.</li>
-<li>An account is optional. If you sign in to get episode alerts, our server keeps only what alerts need: the titles and people you follow, your language, region and time zone, and your device's notification token.</li>
+<li>An account is optional. If you sign in to get episode alerts, our server keeps only what alerts need: the titles and people you follow, the streaming services you chose, your language, region and time zone, and your device's notification token.</li>
 <li>Lumen has no ads, no analytics and no tracking, and we never sell or share your data.</li>
 </ul>
 <h2>1. Data on your device and in iCloud</h2>
@@ -47,16 +47,17 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li>your Apple identifier, app language, region and time zone, so alerts arrive in your language and at the right local time;</li>
 <li>your devices' notification tokens (and Live Activity tokens when you use them), the app version and whether it is a test build;</li>
 <li>the titles you follow (as TMDB IDs) and your alert choices for them, and the people you follow (their TMDB ID and name);</li>
+<li>the streaming services you chose in My Platforms, so that alerts about streaming arrivals match the services you use;</li>
 <li>a record of which alerts were sent and when, so you never get the same alert twice.</li>
 </ul>
 <p>We use this data only to send you the alerts you asked for. It is kept until you delete your account; deleting your account (Settings › your name › Delete Account) removes all of it from our server at once.</p>
-<p>Our server runs on <a href="https://supabase.com/privacy">Supabase</a>. Like any online service, the hosting provider may keep short-lived technical logs, such as IP addresses, to run and protect the service. We do not store IP addresses in our own records.</p>
+<p>Our server runs on <a href="https://supabase.com/privacy">Supabase</a>. Like any online service, the hosting provider may keep short-lived technical logs, such as IP addresses and the requests made, to run and protect the service. We do not store IP addresses in our own records.</p>
 <h2>3. Services Lumen connects to</h2>
 <ul>
-<li><strong>Lumen's server.</strong> Film and TV details, search, air times and Academy Awards data are fetched through our server, so that service keys never ship in the app. These requests carry what you searched for or the title being opened, plus your language and region; they do not carry your watch history.</li>
+<li><strong>Lumen's server.</strong> Film and TV details, search, air times and Academy Awards data are fetched through our server, so that service keys never ship in the app. These requests carry what you searched for or the title being opened, plus your language and region; they do not carry your watch history. So that the same search is answered faster next time, our server keeps the words searched for and the results for about two weeks, without anything about who searched.</li>
 <li><strong>TMDB.</strong> Posters and other images load directly from TMDB's image service, which sees your IP address as any website does. See <a href="https://www.themoviedb.org/privacy-policy">TMDB's Privacy Policy</a>.</li>
 <li><strong>Wikidata.</strong> To find direct links to streaming services, Lumen looks up the title's ID on Wikidata. No personal data is sent.</li>
-<li><strong>YouTube.</strong> Trailers play from YouTube (in its privacy-enhanced mode) only when you start one. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies.</li>
+<li><strong>YouTube.</strong> Trailers play from YouTube only when you start one. YouTube then receives technical data such as your IP address, and may show ads of its own. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies.</li>
 <li><strong>Trakt (optional).</strong> If you connect Trakt, your watch history, ratings, watchlist and favorites sync both ways between Lumen and your Trakt account. Your Trakt sign-in is stored in your device's Keychain; our server only helps exchange the sign-in code and keeps nothing. You can disconnect at any time. <a href="https://trakt.tv/privacy">Trakt's Privacy Policy</a> applies.</li>
 <li><strong>AniList (optional).</strong> If you import from AniList, the username you enter is sent to AniList to read your public anime list. Lumen only reads that list: nothing is written to your AniList account and the username is not kept. <a href="https://anilist.co/terms">AniList's Privacy Policy</a> applies.</li>
 <li><strong>Apple.</strong> Purchases and subscriptions are handled by the App Store; we never see your payment details. Notifications are delivered by Apple Push Notification service.</li>

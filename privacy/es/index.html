@@ -28,12 +28,12 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Política de privacidad</h1>
-<p class="date">Vigente desde: 24 de diciembre de 2026</p>
+<p class="date">Vigente desde: 27 de diciembre de 2026</p>
 <p>Lumen es una app para seguir películas y series. Esta política explica qué datos maneja Lumen, dónde se guardan y qué puedes hacer al respecto. «Nosotros» se refiere a Emrah BAŞTAN, el desarrollador de Lumen.</p>
 <h2>En resumen</h2>
 <ul>
 <li>Tu historial, tus valoraciones, tus listas y tus ajustes se guardan en tu dispositivo y en tu propia cuenta de iCloud. No podemos verlos.</li>
-<li>La cuenta es opcional. Si inicias sesión para recibir avisos de episodios, nuestro servidor solo guarda lo que los avisos necesitan: los títulos y las personas que sigues, tu idioma, región y zona horaria, y el token de notificaciones de tu dispositivo.</li>
+<li>La cuenta es opcional. Si inicias sesión para recibir avisos de episodios, nuestro servidor solo guarda lo que los avisos necesitan: los títulos y las personas que sigues, los servicios de streaming que elegiste, tu idioma, región y zona horaria, y el token de notificaciones de tu dispositivo.</li>
 <li>Lumen no tiene anuncios, ni herramientas de análisis, ni rastreo, y nunca vendemos ni compartimos tus datos.</li>
 </ul>
 <h2>1. Datos en tu dispositivo y en iCloud</h2>
@@ -47,16 +47,17 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li>tu identificador de Apple, el idioma de la app, tu región y tu zona horaria, para que los avisos lleguen en tu idioma y a la hora local correcta;</li>
 <li>los tokens de notificaciones de tus dispositivos (y los de actividades en directo cuando las usas), la versión de la app y si es una versión de prueba;</li>
 <li>los títulos que sigues (como identificadores de TMDB) y tus preferencias de aviso, y las personas que sigues (su identificador de TMDB y su nombre);</li>
+<li>los servicios de streaming que elegiste en Mis plataformas, para que los avisos de llegadas a streaming correspondan a los servicios que usas;</li>
 <li>un registro de qué avisos se enviaron y cuándo, para que nunca recibas el mismo dos veces.</li>
 </ul>
 <p>Usamos estos datos solo para enviarte los avisos que pediste. Se guardan hasta que eliminas tu cuenta; eliminarla (Ajustes › tu nombre › Eliminar cuenta) los borra todos de nuestro servidor al instante.</p>
-<p>Nuestro servidor funciona en <a href="https://supabase.com/privacy">Supabase</a>. Como en cualquier servicio en línea, el proveedor de alojamiento puede guardar registros técnicos de corta duración, como direcciones IP, para hacer funcionar y proteger el servicio. No guardamos direcciones IP en nuestros propios registros.</p>
+<p>Nuestro servidor funciona en <a href="https://supabase.com/privacy">Supabase</a>. Como en cualquier servicio en línea, el proveedor de alojamiento puede guardar registros técnicos de corta duración, como direcciones IP y las solicitudes realizadas, para hacer funcionar y proteger el servicio. No guardamos direcciones IP en nuestros propios registros.</p>
 <h2>3. Servicios a los que se conecta Lumen</h2>
 <ul>
-<li><strong>El servidor de Lumen.</strong> Los datos de películas y series, la búsqueda, los horarios de emisión y los datos de los Óscar se obtienen a través de nuestro servidor, para que ninguna clave de servicio vaya dentro de la app. Estas solicitudes incluyen lo que buscaste o el título que abres, además de tu idioma y región; no incluyen tu historial.</li>
+<li><strong>El servidor de Lumen.</strong> Los datos de películas y series, la búsqueda, los horarios de emisión y los datos de los Óscar se obtienen a través de nuestro servidor, para que ninguna clave de servicio vaya dentro de la app. Estas solicitudes incluyen lo que buscaste o el título que abres, además de tu idioma y región; no incluyen tu historial. Para responder más rápido a la misma búsqueda, nuestro servidor guarda las palabras buscadas y los resultados durante unas dos semanas, sin nada que indique quién buscó.</li>
 <li><strong>TMDB.</strong> Los pósteres y otras imágenes se cargan directamente desde el servicio de imágenes de TMDB, que ve tu dirección IP como cualquier sitio web. Consulta la <a href="https://www.themoviedb.org/privacy-policy">Política de privacidad de TMDB</a>.</li>
 <li><strong>Wikidata.</strong> Para encontrar enlaces directos a las plataformas de streaming, Lumen busca el identificador del título en Wikidata. No se envían datos personales.</li>
-<li><strong>YouTube.</strong> Los tráileres se reproducen desde YouTube (en su modo de privacidad mejorada) solo cuando inicias uno. Se aplica la <a href="https://policies.google.com/privacy?hl=es">Política de privacidad de Google</a>.</li>
+<li><strong>YouTube.</strong> Los tráileres se reproducen desde YouTube solo cuando inicias uno. YouTube recibe entonces datos técnicos, como tu dirección IP, y puede mostrar sus propios anuncios. Se aplica la <a href="https://policies.google.com/privacy?hl=es">Política de privacidad de Google</a>.</li>
 <li><strong>Trakt (opcional).</strong> Si conectas Trakt, tu historial, valoraciones, lista de pendientes y favoritos se sincronizan en ambos sentidos entre Lumen y tu cuenta de Trakt. Tu inicio de sesión de Trakt se guarda en el llavero de tu dispositivo; nuestro servidor solo ayuda a intercambiar el código de inicio de sesión y no guarda nada. Puedes desconectarlo cuando quieras. Se aplica la <a href="https://trakt.tv/privacy">Política de privacidad de Trakt</a>.</li>
 <li><strong>AniList (opcional).</strong> Si importas desde AniList, el nombre de usuario que introduces se envía a AniList para leer tu lista pública de anime. Lumen solo lee esa lista: no se escribe nada en tu cuenta de AniList y el nombre de usuario no se guarda. Se aplica la <a href="https://anilist.co/terms">Política de privacidad de AniList</a>.</li>
 <li><strong>Apple.</strong> Las compras y suscripciones las gestiona la App Store; nunca vemos tus datos de pago. Las notificaciones se entregan mediante el servicio de notificaciones push de Apple.</li>

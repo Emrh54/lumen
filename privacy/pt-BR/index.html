@@ -28,12 +28,12 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Política de Privacidade</h1>
-<p class="date">Em vigor desde: 24 de dezembro de 2026</p>
+<p class="date">Em vigor desde: 27 de dezembro de 2026</p>
 <p>O Lumen é um app para acompanhar filmes e séries. Esta política explica quais dados o Lumen trata, onde eles ficam e o que você pode fazer. "Nós" significa Emrah BAŞTAN, o desenvolvedor do Lumen.</p>
 <h2>Resumo</h2>
 <ul>
 <li>Seu histórico, suas notas, listas e ajustes ficam no seu dispositivo e na sua própria conta do iCloud. Nós não conseguimos vê-los.</li>
-<li>A conta é opcional. Se você entrar para receber alertas de episódios, nosso servidor guarda só o que os alertas precisam: os títulos e as pessoas que você segue, seu idioma, região e fuso horário, e o token de notificação do seu dispositivo.</li>
+<li>A conta é opcional. Se você entrar para receber alertas de episódios, nosso servidor guarda só o que os alertas precisam: os títulos e as pessoas que você segue, os serviços de streaming que você escolheu, seu idioma, região e fuso horário, e o token de notificação do seu dispositivo.</li>
 <li>O Lumen não tem anúncios, ferramentas de análise nem rastreamento, e nunca vendemos ou compartilhamos seus dados.</li>
 </ul>
 <h2>1. Dados no seu dispositivo e no iCloud</h2>
@@ -47,16 +47,17 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <li>seu identificador Apple, o idioma do app, sua região e fuso horário, para que os alertas cheguem no seu idioma e no horário local certo;</li>
 <li>os tokens de notificação dos seus dispositivos (e de Atividades ao Vivo quando você as usa), a versão do app e se é uma versão de teste;</li>
 <li>os títulos que você segue (como IDs do TMDB) e suas escolhas de alerta, e as pessoas que você segue (ID do TMDB e nome);</li>
+<li>os serviços de streaming que você escolheu em Minhas plataformas, para que os alertas de chegadas ao streaming correspondam aos serviços que você usa;</li>
 <li>um registro de quais alertas foram enviados e quando, para você nunca receber o mesmo duas vezes.</li>
 </ul>
 <p>Usamos esses dados apenas para enviar os alertas que você pediu. Eles ficam guardados até você excluir sua conta; excluir a conta (Ajustes › seu nome › Excluir conta) remove tudo do nosso servidor na hora.</p>
-<p>Nosso servidor roda no <a href="https://supabase.com/privacy">Supabase</a>. Como em qualquer serviço on-line, o provedor de hospedagem pode manter registros técnicos de curta duração, como endereços IP, para operar e proteger o serviço. Não guardamos endereços IP nos nossos próprios registros.</p>
+<p>Nosso servidor roda no <a href="https://supabase.com/privacy">Supabase</a>. Como em qualquer serviço on-line, o provedor de hospedagem pode manter registros técnicos de curta duração, como endereços IP e as solicitações feitas, para operar e proteger o serviço. Não guardamos endereços IP nos nossos próprios registros.</p>
 <h2>3. Serviços aos quais o Lumen se conecta</h2>
 <ul>
-<li><strong>Servidor do Lumen.</strong> Dados de filmes e séries, busca, horários de exibição e dados do Oscar são obtidos pelo nosso servidor, para que nenhuma chave de serviço vá dentro do app. Essas solicitações levam o que você buscou ou o título aberto, mais seu idioma e região; não levam seu histórico.</li>
+<li><strong>Servidor do Lumen.</strong> Dados de filmes e séries, busca, horários de exibição e dados do Oscar são obtidos pelo nosso servidor, para que nenhuma chave de serviço vá dentro do app. Essas solicitações levam o que você buscou ou o título aberto, mais seu idioma e região; não levam seu histórico. Para responder mais rápido à mesma busca, nosso servidor guarda as palavras buscadas e os resultados por cerca de duas semanas, sem nada que indique quem buscou.</li>
 <li><strong>TMDB.</strong> Pôsteres e outras imagens são carregados direto do serviço de imagens do TMDB, que vê seu endereço IP como qualquer site. Veja a <a href="https://www.themoviedb.org/privacy-policy">Política de Privacidade do TMDB</a>.</li>
 <li><strong>Wikidata.</strong> Para encontrar links diretos para serviços de streaming, o Lumen procura o ID do título no Wikidata. Nenhum dado pessoal é enviado.</li>
-<li><strong>YouTube.</strong> Os trailers são reproduzidos pelo YouTube (no modo de privacidade aprimorada) só quando você inicia um. Vale a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</li>
+<li><strong>YouTube.</strong> Os trailers são reproduzidos pelo YouTube só quando você inicia um. O YouTube recebe então dados técnicos, como seu endereço IP, e pode mostrar anúncios próprios. Vale a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</li>
 <li><strong>Trakt (opcional).</strong> Se você conectar o Trakt, seu histórico, notas, lista para assistir e favoritos são sincronizados nos dois sentidos entre o Lumen e sua conta do Trakt. Seu login do Trakt fica nas Chaves do seu dispositivo; nosso servidor só ajuda a trocar o código de login e não guarda nada. Você pode desconectar quando quiser. Vale a <a href="https://trakt.tv/privacy">Política de Privacidade do Trakt</a>.</li>
 <li><strong>AniList (opcional).</strong> Se você importar do AniList, o nome de usuário digitado é enviado ao AniList para ler sua lista pública de animes. O Lumen só lê essa lista: nada é gravado na sua conta do AniList e o nome de usuário não é guardado. Vale a <a href="https://anilist.co/terms">Política de Privacidade do AniList</a>.</li>
 <li><strong>Apple.</strong> Compras e assinaturas são processadas pela App Store; nunca vemos seus dados de pagamento. As notificações são entregues pelo serviço de notificações push da Apple.</li>
