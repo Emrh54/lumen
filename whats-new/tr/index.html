@@ -134,6 +134,17 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .how li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .how li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--on-fg); font-size: 14px; font-weight: 700; }
 
+.how.about { margin: 0 0 38px; }
+.how.about h4 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.how ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 30px; }
+.how ul li { display: block; counter-increment: none; }
+.how ul li::before { content: none; }
+.how ul b { display: block; color: var(--fg); font-weight: 600; }
+@media (max-width: 760px) { .how ul { grid-template-columns: 1fr; } }
+.how h5 { margin: 24px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; }
+.lands { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.lands span { white-space: nowrap; }
+
 /* A small build above the big one */
 .slim { display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start; padding: 26px 30px; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); box-shadow: var(--tile-shadow); }
 .slim .ico { width: 48px; height: 48px; border-radius: 14px; }
@@ -280,7 +291,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">Lumen'de <span class="soft">neler yeni.</span></h1>
     <p class="lede">Her beta sürümü, en yenisi en üstte. Nelerin değiştiğini ve nelerin düzeltildiğini burada bulabilirsin.</p>
     <nav class="jump" aria-label="Sürümler">
-      <a class="cur" href="#build-21">Build 21</a>
+      <a class="cur" href="#build-22">Build 22</a>
+      <a href="#build-21">21</a>
       <a href="#build-20">20</a>
       <a href="#build-19">19</a>
       <a href="#build-18">18</a>
@@ -295,6 +307,77 @@ footer a:hover { color: var(--fg); }
       <a href="#build-5">5</a>
       <a href="#build-1">İlk beta</a>
     </nav>
+  </div>
+</section>
+
+<section class="latest" id="build-22">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">BÜYÜK GÜNCELLEME</span>Build 22 · iPhone ve iPad · 29 Aralık 2026</span>
+          <h2 class="display">Vizyondaki filmlere bilet al.</h2>
+          <p class="sub">Film ülkende vizyondaysa sayfasında artık Bilet Al bölümü var. Bir siteye dokun, filmin seanslarına ve biletlerine ulaş. 47 ülkede kullanılabiliyor.</p>
+        </div>
+        <div class="pair">
+          <img src="../../assets/m-tickets.webp?v=1" alt="Açlık Oyunları: Hasatta Gündoğumu sayfasında Bilet Al bölümü" width="954" height="1864">
+          <img src="../../assets/m-leftoff.webp?v=1" alt="The Umbrella Academy sayfasında Kaldığın Yer kartı" width="954" height="1864">
+        </div>
+      </div>
+      <div class="body">
+        <div class="how about">
+          <h4>Bilet Al hakkında <span class="pro">DENEYSEL</span></h4>
+          <ul>
+            <li><b>Bölgeni kontrol et.</b> Bilet siteleri, Ayarlar › Dil ve Bölge'de seçtiğin ülkeye göre gelir. Doğru ayarlandığından emin ol.</li>
+            <li><b>Lumen Pro'ya dahil olacak.</b> Şu an herkese açık.</li>
+            <li><b>Deneysel bir özellik.</b> Bir site eksikse ya da yanlış sayfa açılıyorsa filmin adını ve ülkeni yazıp TestFlight'tan geri bildirim gönder.</li>
+          </ul>
+          <h5>Bilet Al'ın çalıştığı ülkeler</h5>
+          <p class="lands"><span>Almanya</span> · <span>Amerika Birleşik Devletleri</span> · <span>Arjantin</span> · <span>Avustralya</span> · <span>Avusturya</span> · <span>Belçika</span> · <span>Birleşik Krallık</span> · <span>Brezilya</span> · <span>Bulgaristan</span> · <span>Çekya</span> · <span>Danimarka</span> · <span>Endonezya</span> · <span>Finlandiya</span> · <span>Fransa</span> · <span>Güney Afrika</span> · <span>Güney Kore</span> · <span>Hırvatistan</span> · <span>Hindistan</span> · <span>Hollanda</span> · <span>İrlanda</span> · <span>İspanya</span> · <span>İsveç</span> · <span>İsviçre</span> · <span>İtalya</span> · <span>İzlanda</span> · <span>Japonya</span> · <span>Kanada</span> · <span>Kolombiya</span> · <span>Litvanya</span> · <span>Macaristan</span> · <span>Malezya</span> · <span>Meksika</span> · <span>Mısır</span> · <span>Norveç</span> · <span>Polonya</span> · <span>Portekiz</span> · <span>Romanya</span> · <span>Sırbistan</span> · <span>Singapur</span> · <span>Slovakya</span> · <span>Slovenya</span> · <span>Suudi Arabistan</span> · <span>Tayland</span> · <span>Türkiye</span> · <span>Ukrayna</span> · <span>Yeni Zelanda</span> · <span>Yunanistan</span></p>
+        </div>
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+            <div><h3>Arama daha fazlasını buluyor</h3><p>Sonuçlar artık ilk sayfada bitmiyor. Aşağı kaydırdıkça yeni filmler, diziler ve kişiler geliyor, az bilinen yapımları bulmak kolaylaşıyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg></span>
+            <div><h3>Bağlantıyla ara</h3><p>Aramaya TMDB, IMDb, AniDB, AniList ya da MyAnimeList bağlantısı yapıştır, doğrudan o yapım gelsin. Bazı anime filmleri ve özel bölümler bulunamayabilir.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 19v-5h5"/><path d="M12 8v4.3l2.800 1.700"/></svg></span>
+            <div><h3>Kaldığın Yer</h3><p>Bir diziye 30 gün ya da daha uzun aradan sonra mı döndün? Bölümlerin üstündeki kart, izlediğin son üç bölümde ne olduğunu, puanların ve notlarınla bir arada gösteriyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.500 8.500h7M8.500 12h4"/></svg></span>
+            <div><h3>Bölümlere not</h3><p>İzlediğin her bölüme … menüsünden birkaç söz yazabilirsin. Notların iCloud ile eşitleniyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></span>
+            <div><h3>Bu Akşam Ne İzlesek?</h3><p>Space'te, hepinizin platformlarında olan ve hiçbirinizin izlemediği film ve dizileri gör, sonra oylamaya sun. Bir şey paylaşılmadan önce herkese soruluyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M8 7l4-3.500L16 7"/><path d="M6 11H5v9.500h14V11h-1"/></svg></span>
+            <div><h3>Space Özeti</h3><p>Ortak izledikleriniz, paylaşmaya hazır bir görselde. Biten bir Meydan Okuma'nın sonuçlarını da paylaşabilirsin. Adlar ve fotoğraflar sen açana kadar kapalı.</p></div>
+          </div>
+        </div>
+        <div class="pair more">
+          <img src="../../assets/m-space-tonight.webp?v=1" alt="Bir Space'te Bu Akşam Ne İzlesek? ve oylanacak öneriler" width="954" height="1864">
+          <img src="../../assets/m-space-recap.webp?v=1" alt="Paylaşmaya hazır bir Space Özeti" width="954" height="1864">
+        </div>
+        <div class="also">
+          <h4><span lang="en">Build</span> 22'de ayrıca</h4>
+          <ul>
+            <li><b>Space'ler senin dilinde:</b> başkalarının eklediği yapımların adı ve afişi artık senin dilinde görünüyor.</li>
+            <li><b>Space'e katılırken:</b> paylaşmayı seçmediğin sürece kütüphanenin sana özel kaldığı daha açık yazıyor.</li>
+            <li><b>iPhone Duo:</b> Space kapanırken telefonu açınca ekran artık yan kalmıyor.</li>
+            <li><b>Fransızca:</b> uygulama artık her yerde aynı hitabı kullanıyor.</li>
+            <li><b>Gizlilik politikası:</b> ortak önerileri, bilet sitelerini ve aramaya yapıştırılan bağlantıları da kapsıyor.</li>
+          </ul>
+          <p class="need">Bu Akşam Ne İzlesek? ve Space Özeti, Lumen Spaces'in içinde. Spaces için iOS 26 veya iPadOS 26 ve iCloud gerekir.</p>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -747,7 +830,7 @@ footer a:hover { color: var(--fg); }
     if (!e.isIntersecting) return;
     chips.forEach(c => c.classList.toggle('cur', c.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('#build-18, #build-17, #build-16, .build').forEach(el => so.observe(el));
+  document.querySelectorAll('.latest, .build').forEach(el => so.observe(el));
 })();
 </script>
 </body>

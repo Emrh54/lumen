@@ -15,6 +15,7 @@ main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
 h1 { font-size: 2em; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
 h2 { font-size: 1.24em; margin: 36px 0 8px; letter-spacing: -0.01em; }
 p, li { margin: 0 0 12px; }
+li > p { margin: 8px 0 0; }
 ul { padding-inline-start: 22px; margin: 0 0 12px; }
 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .date { color: var(--muted); margin-bottom: 24px; }
@@ -28,13 +29,13 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>Privacy Policy</h1>
-<p class="date">Effective: December 28, 2026</p>
+<p class="date">Effective: December 29, 2026</p>
 <p>Lumen is a film and TV tracking app. This policy explains what data Lumen handles, where it is kept and what you can do about it. "We" means Emrah BAŞTAN, the developer of Lumen.</p>
 <h2>The short version</h2>
 <ul>
 <li>Your watch history, ratings, lists and settings are stored on your device and in your own iCloud account. We cannot see them.</li>
 <li>An account is optional. If you sign in to get episode alerts, our server keeps only what alerts need: the titles and people you follow, the streaming services you chose, your language, region and time zone, and your device's notification token.</li>
-<li>What you do in a Space is seen by the people in it and kept in the iCloud account of its owner. We cannot see into it. If something in a Space is reported, we receive a copy of what was reported.</li>
+<li>What you do in a Space is seen by the people in it and kept in the iCloud account of its owner. If you agree to shared suggestions, the titles you have watched, your platforms and your country are kept there too. We cannot see into it. If something in a Space is reported, we receive a copy of what was reported.</li>
 <li>Lumen has no ads, no analytics and no tracking, and we never sell or share your data.</li>
 </ul>
 <h2>1. Data on your device and in iCloud</h2>
@@ -57,7 +58,8 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <p>A Space is a private place where you and people you invite keep films and shows together. Only invited people can open it.</p>
 <ul>
 <li><strong>What the others see.</strong> Everyone in a Space sees the name and photo you chose for Spaces, when you joined, and what you do there: the titles and collections you add, what you mark as watched, your reviews, ratings, replies and hearts, your votes, the Watch Nights you plan or answer and your progress in challenges. A poll can hide who voted for what: the app then shows only the totals, while the votes themselves stay stored in the Space.</li>
-<li><strong>Your own library stays yours.</strong> Your watch history, ratings, notes and lists are not part of a Space. What you have already watched is shared there only when you choose to. If you like, Lumen can add what you mark as watched in a Space to your own history.</li>
+<li><strong>Your own library stays yours.</strong> Your watch history, ratings, notes and lists are not part of a Space. What you have already watched is shared there only when you choose to, for example for the shared suggestions below. If you like, Lumen can add what you mark as watched in a Space to your own history.</li>
+<li><strong>Shared suggestions (optional).</strong> "What Should We Watch Tonight?" suggests titles that are on your platforms and that none of the members counted in has watched. In each Space, Lumen asks you once whether you want to be counted in. Nothing is shared until you agree, and you can use the feature even if you don't.<p>If you agree, the following is stored in that Space and kept up to date: the IDs of the films and shows you have watched, started or stopped partway, the streaming platforms you chose, and your country. Dates, ratings, notes, your lists and your watchlist are not shared.</p><p>Each member's device works out the suggestions itself. This information is therefore on the devices of all members, including those who join later; Lumen doesn't show it to anyone.</p><p>You can turn this off at any time in your profile in the Space. When you turn it off, leave the Space or are removed from it, this information is deleted from the Space; it goes from the other members' devices the next time they sync.</p></li>
 <li><strong>Where it is kept.</strong> A Space is stored in the iCloud account of the person who created it and shared through Apple's iCloud. Each member's device keeps a copy. We have no access to it. Your photo is reduced to a small picture before it is shared, without details such as where it was taken.</li>
 <li><strong>Invitations.</strong> iCloud handles invitations. If you invite someone by email address or phone number, Lumen passes it to iCloud to find that person. The owner and admins of the Space see it while the invitation is open, and it never reaches our server. An invitation shows the Space's name and cover, and iOS may show the name on the Apple Account of the Space's owner. iCloud also gives the owner's device the Apple Account address of people who join; Lumen does not show or keep it.</li>
 <li><strong>Leaving and deleting.</strong> When you leave a Space, your name and photo are removed from it. You choose whether your reviews, replies, hearts, votes and watched marks are deleted or stay under "Former member". Titles and collections you added stay, and so does the result of a poll that has ended. When its owner deletes a Space, it is deleted for everyone. The owner and admins can also delete reviews and replies, and remove people.</li>
@@ -69,14 +71,15 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <p>We use reports only to keep Spaces safe, for example by closing someone's access to Spaces. A report is deleted within 30 days after we close it. If we close someone's access, we keep their Spaces identifier and name until it is opened again. Other copies of the app receive only a code made from the identifier, never the name. Against misuse, we keep a one-way code made from the sender's IP address for up to two days, separately from the report. If a report concerns you, you can write to us about it.</p>
 <h2>4. Services Lumen connects to</h2>
 <ul>
-<li><strong>Lumen's server.</strong> Film and TV details, search, air times and Academy Awards data are fetched through our server, so that service keys never ship in the app. These requests carry what you searched for or the title being opened, plus your language and region; they do not carry your watch history. So that the same search is answered faster next time, our server keeps the words searched for and the results for about two weeks, without anything about who searched.</li>
+<li><strong>Lumen's server.</strong> Film and TV details, search, air times and Academy Awards data are fetched through our server, so that service keys never ship in the app. These requests carry what you searched for or the title being opened, plus your language and region; when a list is made for certain platforms, they carry those platforms too. For shared suggestions, these are the platforms and countries of the members counted in, sent without saying whose they are. These requests do not carry your watch history or who you are. So that the same request is answered faster next time, our server keeps requests (such as the words searched for) and their results for about two weeks, without anything about who sent them.<p>You can also paste a link into search. TMDB and IMDb links are looked up like any other search. For a link from AniDB, AniList or MyAnimeList, our server asks arm.haglund.dev, a free matching service, which title it belongs to. Only the site's name and the number in the link are sent there, nothing about you.</p></li>
 <li><strong>TMDB.</strong> Posters and other images load directly from TMDB's image service, which sees your IP address as any website does. See <a href="https://www.themoviedb.org/privacy-policy">TMDB's Privacy Policy</a>.</li>
-<li><strong>Wikidata.</strong> To find direct links to streaming services, Lumen looks up the title's ID on Wikidata. No personal data is sent.</li>
+<li><strong>Wikidata.</strong> To find direct links to streaming services and ticket sites, Lumen looks up the title's ID on Wikidata. No personal data is sent.</li>
 <li><strong>YouTube.</strong> Trailers play from YouTube only when you start one. YouTube then receives technical data such as your IP address, and may show ads of its own. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies.</li>
 <li><strong>Trakt (optional).</strong> If you connect Trakt, your watch history, ratings, watchlist and favorites sync both ways between Lumen and your Trakt account. Your Trakt sign-in is stored in your device's Keychain; our server only helps exchange the sign-in code and keeps nothing. You can disconnect at any time. <a href="https://trakt.tv/privacy">Trakt's Privacy Policy</a> applies.</li>
 <li><strong>AniList (optional).</strong> If you import from AniList, the username you enter is sent to AniList to read your public anime list. Lumen only reads that list: nothing is written to your AniList account and the username is not kept. <a href="https://anilist.co/terms">AniList's Privacy Policy</a> applies.</li>
 <li><strong>Apple.</strong> Purchases and subscriptions are handled by the App Store; we never see your payment details. Notifications are delivered by Apple Push Notification service.</li>
 <li><strong>Streaming services.</strong> Links to a streaming service open that service's app or website, and its own policy applies there.</li>
+<li><strong>Ticket sites.</strong> When you tap a ticket site, Lumen looks for the film's page there and opens it. The site sees your IP address, as any website does, and its own policy applies there.</li>
 </ul>
 <p>Features that read text or files work on your device: scanning a disc cover, recognising its title (including with Apple Intelligence where available) and reading a Letterboxd, Showline or Netflix export. Only the short titles or IDs found are looked up, as in a search.</p>
 <h2>5. What we don't do</h2>
@@ -88,8 +91,9 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <h2>6. Your choices and rights</h2>
 <ul>
 <li><strong>Export your data:</strong> Settings › Data &amp; iCloud › Export My Data covers your own library.</li>
-<li><strong>Delete your data:</strong> Settings › Data &amp; iCloud › Delete All My Data removes your own library from this device and iCloud. Your Spaces stay.</li>
+<li><strong>Delete your data:</strong> Settings › Data &amp; iCloud › Delete All My Data removes your own library from this device and iCloud. Your Spaces stay; the films and shows you shared for shared suggestions are deleted from them.</li>
 <li><strong>Leave or delete a Space:</strong> at the end of its Members page.</li>
+<li><strong>Leave shared suggestions:</strong> turn off "Count Me In for Suggestions" in your profile in the Space.</li>
 <li><strong>Report or block:</strong> in the menu of a review or reply, and on a member's page. Collections, polls, Watch Nights and challenges can be reported from their own menus, and a Space on its Members page.</li>
 <li><strong>Delete your account:</strong> Settings › your name › Delete Account removes everything tied to your account from our server. Your Spaces are in iCloud and stay.</li>
 <li><strong>Stop alerts:</strong> unfollow titles, or turn notifications off in the iOS Settings app.</li>

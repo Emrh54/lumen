@@ -15,6 +15,7 @@ main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
 h1 { font-size: 2em; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.02em; }
 h2 { font-size: 1.24em; margin: 36px 0 8px; letter-spacing: -0.01em; }
 p, li { margin: 0 0 12px; }
+li > p { margin: 8px 0 0; }
 ul { padding-inline-start: 22px; margin: 0 0 12px; }
 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .date { color: var(--muted); margin-bottom: 24px; }
@@ -28,13 +29,13 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <main>
 <a class="home" href="../../" style="display:inline-block;margin:0 0 8px;font-weight:600;text-decoration:none">‹ Lumen</a>
 <h1>개인정보 처리방침</h1>
-<p class="date">시행일: 2026년 12월 28일</p>
+<p class="date">시행일: 2026년 12월 29일</p>
 <p>Lumen은 영화와 TV 프로그램을 기록하는 앱입니다. 이 방침은 Lumen이 어떤 데이터를 처리하는지, 어디에 보관하는지, 그리고 사용자가 무엇을 할 수 있는지 설명합니다. '저희'는 Lumen의 개발자인 Emrah BAŞTAN을(를) 뜻합니다.</p>
 <h2>요약</h2>
 <ul>
 <li>시청 기록, 평점, 목록, 설정은 사용자의 기기와 사용자 본인의 iCloud 계정에 저장됩니다. 저희는 이를 볼 수 없습니다.</li>
 <li>계정은 선택 사항입니다. 에피소드 알림을 받으려고 로그인하면 저희 서버는 알림에 필요한 것만 보관합니다: 팔로우하는 작품과 인물, 선택한 스트리밍 서비스, 언어, 지역, 시간대, 기기의 알림 토큰.</li>
-<li>Space에서 하는 일은 그 Space에 있는 사람들에게 보이며 소유자의 iCloud 계정에 보관됩니다. 저희는 그 안을 볼 수 없습니다. Space에 있는 내용이 신고되면 신고된 내용의 사본을 받습니다.</li>
+<li>Space에서 하는 일은 그 Space에 있는 사람들에게 보이며 소유자의 iCloud 계정에 보관됩니다. 함께 받는 추천에 동의하면 시청한 작품, 이용 중인 플랫폼과 국가도 그곳에 보관됩니다. 저희는 그 안을 볼 수 없습니다. Space에 있는 내용이 신고되면 신고된 내용의 사본을 받습니다.</li>
 <li>Lumen에는 광고, 분석 도구, 추적이 없으며, 저희는 사용자의 데이터를 절대 판매하거나 공유하지 않습니다.</li>
 </ul>
 <h2>1. 기기와 iCloud에 있는 데이터</h2>
@@ -57,7 +58,8 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <p>Space는 내가 초대한 사람들과 함께 영화와 TV 프로그램을 모아 두는 비공개 공간입니다. 초대받은 사람만 열 수 있습니다.</p>
 <ul>
 <li><strong>다른 사람에게 보이는 것.</strong> Space의 모든 사람은 사용자가 Spaces용으로 정한 이름과 사진, 참여한 날짜, 그리고 그곳에서 한 일을 볼 수 있습니다: 추가한 작품과 컬렉션, 시청함으로 표시한 것, 리뷰, 평점, 답글과 하트, 투표, 계획하거나 응답한 ‘함께 보는 밤’, 챌린지 진행 상황. 투표에서는 누가 무엇을 골랐는지 숨길 수 있습니다. 이 경우 앱에는 합계만 표시되지만 각자의 투표는 Space에 계속 저장됩니다.</li>
-<li><strong>내 보관함은 그대로 내 것입니다.</strong> 시청 기록, 평점, 메모와 목록은 Space에 포함되지 않습니다. 이미 시청한 것은 사용자가 원할 때만 Space에 공유됩니다. 원하면 Space에서 시청함으로 표시한 것을 Lumen이 내 시청 기록에 추가할 수 있습니다.</li>
+<li><strong>내 보관함은 그대로 내 것입니다.</strong> 시청 기록, 평점, 메모와 목록은 Space에 포함되지 않습니다. 이미 시청한 것은 아래의 함께 받는 추천처럼 사용자가 원할 때만 Space에 공유됩니다. 원하면 Space에서 시청함으로 표시한 것을 Lumen이 내 시청 기록에 추가할 수 있습니다.</li>
+<li><strong>함께 받는 추천(선택 사항).</strong> ‘오늘 밤 뭐 볼까요?’는 멤버들의 플랫폼에 있고, 포함된 멤버 중 아무도 보지 않은 작품을 추천합니다. Lumen은 추천에 포함되기를 원하는지 Space마다 한 번씩 묻습니다. 동의하기 전에는 아무것도 공유되지 않으며, 동의하지 않아도 이 기능을 쓸 수 있습니다.<p>동의하면 다음 정보가 그 Space에 저장되고 최신 상태로 유지됩니다: 시청했거나 보기 시작했거나 중간에 그만둔 영화와 프로그램의 ID, 선택한 스트리밍 플랫폼, 국가. 날짜, 평점, 메모, 목록과 볼 목록은 공유되지 않습니다.</p><p>추천은 각 멤버의 기기가 직접 고릅니다. 그래서 이 정보는 나중에 참여하는 사람을 포함한 모든 멤버의 기기에 있습니다. Lumen은 이 정보를 누구에게도 보여 주지 않습니다.</p><p>Space의 프로필에서 언제든지 끌 수 있습니다. 끄거나, Space에서 나가거나, 내보내지면 이 정보는 Space에서 삭제되고, 다른 멤버의 기기에서도 다음 동기화 때 사라집니다.</p></li>
 <li><strong>보관 위치.</strong> Space는 만든 사람의 iCloud 계정에 저장되고 Apple의 iCloud를 통해 공유됩니다. 각 멤버의 기기에는 사본이 보관됩니다. 저희는 접근할 수 없습니다. 사진은 공유되기 전에 작은 이미지로 줄어들며 촬영 장소 같은 정보는 포함되지 않습니다.</li>
 <li><strong>초대.</strong> 초대는 iCloud가 처리합니다. 이메일 주소나 전화번호로 누군가를 초대하면 Lumen은 그 사람을 찾기 위해 이를 iCloud에 전달합니다. 초대가 열려 있는 동안 Space의 소유자와 관리자가 이를 볼 수 있으며, 저희 서버에는 전달되지 않습니다. 초대에는 Space의 이름과 커버가 표시되고, iOS가 소유자의 Apple 계정 이름을 표시할 수 있습니다. 또한 iCloud는 참여한 사람의 Apple 계정 주소를 소유자의 기기에 전달하지만, Lumen은 이를 표시하거나 저장하지 않습니다.</li>
 <li><strong>나가기와 삭제.</strong> Space에서 나가면 이름과 사진이 그곳에서 지워집니다. 리뷰, 답글, 하트, 투표, 시청 표시를 삭제할지 ‘이전 멤버’라는 이름으로 남길지는 사용자가 정합니다. 추가한 작품과 컬렉션, 끝난 투표의 결과는 남습니다. 소유자가 Space를 삭제하면 모두에게서 삭제됩니다. 소유자와 관리자는 리뷰와 답글을 삭제하고 사람을 내보낼 수도 있습니다.</li>
@@ -69,14 +71,15 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <p>신고는 누군가의 Spaces 이용을 막는 등 Spaces를 안전하게 유지하는 데만 사용합니다. 신고는 저희가 처리를 마친 뒤 30일 이내에 삭제됩니다. 누군가의 이용을 막은 경우 다시 허용할 때까지 그 사람의 Spaces 식별자와 이름을 보관합니다. 다른 사람의 앱에는 식별자로 만든 코드만 전달되고 이름은 전달되지 않습니다. 악용을 막기 위해 보낸 사람의 IP 주소로 만든, 되돌릴 수 없는 코드를 신고와 분리하여 최대 이틀 동안 보관합니다. 신고가 본인에 관한 것이라면 저희에게 연락할 수 있습니다.</p>
 <h2>4. Lumen이 연결하는 서비스</h2>
 <ul>
-<li><strong>Lumen 서버.</strong> 영화와 TV 정보, 검색, 방영 시간, 아카데미상 데이터는 서비스 키가 앱에 들어가지 않도록 저희 서버를 거쳐 가져옵니다. 이 요청에는 검색어나 연 작품, 언어와 지역이 포함되며 시청 기록은 포함되지 않습니다. 다음에 같은 검색에 더 빨리 응답할 수 있도록 저희 서버는 검색어와 결과를 약 2주간 보관하며, 누가 검색했는지에 대한 정보는 보관하지 않습니다.</li>
+<li><strong>Lumen 서버.</strong> 영화와 TV 정보, 검색, 방영 시간, 아카데미상 데이터는 서비스 키가 앱에 들어가지 않도록 저희 서버를 거쳐 가져옵니다. 이 요청에는 검색어나 연 작품, 언어와 지역이 포함되며, 특정 플랫폼에 맞춰 목록을 만들 때는 그 플랫폼도 포함됩니다. 함께 받는 추천에서는 포함된 멤버들의 플랫폼과 국가가 이에 해당하며, 누구의 것인지는 보내지 않습니다. 시청 기록이나 사용자가 누구인지는 포함되지 않습니다. 다음에 같은 요청에 더 빨리 응답할 수 있도록 저희 서버는 요청(예: 검색어)과 그 결과를 약 2주간 보관하며, 누가 보냈는지에 대한 정보는 보관하지 않습니다.<p>검색에 링크를 붙여 넣을 수도 있습니다. TMDB와 IMDb 링크는 다른 검색과 똑같이 조회됩니다. AniDB, AniList, MyAnimeList 링크는 어떤 작품의 것인지 저희 서버가 무료 매칭 서비스인 arm.haglund.dev에 문의합니다. 이때 사이트 이름과 링크에 있는 번호만 보내며, 사용자에 관한 정보는 보내지 않습니다.</p></li>
 <li><strong>TMDB.</strong> 포스터와 기타 이미지는 TMDB 이미지 서비스에서 직접 불러오며, 다른 웹사이트처럼 사용자의 IP 주소가 보입니다. <a href="https://www.themoviedb.org/privacy-policy">TMDB 개인정보 처리방침</a>을 참고하세요.</li>
-<li><strong>Wikidata.</strong> 스트리밍 서비스로 바로 가는 링크를 찾기 위해 Lumen은 작품 ID로 Wikidata를 조회합니다. 개인 데이터는 전송되지 않습니다.</li>
+<li><strong>Wikidata.</strong> 스트리밍 서비스와 예매 사이트로 바로 가는 링크를 찾기 위해 Lumen은 작품 ID로 Wikidata를 조회합니다. 개인 데이터는 전송되지 않습니다.</li>
 <li><strong>YouTube.</strong> 예고편은 사용자가 재생할 때만 YouTube에서 재생됩니다. 이때 YouTube는 IP 주소 같은 기술 데이터를 받으며 자체 광고를 표시할 수 있습니다. <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>이 적용됩니다.</li>
 <li><strong>Trakt(선택).</strong> Trakt를 연결하면 시청 기록, 평점, 볼 목록, 즐겨찾기가 Lumen과 Trakt 계정 사이에서 양방향으로 동기화됩니다. Trakt 로그인 정보는 기기의 키체인에 저장되며, 저희 서버는 로그인 코드 교환만 돕고 아무것도 보관하지 않습니다. 언제든 연결을 해제할 수 있습니다. <a href="https://trakt.tv/privacy">Trakt 개인정보 처리방침</a>이 적용됩니다.</li>
 <li><strong>AniList(선택 사항).</strong> AniList에서 가져오면, 공개된 애니 목록을 읽기 위해 입력한 사용자 이름이 AniList로 전송됩니다. Lumen은 그 목록을 읽기만 합니다. AniList 계정에는 아무것도 기록되지 않으며 사용자 이름도 저장되지 않습니다. <a href="https://anilist.co/terms">AniList 개인정보 처리방침</a>이 적용됩니다.</li>
 <li><strong>Apple.</strong> 구입과 구독은 App Store가 처리하며, 저희는 결제 정보를 절대 보지 않습니다. 알림은 Apple 푸시 알림 서비스로 전달됩니다.</li>
 <li><strong>스트리밍 서비스.</strong> 스트리밍 서비스 링크는 해당 서비스의 앱이나 웹사이트를 열며, 그곳에서는 해당 서비스의 방침이 적용됩니다.</li>
+<li><strong>예매 사이트.</strong> 예매 사이트를 탭하면 Lumen이 그 사이트에서 영화 페이지를 찾아 엽니다. 다른 웹사이트와 마찬가지로 해당 사이트는 IP 주소를 볼 수 있으며, 그곳에서는 해당 사이트의 방침이 적용됩니다.</li>
 </ul>
 <p>텍스트나 파일을 읽는 기능은 기기에서 작동합니다: 디스크 표지 스캔, 제목 인식(지원 기기에서는 Apple Intelligence 사용), Letterboxd, Showline 또는 Netflix 내보내기 파일 읽기. 검색과 마찬가지로 찾아낸 짧은 제목이나 ID만 조회됩니다.</p>
 <h2>5. 저희가 하지 않는 일</h2>
@@ -88,8 +91,9 @@ nav.langs a[aria-current] { color: var(--fg); font-weight: 600; text-decoration:
 <h2>6. 사용자의 선택과 권리</h2>
 <ul>
 <li><strong>데이터 내보내기:</strong> 설정 › 데이터 및 iCloud › 내 데이터 내보내기에는 내 보관함이 포함됩니다.</li>
-<li><strong>데이터 삭제:</strong> 설정 › 데이터 및 iCloud › 내 모든 데이터 삭제를 누르면 이 기기와 iCloud에서 내 보관함이 지워집니다. Space는 남습니다.</li>
+<li><strong>데이터 삭제:</strong> 설정 › 데이터 및 iCloud › 내 모든 데이터 삭제를 누르면 이 기기와 iCloud에서 내 보관함이 지워집니다. Space는 남지만, 함께 받는 추천을 위해 공유한 영화와 프로그램은 그곳에서 삭제됩니다.</li>
 <li><strong>Space에서 나가기 또는 삭제:</strong> 해당 Space의 ‘멤버’ 페이지 맨 아래</li>
+<li><strong>함께 받는 추천에서 빠지기:</strong> Space의 프로필에서 ‘추천에 나도 포함’을 끄세요</li>
 <li><strong>신고 또는 차단:</strong> 리뷰나 답글의 메뉴와 멤버의 페이지에서 할 수 있습니다. 컬렉션, 투표, ‘함께 보는 밤’, 챌린지는 각각의 메뉴에서, Space는 ‘멤버’ 페이지에서 신고할 수 있습니다.</li>
 <li><strong>계정 삭제:</strong> 설정 › 내 이름 › 계정 삭제를 누르면 저희 서버에서 계정과 연결된 모든 데이터가 지워집니다. Space는 iCloud에 있으므로 남습니다.</li>
 <li><strong>알림 중지:</strong> 작품 팔로우를 해제하거나 iOS 설정 앱에서 알림을 끄세요.</li>
