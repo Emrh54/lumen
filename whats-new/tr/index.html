@@ -137,6 +137,8 @@ h1 .soft { background: linear-gradient(180deg, var(--soft-a) 20%, var(--soft-b))
 .how.about { margin: 0 0 38px; }
 .how.about h4 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .how ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 30px; }
+.how.two ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 30px; }
+.how.two li b { display: block; margin-bottom: 4px; }
 .how ul li { display: block; counter-increment: none; }
 .how ul li::before { content: none; }
 .how ul b { display: block; color: var(--fg); font-weight: 600; }
@@ -291,7 +293,8 @@ footer a:hover { color: var(--fg); }
     <h1 class="display">Lumen'de <span class="soft">neler yeni.</span></h1>
     <p class="lede">Her beta sürümü, en yenisi en üstte. Nelerin değiştiğini ve nelerin düzeltildiğini burada bulabilirsin.</p>
     <nav class="jump" aria-label="Sürümler">
-      <a class="cur" href="#build-23">Build 23</a>
+      <a class="cur" href="#build-24">Build 24</a>
+      <a href="#build-23">23</a>
       <a href="#build-22">22</a>
       <a href="#build-21">21</a>
       <a href="#build-20">20</a>
@@ -308,6 +311,75 @@ footer a:hover { color: var(--fg); }
       <a href="#build-5">5</a>
       <a href="#build-1">İlk beta</a>
     </nav>
+  </div>
+</section>
+
+<section class="latest" id="build-24">
+  <div class="wrap">
+    <article class="feature reveal">
+      <div class="head">
+        <div class="txt">
+          <span class="badge"><span class="tag">BÜYÜK GÜNCELLEME</span>Build 24 · iPhone ve iPad · 1 Ocak 2027</span>
+          <h2 class="display">Lumen Journal ile tanış.</h2>
+          <p class="sub">Lumen'in içinde bir film dergisi. Her sayı tek bir filmi anlatıyor: nasıl çekildiğini, unutulmaz bir sahnesini ve ne anlatmak istediğini. İlk sayı Interstellar.</p>
+        </div>
+        <div class="pair">
+          <img src="../../assets/m-journal.webp?v=1" alt="Lumen ana sayfasında Lumen Journal'ın 1. sayısının kapağı, Interstellar" width="954" height="1864">
+          <img src="../../assets/m-journal-article.webp?v=1" alt="Her Şey Daktiloyla Yazılmış Bir Sayfayla Başladı yazısının açılış sayfası" width="954" height="1864">
+        </div>
+      </div>
+      <div class="body">
+        <div class="how about">
+          <h4>Lumen Journal hakkında</h4>
+          <ul>
+            <li><b>Nerede?</b> Ana sayfada ve filmin kendi sayfasında.</li>
+            <li><b>Her ay yeni bir sayı.</b> Ayın ilk günü kendiliğinden geliyor.</li>
+            <li><b>Başlangıcı ücretsiz.</b> Her sayının ilk sayfaları herkese açık. Devamı Lumen Pro'da.</li>
+            <li><b>Kaynaklarıyla birlikte.</b> Metindeki küçük sayılara dokununca bilginin nereden geldiğini görürsün.</li>
+            <li><b>Diller.</b> İlk sayı Türkçe ve İngilizce.</li>
+          </ul>
+        </div>
+        <div class="grid">
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M7.500 8h4v5h-4zM14.500 8.500h2.500M14.500 11.500h2.500M7.500 16.500h9"/></svg></span>
+            <div><h3>Büyük widget <span class="pro">PRO</span></h3><p>Sıradaki bölümün, afişi ve ilerlemesiyle birlikte. Altında izlendi düğmesi ve üç dizi daha var.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.500A2 2 0 0 1 7 3.500h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19.500a1.500 1.500 0 0 0 1.500 1.500H19v-3.500"/></svg></span>
+            <div><h3>Filmin arkasındaki kitap</h3><p>Yapımın uyarlandığı kitabı, çizgi romanı ya da oyunu gör, açınca diğer uyarlamalarını bul.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.500-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg></span>
+            <div><h3>Nerede çekildi?</h3><p>Film ve dizi sayfalarında artık çekim yerleri var. Dokununca Apple Haritalar'da açılıyor.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4" width="6" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="6" height="7" rx="1.500"/><path d="M13 6h7.500M13 9h5M13 15.500h7.500M13 18.500h5"/></svg></span>
+            <div><h3>Afiş ya da liste</h3><p>Uzun listelerde artık bir … menüsü var. Afişleri ya da ayrıntılı listeyi seç, sıralamayı değiştir.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M18 7.500a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3"/></svg></span>
+            <div><h3>Ana sayfada solma geri döndü</h3><p>Büyük görseller kaydırdıkça birbirine karışıyor, sayfada gezinmek daha akıcı.</p></div>
+          </div>
+          <div class="item">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l2.600 5.300 5.900.9-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg></span>
+            <div><h3>Pro özellikler daha belli</h3><p>Hangi özelliklerin Lumen Pro'ya ait olduğunu artık küçük bir PRO etiketi gösteriyor.</p></div>
+          </div>
+        </div>
+        <div class="pair more">
+          <img src="../../assets/m-widget.webp?v=1" alt="Büyük Lumen widget'ı: üstte Death Note, altında üç dizi daha" width="954" height="1864">
+          <img src="../../assets/m-facts.webp?v=1" alt="Dune: Çöl Gezegeni Bölüm İki sayfasında uyarlandığı kitap, diğer uyarlamalar ve çekim yerleri" width="954" height="1864">
+        </div>
+        <div class="how about two" style="margin:32px 0 0">
+          <h4>Ne bozuktu, nasıl düzelttik?</h4>
+          <ul>
+            <li><b>Bazı filmlerde Fandango uygulaması yerine sitesi açılıyordu.</b> Uygulama yalnızca filmin kendi sayfasıyla açılıyor. Lumen bu sayfayı Fandango'nun vizyondaki filmler listesinde arıyordu. Listede her film olmadığı için kalanlar web aramasına gidiyordu. Artık sayfayı Fandango'nun kendi aramasından buluyoruz.</li>
+            <li><b>Ana sayfa iki yerde takılıyordu.</b> Selamlamanın kaybolduğu ve büyük görsellerin bittiği yerde bütün sayfa baştan çiziliyordu. Artık yalnızca değişen kısım çiziliyor.</li>
+            <li><b>Bazı büyük görseller hiç gelmiyordu.</b> Bir görsel ilk seferde yüklenemezse yeniden istenmiyordu. Lumen artık kendiliğinden yeniden deniyor.</li>
+            <li><b>iPhone Duo'da siyah bir şerit görünüyordu.</b> Büyük görseller ve yüklenirken oyuncu sayfaları yandaki çubuğun altına uzanmıyordu. Artık ekranın kenarına kadar geliyor.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
